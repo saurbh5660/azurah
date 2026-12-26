@@ -53,7 +53,7 @@
             android:layout_marginTop="@dimen/_16sdp"
             android:textColor="@color/black"
             android:text="Music Disclaimer"
-            android:fontFamily="@font/urbanist_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:textSize="@dimen/_16sdp"/>
 
         <TextView
@@ -68,7 +68,7 @@
             android:textColor="@color/black"
             android:layout_marginHorizontal="@dimen/_24sdp"
             android:text="We’re adding commercial music and editing soon! For now, please use royalty-free tracks or ones you have rights to. Copyrighted music may be removed."
-            android:fontFamily="@font/poppins"
+            android:fontFamily="@font/source_sans_3"
             android:textSize="@dimen/_12sdp"/>
 
         <LinearLayout
@@ -93,14 +93,14 @@
                 android:layout_weight="1"
                 android:text="@string/agree_continue"
                 android:gravity="center"
-                android:textSize="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
                 android:includeFontPadding="false"
                 android:layout_marginHorizontal="@dimen/_8sdp"
-                android:paddingVertical="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_10sdp"
                 android:textColor="@color/white"
                 android:backgroundTint="#0779B8"
-                android:fontFamily="@font/poppins_semibold"
-                android:background="@drawable/full_round_corner_background"/>
+                android:fontFamily="@font/source_sans_3_semibold"
+                android:background="@drawable/round_corner_background"/>
 
             <TextView
                 android:id="@+id/tvNo"
@@ -109,15 +109,15 @@
                 android:layout_weight="1"
                 android:text="@string/agree_don_t_show_again"
                 android:gravity="center"
-                android:textSize="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:includeFontPadding="false"
                 android:layout_marginHorizontal="@dimen/_8sdp"
-                android:paddingVertical="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_10sdp"
                 android:textColor="@color/black"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:backgroundTint="#bde7ff"
-                android:background="@drawable/full_round_corner_background"/>
+                android:background="@drawable/round_corner_background"/>
 
 
         </LinearLayout>

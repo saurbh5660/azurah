@@ -2,14 +2,19 @@ package com.live.azurah.adapter
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.live.azurah.databinding.ItemLeaderboardTop100Binding
-
 import com.live.azurah.retrofit.ApiConstants
-import com.live.azurah.util.loadImage
 
 data class LeaderboardTop100Item(
     val rank: Int,
@@ -43,16 +48,51 @@ class LeaderboardTop100Adapter(
         val item = items[position]
         with(holder.binding) {
             tvRank.text = item.rank.toString()
-            if (!item.imageUrl.isNullOrBlank()) {
+            tvAvatar.text = item.initials
+            tvAvatar.backgroundTintList = ColorStateList.valueOf(Color.parseColor(item.avatarColor))
+
+            val cleanUrl = item.imageUrl?.trim()
+            if (!cleanUrl.isNullOrEmpty() && cleanUrl != "null" && !cleanUrl.endsWith("/null")) {
+                val fullUrl = when {
+                    cleanUrl.startsWith("http://") || cleanUrl.startsWith("https://") -> cleanUrl
+                    cleanUrl.startsWith("/") -> ApiConstants.IMAGE_BASE_URL + cleanUrl
+                    else -> ApiConstants.IMAGE_BASE_URL + "/" + cleanUrl
+                }
                 ivAvatar.visibility = View.VISIBLE
-                tvAvatar.visibility = View.GONE
-                ivAvatar.loadImage(ApiConstants.IMAGE_BASE_URL + item.imageUrl)
+                tvAvatar.visibility = View.VISIBLE
+                Glide.with(ivAvatar.context)
+                    .load(fullUrl)
+                    .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+                    .listener(object : RequestListener<Drawable> {
+                        override fun onLoadFailed(
+                            e: GlideException?,
+                            model: Any?,
+                            target: Target<Drawable>,
+                            isFirstResource: Boolean
+                        ): Boolean {
+                            ivAvatar.visibility = View.GONE
+                            tvAvatar.visibility = View.VISIBLE
+                            return false
+                        }
+
+                        override fun onResourceReady(
+                            resource: Drawable,
+                            model: Any,
+                            target: Target<Drawable>?,
+                            dataSource: DataSource,
+                            isFirstResource: Boolean
+                        ): Boolean {
+                            ivAvatar.visibility = View.VISIBLE
+                            tvAvatar.visibility = View.GONE
+                            return false
+                        }
+                    })
+                    .into(ivAvatar)
             } else {
                 ivAvatar.visibility = View.GONE
                 tvAvatar.visibility = View.VISIBLE
-                tvAvatar.text = item.initials
-                tvAvatar.backgroundTintList = ColorStateList.valueOf(Color.parseColor(item.avatarColor))
             }
+
             tvUsername.text = item.username
             tvPoints.text = item.points
             divider.visibility = if (position == items.lastIndex) View.GONE else View.VISIBLE

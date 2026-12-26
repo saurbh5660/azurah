@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardRoot"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_140sdp"
+    android:layout_height="wrap_content"
     android:layout_margin="@dimen/_5sdp"
     android:background="@drawable/badges_card_locked"
     android:clickable="true"
@@ -11,14 +11,27 @@
     android:clipToPadding="false"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
+    android:minHeight="@dimen/_155sdp"
     android:paddingHorizontal="@dimen/_10sdp"
-    android:paddingTop="@dimen/_16sdp"
-    android:paddingBottom="@dimen/_12sdp">
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_14sdp">
+
+    <ImageView
+        android:id="@+id/ivStatusBadge"
+        android:layout_width="@dimen/_19sdp"
+        android:layout_height="@dimen/_19sdp"
+        android:background="@drawable/badges_lock_circle"
+        android:padding="@dimen/_4sdp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/badges_ic_lock"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <FrameLayout
         android:id="@+id/iconWrap"
-        android:layout_width="@dimen/_58sdp"
-        android:layout_height="@dimen/_58sdp"
+        android:layout_width="@dimen/_68sdp"
+        android:layout_height="@dimen/_68sdp"
+        android:layout_marginTop="@dimen/_10sdp"
         android:clipChildren="false"
         android:clipToPadding="false"
         app:layout_constraintEnd_toEndOf="parent"
@@ -27,39 +40,47 @@
 
         <View
             android:id="@+id/vBadgeIconBg"
-            android:layout_width="@dimen/_48sdp"
-            android:layout_height="@dimen/_48sdp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
-            android:background="@drawable/badges_icon_locked" />
-
-        <ImageView
-            android:id="@+id/ivBadgeIcon"
-            android:layout_width="@dimen/_42sdp"
-            android:layout_height="@dimen/_42sdp"
-            android:layout_gravity="center"
+            android:background="@drawable/badges_icon_locked"
             android:visibility="gone" />
 
         <ImageView
-            android:id="@+id/ivStatusBadge"
-            android:layout_width="@dimen/_20sdp"
-            android:layout_height="@dimen/_20sdp"
-            android:layout_gravity="top|end"
-            android:background="@drawable/badges_lock_circle"
-            android:padding="@dimen/_4sdp"
+            android:id="@+id/ivBadgeIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
             android:scaleType="fitCenter"
-            android:src="@drawable/badges_ic_lock" />
+            android:src="@drawable/seed1" />
+
+        <TextView
+            android:id="@+id/tvMysteryQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:background="@drawable/circle_background"
+            android:backgroundTint="#EEF0F4"
+            android:fontFamily="@font/source_sans_3_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="?"
+            android:textColor="#D0D5DD"
+            android:textSize="@dimen/_26sdp"
+            android:visibility="gone" />
     </FrameLayout>
 
     <TextView
         android:id="@+id/tvBadgeTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/cinzel_bold"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:fontFamily="@font/source_sans_3_bold"
         android:includeFontPadding="false"
-        android:text="Badge"
-        android:textColor="#C0C4C8"
-        android:textSize="@dimen/_14sdp"
+        android:text="Seed"
+        android:textColor="#093B66"
+        android:textSize="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/iconWrap" />
@@ -68,15 +89,30 @@
         android:id="@+id/tvBadgeSubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_2sdp"
-        android:fontFamily="@font/inter"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/source_sans_3_semibold"
         android:includeFontPadding="false"
-        android:text="0-day streak"
-        android:textColor="#D0D3D8"
-        android:textSize="@dimen/_10sdp"
+        android:text="Day 1"
+        android:textColor="#C87A18"
+        android:textSize="@dimen/_9sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvBadgeTitle" />
+
+    <TextView
+        android:id="@+id/tvBadgeScripture"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/source_sans_3"
+        android:includeFontPadding="false"
+        android:text="Luke 8:11"
+        android:textColor="#64748B"
+        android:textSize="@dimen/_8sdp"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvBadgeSubtitle" />
 
     <TextView
         android:id="@+id/tvCurrentBadgeTag"
@@ -84,7 +120,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_2sdp"
         android:background="@drawable/badges_current_circle"
-        android:fontFamily="@font/inter_bold"
+        android:fontFamily="@font/source_sans_3_bold"
         android:paddingHorizontal="@dimen/_6sdp"
         android:paddingVertical="@dimen/_1sdp"
         android:text="CURRENT"
@@ -93,5 +129,5 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvBadgeSubtitle" />
+        app:layout_constraintTop_toBottomOf="@id/tvBadgeScripture" />
 </androidx.constraintlayout.widget.ConstraintLayout>

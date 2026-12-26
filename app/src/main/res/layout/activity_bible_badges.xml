@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/_16sdp"
-        android:paddingBottom="@dimen/_22sdp">
+        android:paddingBottom="@dimen/_24sdp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -34,7 +34,6 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/cinzel_bold"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.12"
                 android:text="AZRIUS"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_18sdp"
@@ -47,46 +46,47 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:fontFamily="@font/inter_bold"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:fontFamily="@font/source_sans_3_bold"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:letterSpacing="0.12"
+            android:letterSpacing="0.06"
             android:text="YOUR CURRENT BADGE"
-            android:textColor="#D4E6F2"
-            android:textSize="@dimen/_9sdp" />
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10sdp" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/ivHeaderBadge"
-            android:layout_width="@dimen/_130sdp"
-            android:layout_height="@dimen/_130sdp"
+            android:layout_width="@dimen/_110sdp"
+            android:layout_height="@dimen/_110sdp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_14sdp"
             android:adjustViewBounds="true"
             android:scaleType="fitCenter"
-            android:src="@drawable/bible_badge" />
+            android:src="@drawable/seed1" />
 
         <TextView
             android:id="@+id/tvCurrentBadgeTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/cinzel_bold"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:fontFamily="@font/source_sans_3_bold"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:text="Beginner"
+            android:text="Seed"
             android:textColor="@color/white"
-            android:textSize="@dimen/_24sdp" />
+            android:textSize="@dimen/_26sdp" />
 
         <TextView
             android:id="@+id/tvCurrentBadgeSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_4sdp"
-            android:fontFamily="@font/inter"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:gravity="center"
-            android:text="Keep building your streak to unlock higher badges"
-            android:textColor="#E8F3FA"
-            android:textSize="@dimen/_11sdp" />
+            android:text="29 more days to unlock Rooted"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10sdp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -94,6 +94,7 @@
             android:layout_marginTop="@dimen/_16sdp"
             android:background="@drawable/badges_progress_track"
             android:orientation="horizontal"
+            android:visibility="gone"
             android:weightSum="100">
 
             <View
@@ -108,14 +109,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8sdp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/tvProgressStart"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
                 android:text="BEGINNER — 0 DAYS"
                 android:textColor="#A8C8DC"
@@ -125,7 +127,7 @@
                 android:id="@+id/tvProgressEnd"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
                 android:text="SEED — 7 DAYS"
                 android:textColor="#A8C8DC"
@@ -144,32 +146,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="@dimen/_16sdp"
-            android:paddingTop="@dimen/_18sdp"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingTop="@dimen/_20sdp"
             android:paddingBottom="@dimen/_28sdp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:layout_marginHorizontal="@dimen/_4sdp"
+                android:gravity="bottom"
                 android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/cinzel_bold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
                     android:text="Your Badges"
-                    android:textColor="#0D3B66"
-                    android:textSize="@dimen/_18sdp" />
+                    android:textColor="#093B66"
+                    android:textSize="@dimen/_17sdp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter"
+                    android:fontFamily="@font/source_sans_3"
                     android:text="Tap any badge for more info"
-                    android:textColor="#B0B8C1"
+                    android:textColor="#94A3B8"
                     android:textSize="@dimen/_9sdp" />
             </LinearLayout>
 
@@ -185,76 +188,86 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_4sdp"
                 android:layout_marginTop="@dimen/_18sdp"
                 android:background="@drawable/badges_how_card"
                 android:orientation="vertical"
-                android:padding="@dimen/_16sdp">
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_18sdp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_bold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.1"
+                    android:letterSpacing="0.04"
                     android:text="HOW TO EARN BADGES"
-                    android:textColor="@color/blue"
-                    android:textSize="@dimen/_9sdp" />
+                    android:textColor="#1377A8"
+                    android:textSize="@dimen/_8sdp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_14sdp"
+                    android:baselineAligned="false"
+                    android:gravity="top"
                     android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="@dimen/_24sdp"
                         android:layout_height="@dimen/_24sdp"
                         android:background="@drawable/circle_background"
-                        android:backgroundTint="#EAF4FF"
-                        android:fontFamily="@font/inter_bold"
+                        android:backgroundTint="#EEF6FC"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:gravity="center"
                         android:text="1"
-                        android:textColor="@color/blue"
+                        android:textColor="#0D6E9E"
                         android:textSize="@dimen/_10sdp" />
 
                     <TextView
                         android:id="@+id/tvHowOne"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginStart="@dimen/_12sdp"
                         android:layout_weight="1"
-                        android:includeFontPadding="false"
-                        android:fontFamily="@font/inter"
-                        android:textColor="@color/dashboard_card_text"
+                        android:fontFamily="@font/source_sans_3"
+                        android:lineSpacingExtra="@dimen/_2sdp"
+                        android:paddingBottom="@dimen/_2sdp"
+                        android:text="Complete your Devotional and Prayer each day to build your streak."
+                        android:textColor="#374151"
                         android:textSize="@dimen/_11sdp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:baselineAligned="false"
+                    android:gravity="top"
                     android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="@dimen/_24sdp"
                         android:layout_height="@dimen/_24sdp"
                         android:background="@drawable/circle_background"
-                        android:backgroundTint="#EAF4FF"
-                        android:fontFamily="@font/inter_bold"
+                        android:backgroundTint="#EEF6FC"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:gravity="center"
                         android:text="2"
-                        android:textColor="@color/blue"
+                        android:textColor="#0D6E9E"
                         android:textSize="@dimen/_10sdp" />
 
                     <TextView
                         android:id="@+id/tvHowTwo"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginStart="@dimen/_12sdp"
                         android:layout_weight="1"
-                        android:fontFamily="@font/inter"
-                        android:includeFontPadding="false"
-                        android:textColor="@color/dashboard_card_text"
+                        android:fontFamily="@font/source_sans_3"
+                        android:lineSpacingExtra="@dimen/_2sdp"
+                        android:paddingBottom="@dimen/_2sdp"
+                        android:text="You'll earn the Seed badge on your very first day. Every other badge unlocks when you reach its streak milestone."
+                        android:textColor="#374151"
                         android:textSize="@dimen/_11sdp" />
                 </LinearLayout>
 
@@ -262,14 +275,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_12sdp"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <TextView
                         android:layout_width="@dimen/_24sdp"
                         android:layout_height="@dimen/_24sdp"
                         android:background="@drawable/circle_background"
                         android:backgroundTint="#EAF4FF"
-                        android:fontFamily="@font/inter_bold"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:gravity="center"
                         android:text="3"
                         android:textColor="@color/blue"
@@ -281,7 +295,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/_10sdp"
                         android:layout_weight="1"
-                        android:fontFamily="@font/inter"
+                        android:fontFamily="@font/source_sans_3"
                         android:includeFontPadding="false"
                         android:textColor="@color/dashboard_card_text"
                         android:textSize="@dimen/_11sdp" />

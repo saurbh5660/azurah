@@ -36,6 +36,7 @@ import com.live.azurah.model.CommunityForumResponse
 import com.live.azurah.model.InterestModel
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.getPreference
 import com.live.azurah.util.gone
 import com.live.azurah.util.showCustomSnackbar
@@ -151,6 +152,7 @@ class TestimoniesFragment : Fragment(){
                             }
                             testimonyList.addAll(res?.data ?: ArrayList())
                             testimonyRequestAdapter?.notifyDataSetChanged()
+                            (activity as? RequestActivity)?.updatePostCount(1, res?.total_count ?: testimonyList.size)
 
                             if (testimonyList.isEmpty()){
                                 binding.tvNoDataFound.visible()
@@ -253,63 +255,28 @@ class TestimoniesFragment : Fragment(){
     }
 
     private fun setPopUpWindow(view1: View, model: CommunityForumResponse.Body.Data) {
-        val view = MenuReportBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            500,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view){
-            tvHaveDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(requireContext(), ReportPostActivity::class.java).apply {
-                    putExtra("from","testimony")
-                    putExtra("id",model.id.toString())
-                    putExtra("reportedTo",model.user?.id.toString())
-                    putExtra("username", model.user?.username.toString())
-                })
-            }
-
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(requireContext(), ReportUserActivity::class.java).apply {
-                    putExtra("from","testimony")
-                    putExtra("id",model.user?.id.toString())
-                    putExtra("username", model.user?.username.toString())
-                })
-            }
-
-            ivReportUser.setOnClickListener {
-                myPopupWindow.dismiss()
+        ForumBottomSheets.showPostOptionsBottomSheet(
+            context = requireContext(),
+            username = model.user?.username,
+            onReportPost = {
                 startActivity(Intent(requireContext(), ReportPostActivity::class.java).apply {
                     putExtra("from", "testimony")
                     putExtra("id", model.id.toString())
                     putExtra("reportedTo", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
-
                 })
-            }
-
-            ivUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onReportUser = {
                 startActivity(Intent(requireContext(), ReportUserActivity::class.java).apply {
                     putExtra("from", "testimony")
                     putExtra("id", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
                 })
-            }
-
-            tvBlockUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onBlockUser = {
                 sureDialog(model)
             }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, 6)
+        )
     }
 
     private fun sureDialog(model: CommunityForumResponse.Body.Data) {
@@ -348,6 +315,7 @@ class TestimoniesFragment : Fragment(){
                                 val userid =model.user?.id.toString()
                                 testimonyList.removeAll{it.user?.id.toString() == userid}
                                 testimonyRequestAdapter?.notifyDataSetChanged()
+                                (activity as? RequestActivity)?.updatePostCount(1, testimonyList.size)
                             }
                         }
                     }

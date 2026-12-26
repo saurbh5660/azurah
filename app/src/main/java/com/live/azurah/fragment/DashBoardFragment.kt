@@ -21,6 +21,7 @@ import com.live.azurah.activity.ChallangeActivity
 import com.live.azurah.activity.GroupActivity
 import com.live.azurah.activity.HomeActivity
 import com.live.azurah.activity.QuestActivity
+import com.live.azurah.activity.CommentActivity
 import com.live.azurah.activity.RequestActivity
 import com.live.azurah.activity.StreakHistoryActivity
 import com.live.azurah.adapter.SongAdapter
@@ -132,8 +133,23 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
         with(binding) {
             val currentStreak = data.currentStreak ?: 0
             tvStreakCount.text = currentStreak.toString()
-            tvAvailable.text = if (currentStreak == 1) "🔥 Day Streak" else "🔥 Days Streak"
-            tvExplore.text = "Best: ${data.bestStreak ?: 0} days"
+            tvAvailable.text = "🔥 Day Streak"
+            val bestDays = "${data.bestStreak ?: 0} days"
+            val bestText = "Best: $bestDays"
+            val bestSpan = android.text.SpannableString(bestText)
+            bestSpan.setSpan(
+                android.text.style.ForegroundColorSpan(Color.parseColor("#64748B")),
+                0,
+                6,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            bestSpan.setSpan(
+                android.text.style.ForegroundColorSpan(Color.parseColor("#F59E0B")),
+                6,
+                bestText.length,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            tvExplore.text = bestSpan
 
             val daysAway = data.daysToNextLevel ?: 0
             val nextLevel = data.nextLevel ?: ""
@@ -141,9 +157,9 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
             val userSuffix = if (firstName.isNotEmpty()) ", $firstName!" else "!"
 
             if (daysAway > 0) {
-                tvQuestHint.text = "⚡ You're $daysAway days away from your next level ($nextLevel) — keep going$userSuffix"
+                tvQuestHint.text = "You're $daysAway days away from your personal best —\nkeep going$userSuffix"
             } else if (nextLevel.isNotEmpty()) {
-                tvQuestHint.text = "⚡ Keep going$userSuffix You are on level ${data.growthLevel ?: ""}"
+                tvQuestHint.text = "Keep going$userSuffix You are on level ${data.growthLevel ?: ""}"
             }
 
             val daysList = data.currentWeek?.days ?: emptyList()
@@ -152,42 +168,44 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
                 val dayView = llQuestDays.getChildAt(i) as? LinearLayout ?: continue
                 val tvCircle = dayView.getChildAt(0) as? TextView ?: continue
                 val tvLabel = dayView.getChildAt(1) as? TextView ?: continue
+                val formattedDay = dayData.day?.lowercase()?.replaceFirstChar { it.uppercase() } ?: ""
 
                 when (dayData.status?.lowercase()) {
                     "completed" -> {
                         tvCircle.background = AppCompatResources.getDrawable(requireContext(), R.drawable.dashboard_day_filled)
                         tvCircle.text = "🔥"
                         tvCircle.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(com.intuit.sdp.R.dimen._12sdp))
-                        tvLabel.text = dayData.day?.uppercase() ?: ""
-                        tvLabel.setTextColor(Color.parseColor("#98A6BC"))
+                        tvLabel.text = formattedDay
+                        tvLabel.setTextColor(Color.parseColor("#64748B"))
                     }
                     "missed" -> {
                         tvCircle.background = AppCompatResources.getDrawable(requireContext(), R.drawable.dashboard_day_missed)
                         tvCircle.text = "•"
                         tvCircle.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(com.intuit.sdp.R.dimen._18sdp))
-                        tvCircle.setTextColor(Color.parseColor("#C85A32"))
-                        tvLabel.text = dayData.day?.uppercase() ?: ""
-                        tvLabel.setTextColor(Color.parseColor("#C85A32"))
+                        tvCircle.setTextColor(Color.parseColor("#EF4444"))
+                        tvLabel.text = formattedDay
+                        tvLabel.setTextColor(Color.parseColor("#EF4444"))
                     }
                     "today" -> {
                         tvCircle.background = AppCompatResources.getDrawable(requireContext(), R.drawable.dashboard_day_today)
-                        tvCircle.text = "•"
-                        tvCircle.setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimension(com.intuit.sdp.R.dimen._18sdp))
-                        tvCircle.setTextColor(ContextCompat.getColor(requireContext(), R.color.blue))
-                        tvLabel.text = "TODAY"
-                        tvLabel.setTextColor(ContextCompat.getColor(requireContext(), R.color.blue))
+                        tvCircle.text = ""
+                        tvLabel.text = "Today"
+                        tvLabel.setTextColor(Color.parseColor("#0068A5"))
+                        tvLabel.typeface = androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_bold)
                     }
                     "upcoming" -> {
                         tvCircle.background = AppCompatResources.getDrawable(requireContext(), R.drawable.dashboard_day_empty)
                         tvCircle.text = ""
-                        tvLabel.text = dayData.day?.uppercase() ?: ""
-                        tvLabel.setTextColor(ContextCompat.getColor(requireContext(), R.color.day_unselected_color))
+                        tvLabel.text = formattedDay
+                        tvLabel.setTextColor(Color.parseColor("#94A3B8"))
+                        tvLabel.typeface = androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_semibold)
                     }
                     else -> {
                         tvCircle.background = AppCompatResources.getDrawable(requireContext(), R.drawable.dashboard_day_empty)
                         tvCircle.text = ""
-                        tvLabel.text = dayData.day?.uppercase() ?: ""
-                        tvLabel.setTextColor(ContextCompat.getColor(requireContext(), R.color.day_unselected_color))
+                        tvLabel.text = formattedDay
+                        tvLabel.setTextColor(Color.parseColor("#94A3B8"))
+                        tvLabel.typeface = androidx.core.content.res.ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_semibold)
                     }
                 }
             }
@@ -206,6 +224,9 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
             clBibleQuest.setOnClickListener {
                 startActivity(Intent(requireActivity(),ChallangeActivity::class.java))
             }
+            tvContinueQuest.setOnClickListener {
+                (requireActivity() as? HomeActivity)?.binding?.llEvent?.performClick()
+            }
             ivQuestCalendar.setOnClickListener {
                 startActivity(Intent(requireActivity(), StreakHistoryActivity::class.java))
             }
@@ -222,6 +243,9 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
             }
             clShop.setOnClickListener {
                 (requireActivity() as HomeActivity).replaceFragment(ShopFragment())
+            }
+            clMyComments.setOnClickListener {
+                startActivity(Intent(requireActivity(), CommentActivity::class.java))
             }
             ivHeaderShop.setOnClickListener {
                 (requireActivity() as HomeActivity).replaceFragment(ShopFragment())
@@ -348,15 +372,22 @@ class DashBoardFragment : Fragment(), Observer<Resource<Any>> {
     override fun onResume() {
         super.onResume()
         binding.ivProfile.loadImage(ApiConstants.IMAGE_BASE_URL+ getPreference("image",""),placeholder = R.drawable.profile_icon)
-        if (getPreference("displayNamePreference",1) == 1){
-            binding.tvTime.text = getPreference("firstName","")
-        }else{
-            binding.tvTime.text = buildString {
-                append(getPreference("firstName",""))
-                append(" ")
-                append(getPreference("lastName",""))
-
+        val displayName = if (getPreference("displayNamePreference", 1) == 1) {
+            getPreference("firstName", "").trim()
+        } else {
+            buildString {
+                append(getPreference("firstName", "").trim())
+                val lastName = getPreference("lastName", "").trim()
+                if (lastName.isNotEmpty()) {
+                    if (isNotEmpty()) append(" ")
+                    append(lastName)
+                }
             }
+        }
+        binding.tvTime.text = if (displayName.isNotEmpty()) {
+            "Hey, $displayName 👋"
+        } else {
+            "Hey 👋"
         }
 
         viewModel.getCounts(requireActivity()).observe(viewLifecycleOwner) {

@@ -9,7 +9,9 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/_3sdp"
-        android:background="#16A34A" />
+        android:layout_marginHorizontal="@dimen/_9sdp"
+        android:background="@drawable/bible_white_card_background"
+        android:backgroundTint="#16A34A" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -46,7 +48,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
             android:text="Quiz Complete!"
             android:textColor="@color/dashboard_card_text"
@@ -63,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:fontFamily="@font/inter"
+            android:fontFamily="@font/source_sans_3"
             android:includeFontPadding="false"
             android:text="Come back tomorrow"
             android:textColor="@color/dashboard_subtitle"
@@ -97,7 +99,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_3sdp"
-                android:fontFamily="@font/inter_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:includeFontPadding="false"
                 android:text="Done today"
                 android:textColor="#166534"

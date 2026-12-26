@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="All"
-            android:fontFamily="@font/poppins"
+            android:fontFamily="@font/source_sans_3"
             android:textColor="#64748B"
             android:textSize="@dimen/_11sdp"
             android:includeFontPadding="false"

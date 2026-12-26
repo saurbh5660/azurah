@@ -38,7 +38,7 @@
             android:id="@+id/tvCat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/urbanist_medium"
+            android:fontFamily="@font/source_sans_3_medium"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="T-Shirts"

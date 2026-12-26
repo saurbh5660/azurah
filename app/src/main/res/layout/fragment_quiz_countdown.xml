@@ -18,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_24sdp"
-        android:fontFamily="@font/inter_bold"
+        android:fontFamily="@font/source_sans_3_bold"
         android:gravity="center"
         android:letterSpacing="0.16"
         android:text="QUIZ • DAY 5"
@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/cinzel_bold"
+        android:fontFamily="@font/source_sans_3_bold"
         android:gravity="center"
         android:text="Esther — Such a Time as This"
         android:textColor="@color/white"
@@ -51,7 +51,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:letterSpacing="0.18"
             android:text="GET READY"
             android:textColor="#9CC8E8"
@@ -61,7 +61,7 @@
             android:id="@+id/tvCountdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/cinzel_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
             android:text="3"
             android:textColor="@color/white"
@@ -92,7 +92,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="5"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_18sdp" />
@@ -100,7 +100,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="QUESTIONS"
                 android:textColor="#9CC8E8"
                 android:textSize="@dimen/_8sdp" />
@@ -118,7 +118,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="30S"
                 android:textColor="#FACC15"
                 android:textSize="@dimen/_18sdp" />
@@ -126,7 +126,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="PER QUESTION"
                 android:textColor="#9CC8E8"
                 android:textSize="@dimen/_8sdp" />
@@ -144,7 +144,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="100"
                 android:textColor="#FACC15"
                 android:textSize="@dimen/_18sdp" />
@@ -152,7 +152,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:text="PTS/CORRECT"
                 android:textColor="#9CC8E8"
                 android:textSize="@dimen/_8sdp" />

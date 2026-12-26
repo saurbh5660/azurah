@@ -2,364 +2,610 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clMainSubscription"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/clMainSubscription"
     android:background="@color/white"
     tools:context=".activity.SubscriptionActivity">
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:src="@drawable/sub_back_image"
-        android:scaleType="centerCrop"/>
-
+    <!-- Top Navy Header Toolbar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#04396B"
+        android:paddingVertical="@dimen/_10sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/backIcon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:paddingVertical="@dimen/_10sdp"
-            android:src="@drawable/back_icon"
-            android:tint="@color/white"
+            android:layout_width="@dimen/_34sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:src="@drawable/back_button1"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- <TextView
-             android:id="@+id/ivHeading"
-             android:layout_width="wrap_content"
-             android:layout_height="wrap_content"
-             android:text="AZRIUS"
-             android:layout_marginTop="@dimen/_16sdp"
-             android:textColor="@color/white"
-             android:includeFontPadding="false"
-             android:fontFamily="@font/cinzel_bold"
-             android:textSize="@dimen/_19sdp"
-             app:layout_constraintEnd_toEndOf="parent"
-             app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toTopOf="parent" />-->
+        <TextView
+            android:id="@+id/ivHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/cinzel_bold"
+            android:includeFontPadding="false"
+            android:text="AZRIUS"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_19sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <TextView
-        android:id="@+id/tvBibleQuest"
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvSubscription"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_24sdp"
-        android:fontFamily="@font/georgia_pro_bold"
-        android:includeFontPadding="false"
-        android:layout_marginHorizontal="@dimen/_16sdp"
-        android:text="Bible Quests"
-        android:textColor="@color/white"
-        android:gravity="center_horizontal"
-        android:textSize="@dimen/_36sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/txtPremium"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/georgia_medium"
-        android:letterSpacing="0.1"
-        android:includeFontPadding="false"
-        android:layout_marginHorizontal="@dimen/_16sdp"
-        android:text="PREMIUM"
-        android:textColor="@color/white"
-        android:gravity="center_horizontal"
-        android:textSize="@dimen/_24sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvBibleQuest" />
-
-    <TextView
-        android:id="@+id/txtGoDeeper"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:fontFamily="@font/georgia_medium"
-        android:includeFontPadding="false"
-        android:lineSpacingExtra="2dp"
-        android:layout_marginHorizontal="@dimen/_16sdp"
-        android:text="Go deeper. Grow Stronger.\n One Quest at a time."
-        android:textColor="@color/white"
-        android:gravity="center_horizontal"
-        android:textSize="@dimen/_14sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtPremium" />
-
-
-
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:layout_height="0dp"
+        android:background="@color/white"
+        android:fillViewport="true"
+        android:overScrollMode="never"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
 
-<!--
-         <LinearLayout
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:orientation="horizontal"
-             android:layout_marginTop="@dimen/_16sdp"
-             android:layout_marginHorizontal="@dimen/_16sdp">
-
-             &lt;!&ndash;<ImageView
-                 android:layout_width="@dimen/_16sdp"
-                 android:layout_height="@dimen/_16sdp"
-                 android:src="@drawable/check"
-                 android:background="@drawable/less_round_corner_background"
-                 app:tint="@color/blue"
-                 android:layout_marginTop="@dimen/_2sdp"
-                 android:contentDescription="@string/app_name"
-                 android:padding="@dimen/_3sdp"/>&ndash;&gt;
-
-             <LinearLayout
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:orientation="vertical"
-                 android:layout_marginStart="@dimen/_8sdp">
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="✅ Unlock Every Bible Quest"
-                     android:textSize="@dimen/_14sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist_semibold" />
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="Get full access to our entire library of Bible Quests, with many more launching soon!"
-                     android:textSize="@dimen/_12sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist" />
-
-
-
-             </LinearLayout>
-
-
-
-         </LinearLayout>
-
-         <LinearLayout
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:orientation="horizontal"
-             android:layout_marginTop="@dimen/_10sdp"
-             android:layout_marginHorizontal="@dimen/_16sdp">
-
-             <LinearLayout
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:orientation="vertical"
-                 android:layout_marginStart="@dimen/_8sdp">
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="✅ Start Multiple Quests at Once"
-                     android:textSize="@dimen/_14sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist_semibold" />
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="With Premium, you can begin two Quests at the same time - perfect for diving into different topics whenever you need them."
-                     android:textSize="@dimen/_12sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist" />
-
-             </LinearLayout>
-
-         </LinearLayout>
-
-         <LinearLayout
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:orientation="horizontal"
-             android:layout_marginTop="@dimen/_10sdp"
-             android:layout_marginHorizontal="@dimen/_16sdp">
-
-             <LinearLayout
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:orientation="vertical"
-                 android:layout_marginStart="@dimen/_8sdp">
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="✅ Help Share God’s Word Globally"
-                     android:textSize="@dimen/_14sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist_semibold" />
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     app:layout_constraintStart_toStartOf="parent"
-                     android:text="Your subscription helps us translate the Quests into more languages and supports the development of new features."
-                     android:textSize="@dimen/_12sdp"
-                     android:textColor="@color/white"
-                     android:includeFontPadding="false"
-                     android:fontFamily="@font/urbanist" />
-
-             </LinearLayout>
-
-         </LinearLayout>-->
-        <TextView
-            android:id="@+id/txtPriceMonthly"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginHorizontal="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:background="@drawable/very_less_round_corner_background"
-            android:backgroundTint="@color/price_color_back"
-            android:fontFamily="@font/urbanist_bold"
-            android:includeFontPadding="false"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:paddingVertical="@dimen/_5sdp"
-            android:text="Only $7.99 a month"
-            android:textColor="@color/white"
-            android:visibility="visible"
-            android:textSize="@dimen/_14sdp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/toolbar" />
-
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:weightSum="2"
-            android:layout_marginHorizontal="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:layout_marginBottom="@dimen/_3sdp">
+            android:paddingBottom="@dimen/_28sdp">
 
-            <com.google.android.material.card.MaterialCardView
+            <!-- Navy Hero Section -->
+            <LinearLayout
+                android:id="@+id/llHeroBanner"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_43sdp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:layout_weight="1"
-                app:cardBackgroundColor="@color/button_color_back"
-                app:cardCornerRadius="@dimen/_16sdp"
-                app:strokeColor="@color/price_color_back"
-                app:strokeWidth="2dp">
+                android:layout_height="wrap_content"
+                android:background="#04396B"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_22sdp"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_38sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <!-- Crown Icon Box -->
+                <FrameLayout
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:background="@drawable/bg_sub_crown_box">
+
+                    <ImageView
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_sub_crown_green" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvHeroTitle"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Build momentum.\nStay consistent."
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_21sdp" />
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnMoreInfo"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:background="@android:color/transparent"
-                        android:fontFamily="@font/poppins_bold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="More Info"
-                        android:textAllCaps="false"
-                        android:textColor="@color/price_color_back"
-                        android:textSize="@dimen/_14sdp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@+id/tvHeroSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Make your Bible Course more interactive with extra features that support your learning, progress and consistency."
+                    android:textColor="#A8C7E2"
+                    android:textSize="@dimen/_11sdp" />
 
+            </LinearLayout>
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- Features White Card Overlapping Hero Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFeatures"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="-20dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardElevation="3dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/llHeroBanner"
+                app:strokeColor="#EEF2F6"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_16sdp"
+                    android:paddingVertical="@dimen/_16sdp">
+
+                    <!-- Feature 1: Daily Quiz -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="top"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            android:background="@drawable/bg_sub_feature_icon">
+
+                            <ImageView
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_sub_book" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:includeFontPadding="false"
+                                android:text="Daily Quiz"
+                                android:textColor="#0F172A"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:fontFamily="@font/source_sans_3"
+                                android:includeFontPadding="false"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Reinforce what you learned each day - test yourself and lock it in"
+                                android:textColor="#64748B"
+                                android:textSize="@dimen/_10sdp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="@dimen/_12sdp"
+                        android:background="#F8FAFC" />
+
+                    <!-- Feature 2: Leaderboard -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="top"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            android:background="@drawable/bg_sub_feature_icon">
+
+                            <ImageView
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_sub_star" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:includeFontPadding="false"
+                                android:text="Leaderboard"
+                                android:textColor="#0F172A"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:fontFamily="@font/source_sans_3"
+                                android:includeFontPadding="false"
+                                android:lineSpacingExtra="2dp"
+                                android:text="See how you rank, follow others and watch your progress grow week by week"
+                                android:textColor="#64748B"
+                                android:textSize="@dimen/_10sdp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="@dimen/_12sdp"
+                        android:background="#F8FAFC" />
+
+                    <!-- Feature 3: Streak Protect -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="top"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            android:background="@drawable/bg_sub_feature_icon">
+
+                            <ImageView
+                                android:layout_width="@dimen/_18sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_sub_shield_check" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_12sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:includeFontPadding="false"
+                                android:text="Streak Protect"
+                                android:textColor="#0F172A"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_3sdp"
+                                android:fontFamily="@font/source_sans_3"
+                                android:includeFontPadding="false"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Life happens - one free pass each month so a missed day never resets your progress"
+                                android:textColor="#64748B"
+                                android:textSize="@dimen/_10sdp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
+            <!-- Start with a 7-day free trial label -->
+            <TextView
+                android:id="@+id/tvStartTrialHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="Start with a 7-day free trial"
+                android:textColor="#8A99AD"
+                android:textSize="@dimen/_11sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardFeatures" />
+
+            <!-- Annual Plan Option -->
+            <LinearLayout
+                android:id="@+id/cardAnnual"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_43sdp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/bg_sub_plan_selected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvStartTrialHeader">
 
-                app:cardBackgroundColor="@color/button_color_back"
-                app:cardCornerRadius="@dimen/_16sdp"
-                app:strokeColor="@color/price_color_back"
-                app:strokeWidth="2dp">
+                <ImageView
+                    android:id="@+id/ivRadioAnnual"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_sub_radio_checked" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnEdit1"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:background="@android:color/transparent"
-                        android:fontFamily="@font/poppins_bold"
-                        android:gravity="center"
+                    <TextView
+                        android:id="@+id/tvAnnualTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:includeFontPadding="false"
-                        android:text="Upgrade Now"
-                        android:textAllCaps="false"
-                        android:textColor="@color/price_color_back"
-                        android:textSize="@dimen/_14sdp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:text="Annual"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_14sdp" />
 
+                    <TextView
+                        android:id="@+id/tvAnnualBilled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="£39.99 billed annually"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
 
-            </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:id="@+id/tvAnnualPricePerMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="£39.99"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_14sdp" />
 
-        </LinearLayout>
+                    <TextView
+                        android:id="@+id/tvAnnualPeriod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="/ annual"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
 
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvTerms"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginHorizontal="@dimen/_16sdp"
-            android:layout_marginBottom="@dimen/_16sdp"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_10sdp" />
+            <!-- Monthly Plan Option -->
+            <LinearLayout
+                android:id="@+id/cardMonthly"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_sub_plan_unselected"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardAnnual">
 
-    </LinearLayout>
+                <ImageView
+                    android:id="@+id/ivRadioMonthly"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_sub_radio_unchecked" />
 
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMonthlyTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="Monthly"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <TextView
+                        android:id="@+id/tvMonthlyBilled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="£4.99 billed monthly"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMonthlyPricePerMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="£4.99"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <TextView
+                        android:id="@+id/tvMonthlyPeriod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="/ month"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Start Free Trial CTA Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEdit1"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_42sdp"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/bg_sub_cta_gold"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:stateListAnimator="@null"
+                android:text="Start free trial"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardMonthly" />
+
+            <!-- Trial Price Disclaimer -->
+            <TextView
+                android:id="@+id/tvTrialDisclaimer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="2dp"
+                android:text="Free for 7 days, then £39.99/year (£3.33/month). Cancel\nanytime"
+                android:textColor="#64748B"
+                android:textSize="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnEdit1" />
+
+            <!-- Terms and Privacy Policy -->
+            <TextView
+                android:id="@+id/tvTerms"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="3dp"
+                android:text="By continuing you agree to our\nTerms and Privacy Policy."
+                android:textColor="#94A3B8"
+                android:textSize="@dimen/_9sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTrialDisclaimer" />
+
+            <!-- Restore Purchases -->
+            <TextView
+                android:id="@+id/tvRestorePurchases"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_6sdp"
+                android:text="Restore purchases"
+                android:textColor="#0369A1"
+                android:textSize="@dimen/_10sdp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTerms" />
+
+            <!-- Legacy hidden views preserved for compatibility -->
+            <TextView
+                android:id="@+id/tvBibleQuest"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtPremium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtGoDeeper"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtPriceMonthly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnMoreInfo"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

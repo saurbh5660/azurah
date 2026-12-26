@@ -352,6 +352,14 @@ class CommonViewModel @Inject constructor(private val commonRepository: CommonRe
         }
     }
 
+    fun buyStreakProtection(map: HashMap<String, String>, activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.buyStreakProtection(map, activity)
+            emit(response)
+        }
+    }
+
     fun getPostList(map: HashMap<String, String>, activity: Activity): LiveData<Resource<Any>> {
         return liveData(Dispatchers.IO) {
             emit(Resource.loading(null))
@@ -1071,10 +1079,10 @@ class CommonViewModel @Inject constructor(private val commonRepository: CommonRe
         }
     }
 
-    fun getNotification(activity: Activity): LiveData<Resource<Any>> {
+    fun getNotification(map: HashMap<String, String>, activity: Activity): LiveData<Resource<Any>> {
         return liveData(Dispatchers.IO) {
             emit(Resource.loading(null))
-            val response = commonRepository.getNotification(activity)
+            val response = commonRepository.getNotification(map, activity)
             emit(response)
         }
     }
@@ -1346,6 +1354,14 @@ class CommonViewModel @Inject constructor(private val commonRepository: CommonRe
         }
     }
 
+    fun getBibleQuestCommentedList(page: Int, limit: Int, sortBy: String, activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.getBibleQuestCommentedList(page, limit, sortBy, activity)
+            emit(response)
+        }
+    }
+
     fun deleteDiscussionComment(id: Int, activity: Activity): LiveData<Resource<Any>> {
         return liveData(Dispatchers.IO) {
             emit(Resource.loading(null))
@@ -1374,6 +1390,38 @@ class CommonViewModel @Inject constructor(private val commonRepository: CommonRe
         return liveData(Dispatchers.IO) {
             emit(Resource.loading(null))
             val response = commonRepository.getGrowthLevels(activity)
+            emit(response)
+        }
+    }
+
+    fun getLeagueLeaderboard(activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.getLeagueLeaderboard(activity)
+            emit(response)
+        }
+    }
+
+    fun getLeagueWeekResult(activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.getLeagueWeekResult(activity)
+            emit(response)
+        }
+    }
+
+    fun markLeagueWeekResultSeen(activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.markLeagueWeekResultSeen(activity)
+            emit(response)
+        }
+    }
+
+    fun getLeagueHowItWorks(activity: Activity): LiveData<Resource<Any>> {
+        return liveData(Dispatchers.IO) {
+            emit(Resource.loading(null))
+            val response = commonRepository.getLeagueHowItWorks(activity)
             emit(response)
         }
     }

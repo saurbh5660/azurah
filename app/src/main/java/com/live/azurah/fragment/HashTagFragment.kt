@@ -32,18 +32,22 @@ class HashTagFragment : Fragment() {
     }
 
     private fun setupHashtagAdapter() {
+        val currentActivity = requireActivity()
         hashtagAdapter = HashtagAdapter(ArrayList()) { hashtag ->
-            with(requireActivity() as AddPostCaptionActivity){
-                insertHashtagIntoEditText(hashtag.name ?: "")
+            if (currentActivity is com.live.azurah.activity.AddPostActivity) {
+                currentActivity.insertHashtagIntoEditText(hashtag.name ?: "")
+                requireActivity().supportFragmentManager.popBackStack()
+            } else if (currentActivity is AddPostCaptionActivity) {
+                currentActivity.insertHashtagIntoEditText(hashtag.name ?: "")
                 requireActivity().supportFragmentManager.popBackStack()
             }
         }
-        var list = ArrayList<HashTagResponse.Body.Data>()
-        with(requireActivity() as AddPostCaptionActivity){
-         list = hashTagList
+        val list: ArrayList<HashTagResponse.Body.Data> = when (currentActivity) {
+            is com.live.azurah.activity.AddPostActivity -> currentActivity.hashTagList
+            is AddPostCaptionActivity -> currentActivity.hashTagList
+            else -> ArrayList()
         }
         binding.rvHashTag.adapter = hashtagAdapter
         hashtagAdapter.updateList(list)
-
     }
 }

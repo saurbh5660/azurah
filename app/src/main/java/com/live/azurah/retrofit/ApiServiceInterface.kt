@@ -215,6 +215,10 @@ interface ApiServiceInterface {
     @GET(ApiConstants.STREAK_CALENDAR)
     suspend fun getStreakCalendar(@QueryMap map: HashMap<String, String>): StreakCalendarResponse
 
+    @FormUrlEncoded
+    @POST(ApiConstants.BIBLE_QUEST_STREAK_BUY_PROTECTION)
+    suspend fun buyStreakProtection(@FieldMap map: HashMap<String, String>): CommonResponse
+
     @GET(ApiConstants.POST_LIST)
     suspend fun getPostList(@QueryMap map: HashMap<String, String>): PostResponse
 
@@ -500,7 +504,7 @@ interface ApiServiceInterface {
     suspend fun markAsRestart(@FieldMap map: HashMap<String, String>): CommonResponse
 
     @GET(ApiConstants.NOTIFICATION_LISTING)
-    suspend fun getNotifications(): NotificationListingResponse
+    suspend fun getNotifications(@QueryMap map: HashMap<String, String>): NotificationListingResponse
 
     @GET(ApiConstants.HOME_SEARCH)
     suspend fun getHomeSearch(@QueryMap map: HashMap<String, String>): HomeSearchResposne
@@ -626,6 +630,13 @@ interface ApiServiceInterface {
     @DELETE(ApiConstants.BIBLE_QUEST_DISCUSSION_COMMENT_DELETE)
     suspend fun deleteDiscussionComment(@Path("id") id: Int): com.live.azurah.model.CommonResponse
 
+    @GET(ApiConstants.BIBLE_QUEST_DISCUSSION_COMMENTED_LIST)
+    suspend fun getBibleQuestCommentedList(
+        @Query("page") page: Int,
+        @Query("limit") limit: Int,
+        @Query("sort_by") sortBy: String
+    ): com.live.azurah.model.BibleQuestCommentedResponse
+
     @GET(ApiConstants.LEADERBOARD)
     suspend fun getLeaderboard(): com.live.azurah.model.LeaderboardResponse
 
@@ -634,4 +645,16 @@ interface ApiServiceInterface {
 
     @GET(ApiConstants.BIBLE_QUEST_GROWTH_LEVELS)
     suspend fun getGrowthLevels(): com.live.azurah.model.GrowthLevelsResponse
+
+    @GET(ApiConstants.LEAGUE_LEADERBOARD)
+    suspend fun getLeagueLeaderboard(): com.live.azurah.model.LeagueLeaderboardResponse
+
+    @GET(ApiConstants.LEAGUE_WEEK_RESULT)
+    suspend fun getLeagueWeekResult(): com.live.azurah.model.WeekResultResponse
+
+    @PUT(ApiConstants.LEAGUE_WEEK_RESULT_SEEN)
+    suspend fun markLeagueWeekResultSeen(): CommonResponse
+
+    @GET(ApiConstants.LEAGUE_HOW_IT_WORKS)
+    suspend fun getLeagueHowItWorks(): com.live.azurah.model.HowItWorksResponse
 }

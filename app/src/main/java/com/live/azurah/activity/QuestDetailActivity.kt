@@ -51,6 +51,7 @@ import com.live.azurah.retrofit.ApiConstants
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Resource
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.containsBannedWord
 import com.live.azurah.util.formatCount
 import com.live.azurah.util.getPreference
@@ -149,7 +150,7 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
 
     private fun initListener() {
         with(binding) {
-            if (from == "prayer" || from == "testimony") {
+            if (from == "prayer") {
                 tvPrayers.visibility = View.VISIBLE
                 dotPrayer.visibility = View.VISIBLE
                 ivPrayer.visibility = View.VISIBLE
@@ -202,15 +203,17 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
                     if (data.is_praise == 1) {
                         data.is_praise = 0
                         data.praiseCount = (data.praiseCount ?: 0).minus(1)
+                        ivPrayer.setImageResource(R.drawable.prayer_icon)
                         ivPrayer.imageTintList =
                             ContextCompat.getColorStateList(this@QuestDetailActivity, R.color.black)
 
                     } else {
                         data.is_praise = 1
                         data.praiseCount = (data.praiseCount ?: 0).plus(1)
+                        ivPrayer.setImageResource(R.drawable.selected_prayer_icon)
                         ivPrayer.imageTintList = ContextCompat.getColorStateList(
                             this@QuestDetailActivity,
-                            R.color.golden_yellow
+                            R.color.blue11
                         )
 
                     }
@@ -385,17 +388,10 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
         }*/
 
     private fun setPopUpWindow(view1: View) {
-        val view = MenuReportBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            500,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view) {
-            tvHaveDone.setOnClickListener {
-                myPopupWindow.dismiss()
+        ForumBottomSheets.showPostOptionsBottomSheet(
+            context = this,
+            username = this@QuestDetailActivity.data.user?.username,
+            onReportPost = {
                 startActivity(
                     Intent(
                         this@QuestDetailActivity,
@@ -404,11 +400,10 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
                         putExtra("from", from)
                         putExtra("id", this@QuestDetailActivity.data.id.toString())
                         putExtra("reportedTo", this@QuestDetailActivity.data.userId.toString())
+                        putExtra("username", this@QuestDetailActivity.data.user?.username.toString())
                     })
-            }
-
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onReportUser = {
                 startActivity(
                     Intent(
                         this@QuestDetailActivity,
@@ -420,17 +415,12 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
                             "username",
                             this@QuestDetailActivity.data.user?.username.toString()
                         )
-
                     })
-            }
-
-            tvBlockUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onBlockUser = {
                 sureDialog()
             }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, 6)
+        )
     }
 
     private fun showMessageDialog() {
@@ -711,11 +701,13 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
                             }
 
                             if (item?.is_praise == 1) {
+                                ivPrayer.setImageResource(R.drawable.selected_prayer_icon)
                                 ivPrayer.imageTintList = ContextCompat.getColorStateList(
                                     this@QuestDetailActivity,
-                                    R.color.golden_yellow
+                                    R.color.blue11
                                 )
                             } else {
+                                ivPrayer.setImageResource(R.drawable.prayer_icon)
                                 ivPrayer.imageTintList = ContextCompat.getColorStateList(
                                     this@QuestDetailActivity,
                                     R.color.black
@@ -750,17 +742,19 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
         item: CommentResponse.Replies?,
         notificationId: String
     ) {
-        val view = MenuReportCommentBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view) {
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
+        val commentUsername = item?.user?.username ?: model.user?.username
+        val subtitle = if (!commentUsername.isNullOrBlank()) {
+            "Report $commentUsername's comment"
+        } else {
+            "Tell us what's wrong with it"
+        }
+        ForumBottomSheets.showCommentOptionsBottomSheet(
+            context = this,
+            showReport = true,
+            reportTitle = "Report comment",
+            reportSubtitle = subtitle,
+            showDelete = false,
+            onReport = {
                 startActivity(
                     Intent(
                         this@QuestDetailActivity,
@@ -772,37 +766,15 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
                             putExtra("reportedTo", item.user_id.toString())
                             putExtra("postId", item.post_id.toString())
                             putExtra("username", item.user?.username.toString())
-
                         } else {
                             putExtra("id", model.id.toString())
                             putExtra("reportedTo", model.user_id.toString())
                             putExtra("postId", model.post_id.toString())
                             putExtra("username", model.user?.username.toString())
                         }
-
                     })
             }
-            ivUser.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(
-                    Intent(
-                        this@QuestDetailActivity,
-                        ReportUserActivity::class.java
-                    ).apply {
-                        putExtra("from", "postComment")
-                        if (item != null) {
-                            putExtra("id", item.id.toString())
-                            putExtra("reportedTo", item.user_id.toString())
-                            putExtra("postId", item.post_id.toString())
-                        } else {
-                            putExtra("id", model.id.toString())
-                            putExtra("reportedTo", model.user_id.toString())
-                            putExtra("postId", model.post_id.toString())
-                        }
-                    })
-            }
-        }
-        myPopupWindow.showAsDropDown(view1, 0, -40)
+        )
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
@@ -1053,7 +1025,7 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
         })
 
         commentList.clear()
-        commentAdapter = CommentAdapter(this, commentList)
+        commentAdapter = CommentAdapter(this, commentList, showMoreButton = true)
         binding.rvComments.adapter = commentAdapter
         commentAdapter?.menuListener = { pos, view, repPos, mainComment, item, notificationId ->
             if (data.user?.id.toString() == getPreference("id", "")) {
@@ -2215,27 +2187,14 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
         commentId: String,
         notificationId: String
     ) {
-        val view = MenuReportMemberBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view) {
-            ivUser.setImageResource(R.drawable.del_icon)
-            ivUser.imageTintList =
-                ContextCompat.getColorStateList(this@QuestDetailActivity, R.color.black)
-            tvNotDone.text = "Delete Comment"
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
+        ForumBottomSheets.showCommentOptionsBottomSheet(
+            context = this,
+            showReport = false,
+            showDelete = true,
+            onDelete = {
                 deletePost(pos, repPos, commentId, notificationId)
-
             }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, -80)
+        )
     }
 
     private fun setPopUpWindowReportDelete(
@@ -2247,69 +2206,42 @@ class QuestDetailActivity : AppCompatActivity(), Observer<Resource<Any>> {
         item: CommentResponse.Replies?,
         notificationId: String
     ) {
-        val view = MenuReportDeleteDialogBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view) {
-            clDeleteUser.setOnClickListener {
-                myPopupWindow.dismiss()
+        val commentUsername = item?.user?.username ?: mainComment.user?.username
+        val subtitle = if (!commentUsername.isNullOrBlank()) {
+            "Report $commentUsername's comment"
+        } else {
+            "Tell us what's wrong with it"
+        }
+        ForumBottomSheets.showCommentOptionsBottomSheet(
+            context = this,
+            showReport = true,
+            reportTitle = "Report comment",
+            reportSubtitle = subtitle,
+            showDelete = true,
+            onReport = {
+                startActivity(
+                    Intent(
+                        this@QuestDetailActivity,
+                        ReportUserActivity::class.java
+                    ).apply {
+                        putExtra("from", "postComment")
+                        if (item != null) {
+                            putExtra("id", item.id.toString())
+                            putExtra("reportedTo", item.user_id.toString())
+                            putExtra("postId", item.post_id.toString())
+                            putExtra("username", item.user?.username.toString())
+                        } else {
+                            putExtra("id", mainComment.id.toString())
+                            putExtra("reportedTo", mainComment.user_id.toString())
+                            putExtra("postId", mainComment.post_id.toString())
+                            putExtra("username", mainComment.user?.username.toString())
+                        }
+                    })
+            },
+            onDelete = {
                 deletePost(pos, repPos, commentId, notificationId)
             }
-
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(
-                    Intent(
-                        this@QuestDetailActivity,
-                        ReportUserActivity::class.java
-                    ).apply {
-                        putExtra("from", "postComment")
-                        if (item != null) {
-                            putExtra("id", item.id.toString())
-                            putExtra("reportedTo", item.user_id.toString())
-                            putExtra("postId", item.post_id.toString())
-                            putExtra("username", item.user?.username.toString())
-
-                        } else {
-                            putExtra("id", mainComment.id.toString())
-                            putExtra("reportedTo", mainComment.user_id.toString())
-                            putExtra("postId", mainComment.post_id.toString())
-                            putExtra("username", mainComment.user?.username.toString())
-                        }
-
-                    })
-            }
-            ivUser.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(
-                    Intent(
-                        this@QuestDetailActivity,
-                        ReportUserActivity::class.java
-                    ).apply {
-                        putExtra("from", "postComment")
-                        if (item != null) {
-                            putExtra("id", item.id.toString())
-                            putExtra("reportedTo", item.user_id.toString())
-                            putExtra("postId", item.post_id.toString())
-                            putExtra("username", item.user?.username.toString())
-
-                        } else {
-                            putExtra("id", mainComment.id.toString())
-                            putExtra("reportedTo", mainComment.user_id.toString())
-                            putExtra("postId", mainComment.post_id.toString())
-                            putExtra("username", mainComment.user?.username.toString())
-
-                        }
-                    })
-            }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, -80)
+        )
     }
 
     private fun deletePost(pos: Int, repPos: Int, commentId: String, notificationId: String) {

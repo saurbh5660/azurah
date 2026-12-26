@@ -39,13 +39,13 @@ class AddPostCategoryAdapter(
                 clCat.strokeColor = Color.parseColor("#2F80ED")
                 clCat.strokeWidth = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._1sdp) * 3 / 2
                 tvCat.setTextColor(Color.parseColor("#2F80ED"))
-                tvCat.typeface = ResourcesCompat.getFont(ctx, R.font.poppins_semibold)
+                tvCat.typeface = ResourcesCompat.getFont(ctx, R.font.source_sans_3_semibold)
             } else {
                 clCat.setCardBackgroundColor(ColorStateList.valueOf(Color.parseColor("#F8FAFC")))
                 clCat.strokeColor = Color.parseColor("#E2E8F0")
                 clCat.strokeWidth = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._1sdp)
                 tvCat.setTextColor(Color.parseColor("#7B8B9E"))
-                tvCat.typeface = ResourcesCompat.getFont(ctx, R.font.poppins_medium)
+                tvCat.typeface = ResourcesCompat.getFont(ctx, R.font.source_sans_3_medium)
             }
 
             clCat.setOnClickListener {

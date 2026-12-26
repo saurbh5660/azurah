@@ -1,17 +1,15 @@
 package com.live.azurah.activity
 
-
+import android.content.res.ColorStateList
 import android.graphics.Color
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
-import android.text.Spannable
 import android.text.SpannableString
 import android.text.TextWatcher
 import android.text.style.ForegroundColorSpan
-import android.util.Log
 import android.widget.TextView
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
@@ -20,9 +18,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.Observer
-import com.google.android.material.textfield.TextInputLayout
 import com.live.azurah.R
-import com.live.azurah.adapter.CategoryAdapter
 import com.live.azurah.databinding.ActivityAddPrayerRequestTestimoneyBinding
 import com.live.azurah.model.CategoryModel
 import com.live.azurah.model.CommonResponse
@@ -30,72 +26,78 @@ import com.live.azurah.model.CommunityCategoryResponse
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Resource
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.containsBannedWord
-import com.live.azurah.util.set30Characters
 import com.live.azurah.util.showCustomSnackbar
 import com.live.azurah.viewmodel.CommonViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class AddPrayerRequestTestimonies : AppCompatActivity(),Observer<Resource<Any>> {
+class AddPrayerRequestTestimonies : AppCompatActivity(), Observer<Resource<Any>> {
     private lateinit var binding: ActivityAddPrayerRequestTestimoneyBinding
     private val catList = ArrayList<CategoryModel>()
-    //   private val loaderDialog by lazy { LoaderDialog(this) }
     private val viewModel by viewModels<CommonViewModel>()
-    private var categoryAdapter: CategoryAdapter? = null
     private var selectedCategory = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAddPrayerRequestTestimoneyBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        window.statusBarColor = Color.parseColor("#0068A5")
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.white)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
+        val bottomPad = (16 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val params = binding.statusBarView.layoutParams
+            if (params.height != systemBars.top) {
+                params.height = systemBars.top
+                binding.statusBarView.layoutParams = params
+            }
+            binding.clBottomBar.updatePadding(
+                bottom = maxOf(systemBars.bottom, ime.bottom) + bottomPad
             )
             view.updatePadding(
                 left = systemBars.left,
-                bottom = systemBars.bottom,
-                right = systemBars.right,
-                top = systemBars.top
+                right = systemBars.right
             )
             insets
         }
 
         initListener()
-        setCatAdapter()
         val postType = intent.getStringExtra("type")
         if (postType == "1") {
-            binding.ivTestimoney.performClick()
+            binding.llTestimoney.performClick()
         } else {
-            binding.ivPrayerRequest.performClick()
+            binding.llPrayerRequest.performClick()
         }
     }
 
     private fun getPrayerCategoryList() {
-        val map = HashMap<String,String>()
+        val map = HashMap<String, String>()
         map["page"] = "1"
         map["limit"] = "50"
-        viewModel.getPrayerCategoryList(map,this).observe(this,this)
+        viewModel.getPrayerCategoryList(map, this).observe(this, this)
     }
 
     private fun getTestimonyCategoryList() {
-        val map = HashMap<String,String>()
+        val map = HashMap<String, String>()
         map["page"] = "1"
         map["limit"] = "50"
-        viewModel.getTestimonyCategoryList(map,this).observe(this,this)
+        viewModel.getTestimonyCategoryList(map, this).observe(this, this)
     }
 
     private fun initListener() {
-        with(binding){
-            formatFeedbackHint("Select a Category*",tvCategory)
+        with(binding) {
+            formatRequiredLabel("Title *", tvTitleLabel)
+            formatOptionalLabel("Category (optional)", tvCategoryLabel)
 
             backIcon.setOnClickListener {
                 onBackPressedDispatcher.onBackPressed()
             }
+
             btnPost.setOnClickListener {
                 if (containsBannedWord(binding.etTitle.text.toString().trim())) {
                     showCustomSnackbar(
@@ -114,231 +116,207 @@ class AddPrayerRequestTestimonies : AppCompatActivity(),Observer<Resource<Any>> 
                     return@setOnClickListener
                 }
                 addRequest()
-//                startActivity(Intent(this@AddPrayerRequestTestimonies,UploadActivity::class.java))
             }
-            ivPrayerRequest.setOnClickListener {
-                ivPrayerRequest.setImageResource(R.drawable.selected_radio_prayer)
-                ivTestimoney.setImageResource(R.drawable.unselected_radio_prayer)
+
+            llPrayerRequest.setOnClickListener {
                 selectedCategory = 1
+                updateTypeSelectionUI(isPrayer = true)
+                resetCategoryPicker()
                 getPrayerCategoryList()
             }
 
-            ivTestimoney.setOnClickListener {
-                ivTestimoney.setImageResource(R.drawable.selected_radio_prayer)
-                ivPrayerRequest.setImageResource(R.drawable.unselected_radio_prayer)
+            llTestimoney.setOnClickListener {
                 selectedCategory = 2
+                updateTypeSelectionUI(isPrayer = false)
+                resetCategoryPicker()
                 getTestimonyCategoryList()
             }
 
-            tlTitle.addOnEditTextAttachedListener {
-                formatHint("Title*",tlTitle,etTitle.isFocused)
+            clCategoryPicker.setOnClickListener {
+                if (catList.isEmpty()) return@setOnClickListener
+                ForumBottomSheets.showCategoryPickerBottomSheet(this@AddPrayerRequestTestimonies, catList) { chosen ->
+                    if (chosen != null) {
+                        tvSelectedCategory.text = chosen.name
+                        tvSelectedCategory.setTextColor(Color.parseColor("#0F172A"))
+                    } else {
+                        resetCategoryPicker()
+                    }
+                }
             }
 
             etTitle.setOnFocusChangeListener { _, hasFocus ->
-                formatHint("Title*",tlTitle,hasFocus)
-            }
-
-            tlPostDes.addOnEditTextAttachedListener {
-                formatHint("Write your Post*",tlPostDes,etPostDesc.isFocused)
+                clTitleBox.setBackgroundResource(
+                    if (hasFocus) R.drawable.bg_outlined_field_focused else R.drawable.bg_outlined_field_normal
+                )
             }
 
             etPostDesc.setOnFocusChangeListener { _, hasFocus ->
-                formatHint("Write your Post*",tlPostDes,hasFocus)
+                clDescBox.setBackgroundResource(
+                    if (hasFocus) R.drawable.bg_outlined_field_focused else R.drawable.bg_outlined_field_normal
+                )
             }
 
-            val hintTypeface = ResourcesCompat.getFont(this@AddPrayerRequestTestimonies,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@AddPrayerRequestTestimonies,R.font.poppins)
-
-            tlPostDes.typeface = hintTypeface
-            etPostDesc.typeface = editTextTypeface
-
-            tlTitle.typeface = hintTypeface
-            etTitle.typeface = editTextTypeface
-
             etTitle.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-
-                }
-
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    if (s.toString().trim().isNotEmpty() && binding.etPostDesc.text.toString().trim().isNotEmpty()){
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.blue)
-                        binding.btnPost.isEnabled = true
-                    }else{
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.button_grey)
-                        binding.btnPost.isEnabled = false
-                    }
-
-                    if (s.toString().trim().isNotEmpty()) {
-                        tvTitleWords.text = buildString {
-                            append(set30Characters(s.toString().length))
-                            append(" characters")
-                        }
-                    } else {
-                        tvTitleWords.text = buildString {
-                            append("30 characters")
-                        }
-                    }
-
+                    tvTitleWords.text = "${s?.length ?: 0}/60"
+                    updatePostButtonState()
                 }
-
-                override fun afterTextChanged(s: Editable?) {
-
-                }
-
+                override fun afterTextChanged(s: Editable?) {}
             })
 
-            binding.etPostDesc.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-
-                }
-
+            etPostDesc.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    if (s.toString().trim().isNotEmpty() && binding.etTitle.text.toString().trim().isNotEmpty()){
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.blue)
-                        binding.btnPost.isEnabled = true
-                    }else{
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.button_grey)
-                        binding.btnPost.isEnabled = false
-                    }
-
-                    if (s.toString().trim().isNotEmpty()){
-                        val wordCount = countWords(s.toString())
-                        tvWords.text = (150 - wordCount).toString()+ " words"
-                        if (wordCount > 150){
-                            val trimmedText = trimToWordLimit(s.toString(), 150)
-                            binding.etPostDesc.setText(trimmedText)
-                            binding.etPostDesc.setSelection(trimmedText.length)
-                        }
-                    }else{
-                        tvWords.text = "150 words"
-                    }
+                    tvWords.text = "${s?.length ?: 0}/1000"
+                    updatePostButtonState()
                 }
-
-                override fun afterTextChanged(s: Editable?) {
-
-                }
+                override fun afterTextChanged(s: Editable?) {}
             })
         }
     }
 
-    private fun addRequest(){
+    private fun updateTypeSelectionUI(isPrayer: Boolean) {
+        val semibold = ResourcesCompat.getFont(this, R.font.source_sans_3_semibold)
+        val bold = ResourcesCompat.getFont(this, R.font.source_sans_3_bold)
+        val dark = Color.parseColor("#0F172A")
+        val muted = Color.parseColor("#64748B")
+
+        with(binding) {
+            if (isPrayer) {
+                ivHeading.text = "Share a prayer request"
+                llPrayerRequest.setBackgroundResource(R.drawable.bg_segmented_tab_selected)
+                llPrayerRequest.elevation = 2f
+                tvPrayerTab.setTextColor(dark)
+                tvPrayerTab.typeface = bold
+
+                llTestimoney.background = null
+                llTestimoney.elevation = 0f
+                tvTestimonyTab.setTextColor(muted)
+                tvTestimonyTab.typeface = semibold
+
+                formatRequiredLabel("Your prayer request *", tvDescLabel)
+                tvHelperNote.text = "You'll get a notification when someone prays for you."
+            } else {
+                ivHeading.text = "Share a testimony"
+                llTestimoney.setBackgroundResource(R.drawable.bg_segmented_tab_selected)
+                llTestimoney.elevation = 2f
+                tvTestimonyTab.setTextColor(dark)
+                tvTestimonyTab.typeface = bold
+
+                llPrayerRequest.background = null
+                llPrayerRequest.elevation = 0f
+                tvPrayerTab.setTextColor(muted)
+                tvPrayerTab.typeface = semibold
+
+                formatRequiredLabel("Your testimony *", tvDescLabel)
+                tvHelperNote.text = "Everyone on Azrius can see your testimony."
+            }
+        }
+    }
+
+    private fun resetCategoryPicker() {
+        binding.tvSelectedCategory.text = "Choose a category"
+        binding.tvSelectedCategory.setTextColor(Color.parseColor("#94A3B8"))
+    }
+
+    private fun updatePostButtonState() {
+        val ready = binding.etTitle.text.toString().trim().isNotEmpty() &&
+            binding.etPostDesc.text.toString().trim().isNotEmpty()
+        binding.btnPost.isEnabled = ready
+        binding.btnPost.backgroundTintList = ColorStateList.valueOf(
+            if (ready) Color.parseColor("#0068A5") else Color.parseColor("#CBD5E1")
+        )
+    }
+
+    private fun addRequest() {
         if (selectedCategory == 0) {
             showCustomSnackbar(this, binding.root, "Please select category!")
             return
         }
         val selectedId = catList.firstOrNull { it.isSelected }?.id ?: ""
 
-        val map = HashMap<String,String>()
+        val map = HashMap<String, String>()
         map["title"] = binding.etTitle.text.toString().trim()
         map["description"] = binding.etPostDesc.text.toString().trim()
         map["category_type"] = selectedCategory.toString()
 
-        if (selectedId.isNotEmpty()){
+        if (selectedId.isNotEmpty()) {
             if (selectedCategory == 1) {
                 map["prayer_category_id"] = selectedId
-                viewModel.addPrayer(map,this).observe(this,this)
-            }else {
-                map["testimony_category_id"] =selectedId
-                viewModel.addTestimony(map,this).observe(this,this)
+                viewModel.addPrayer(map, this).observe(this, this)
+            } else {
+                map["testimony_category_id"] = selectedId
+                viewModel.addTestimony(map, this).observe(this, this)
             }
-        }else{
+        } else {
             if (selectedCategory == 1) {
-                viewModel.addPrayer(map,this).observe(this,this)
-            }else {
-                viewModel.addTestimony(map,this).observe(this,this)
+                viewModel.addPrayer(map, this).observe(this, this)
+            } else {
+                viewModel.addTestimony(map, this).observe(this, this)
             }
         }
     }
 
-    private fun setCatAdapter() {
-        categoryAdapter = CategoryAdapter(this,catList,2)
-        binding.rvCategory.adapter = categoryAdapter
-    }
-
-    private fun formatHint(text: String, view: TextInputLayout, focus:Boolean) {
-        view.hint = ""
-        val asteriskIndex = text.indexOf("*")
-
-        Log.d("dfdgd",focus.toString())
-        val spannableString = SpannableString(text)
-        spannableString.setSpan(
-            ForegroundColorSpan(if (focus) ContextCompat.getColor(this,R.color.blue) else ContextCompat.getColor(this,R.color.light_black)),
+    private fun formatRequiredLabel(text: String, view: TextView) {
+        val starIdx = text.indexOf('*')
+        if (starIdx == -1) {
+            view.text = text
+            return
+        }
+        val spannable = SpannableString(text)
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#0F172A")),
             0,
-            asteriskIndex,
+            starIdx,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        spannableString.setSpan(
-            ForegroundColorSpan(ContextCompat.getColor(this,R.color.star_red_color)),
-            asteriskIndex,
-            asteriskIndex + 1,
+        spannable.setSpan(
+            ForegroundColorSpan(ContextCompat.getColor(this, R.color.star_red_color)),
+            starIdx,
+            starIdx + 1,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        view.hint = spannableString
+        view.text = spannable
     }
 
-
-    private fun formatFeedbackHint(text: String, view: TextView){
-        val spannableString = SpannableString(text)
-        val redSpan = ForegroundColorSpan(Color.RED)
-        spannableString.setSpan(
-            redSpan,
-            text.indexOf('*'),
-            text.indexOf('*') + 1,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-        val blueSpan = ForegroundColorSpan(ContextCompat.getColor(this,R.color.light_black))
-        spannableString.setSpan(
-            blueSpan,
+    private fun formatOptionalLabel(text: String, view: TextView) {
+        val optIdx = text.indexOf("(optional)")
+        if (optIdx == -1) {
+            view.text = text
+            return
+        }
+        val spannable = SpannableString(text)
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#0F172A")),
             0,
-            text.indexOf('*'),
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            optIdx,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-
-        view.text = spannableString
-    }
-
-    private fun countWords(text: String): Int {
-        val words = text.trim().split("\\s+".toRegex())
-        return words.size
-    }
-
-    private fun trimToWordLimit(text: String, limit: Int): String {
-        val words = text.trim().split("\\s+".toRegex())
-        return words.take(limit).joinToString(" ")
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#64748B")),
+            optIdx,
+            text.length,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        view.text = spannable
     }
 
     override fun onChanged(value: Resource<Any>) {
         when (value.status) {
             Status.SUCCESS -> {
-               LoaderDialog.dismiss()
+                LoaderDialog.dismiss()
                 when (value.data) {
                     is CommonResponse -> {
                         showCustomSnackbar(this, binding.root, "Post added Successfully.")
-//                        LocalBroadcastManager.getInstance(this).sendBroadcast(Intent("addPrayRequest"))
-//                        finish()
-                      /*  startActivity(Intent(this, HomeActivity::class.java).apply {
-                            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                        })*/
                         finish()
                     }
                     is CommunityCategoryResponse -> {
                         catList.clear()
                         value.data.body?.data?.let {
-                            val list =  it.map { CategoryModel(name = it?.name.toString(), id = it?.id.toString()) }
+                            val list = it.map { CategoryModel(name = it?.name.toString(), id = it?.id.toString()) }
                             catList.addAll(list)
                         }
-                        categoryAdapter?.notifyDataSetChanged()
                     }
                 }
             }
@@ -346,10 +324,9 @@ class AddPrayerRequestTestimonies : AppCompatActivity(),Observer<Resource<Any>> 
                 LoaderDialog.show(this)
             }
             Status.ERROR -> {
-               LoaderDialog.dismiss()
+                LoaderDialog.dismiss()
                 showCustomSnackbar(this, binding.root, value.message.toString())
             }
         }
     }
-
 }

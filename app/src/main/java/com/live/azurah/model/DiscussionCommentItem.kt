@@ -14,5 +14,6 @@ data class DiscussionCommentItem(
     @SerializedName("user") val user: UserModel? = null,
     @SerializedName(value = "discussion_comment_tags", alternate = ["post_comment_tags"])
     val discussion_comment_tags: ArrayList<CommentResponse.PostCommentTag> = ArrayList(),
-    @SerializedName("tagged_user_data") val tagged_user_data: CommentResponse.TaggedUserData? = null
+    @SerializedName("tagged_user_data") val tagged_user_data: CommentResponse.TaggedUserData? = null,
+    @SerializedName("replies") var replies: ArrayList<CommentResponse.Replies> = ArrayList()
 )

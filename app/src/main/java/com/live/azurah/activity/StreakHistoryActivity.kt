@@ -34,25 +34,34 @@ class StreakHistoryActivity : AppCompatActivity() {
     private val viewModel by viewModels<CommonViewModel>()
     private val displayedMonth: Calendar = Calendar.getInstance()
 
+    private var currentLeftShields: Int = 0
+
+    private val streakProtectLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            fetchCalendarData()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityStreakHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         window.statusBarColor = getColor(R.color.dashboard_primary)
-        binding.root.setBackgroundColor(getColor(R.color.dashboard_primary))
-        binding.contentLayout.setBackgroundColor(getColor(R.color.white))
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
+            binding.header.updatePadding(top = systemBars.top)
             view.updatePadding(
                 left = systemBars.left,
-                top = systemBars.top,
+                bottom = systemBars.bottom,
                 right = systemBars.right,
-                bottom = systemBars.bottom
+                top = 0
             )
             insets
         }
@@ -68,17 +77,19 @@ class StreakHistoryActivity : AppCompatActivity() {
             displayedMonth.add(Calendar.MONTH, 1)
             fetchCalendarData()
         }
+        binding.tvViewPricing.setOnClickListener {
+            val intent = android.content.Intent(this, StreakProtectActivity::class.java).apply {
+                putExtra(StreakProtectActivity.EXTRA_SHIELD_COUNT, currentLeftShields)
+            }
+            streakProtectLauncher.launch(intent)
+        }
 
         fetchCalendarData()
     }
 
     private fun fetchCalendarData() {
         val monthQuery = SimpleDateFormat("yyyy-MM", Locale.US).format(displayedMonth.time)
-        binding.tvMonth.text = SimpleDateFormat("MMMM yyyy", Locale.US)
-            .format(displayedMonth.time)
-            .uppercase(Locale.US)
-        binding.tvPrev.setTextColor(ContextCompat.getColor(this, R.color.blue))
-        binding.tvNext.setTextColor(ContextCompat.getColor(this, R.color.blue))
+        binding.tvMonth.text = SimpleDateFormat("MMMM yyyy", Locale.US).format(displayedMonth.time)
 
         binding.shimmerCalendarLayout.visible()
         binding.shimmerCalendarLayout.startShimmer()
@@ -97,8 +108,10 @@ class StreakHistoryActivity : AppCompatActivity() {
                         is StreakCalendarResponse -> {
                             val data = value.data.body
                             if (data != null) {
+                                currentLeftShields = data.leftStreakProtect ?: 0
                                 binding.tvCurrentStreak.text = (data.currentStreak ?: 0).toString()
                                 binding.tvPersonalBest.text = (data.bestStreak ?: 0).toString()
+                                binding.tvShieldLeft.text = currentLeftShields.toString()
                                 renderCalendarGrid(data)
                             }
                         }
@@ -173,9 +186,9 @@ class StreakHistoryActivity : AppCompatActivity() {
                 layoutParams = weightedParams(height = dp(24), margin = 0)
                 gravity = Gravity.CENTER
                 text = label
-                setTextColor(ContextCompat.getColor(this@StreakHistoryActivity, R.color.dashboard_subtitle))
+                setTextColor(ContextCompat.getColor(this@StreakHistoryActivity, R.color.search_grey))
                 textSize = 10f
-                typeface = ResourcesCompat.getFont(this@StreakHistoryActivity, R.font.poppins_semibold)
+                typeface = ResourcesCompat.getFont(this@StreakHistoryActivity, R.font.source_sans_3_bold)
                 includeFontPadding = false
             })
         }
@@ -202,14 +215,14 @@ class StreakHistoryActivity : AppCompatActivity() {
 
     private fun createDayCell(day: Int, status: DayStatus): View {
         return LinearLayout(this).apply {
-            layoutParams = weightedParams(height = dp(40))
+            layoutParams = weightedParams(height = dp(42))
             gravity = Gravity.CENTER
             addView(TextView(this@StreakHistoryActivity).apply {
-                layoutParams = LinearLayout.LayoutParams(dp(34), dp(36))
+                layoutParams = LinearLayout.LayoutParams(dp(36), dp(36))
                 gravity = Gravity.CENTER
                 text = day.toString()
                 textSize = 13f
-                typeface = ResourcesCompat.getFont(this@StreakHistoryActivity, R.font.poppins_semibold)
+                typeface = ResourcesCompat.getFont(this@StreakHistoryActivity, R.font.source_sans_3_bold)
                 includeFontPadding = false
                 setTextColor(ContextCompat.getColor(this@StreakHistoryActivity, status.textColor))
                 if (status.background != null) {
@@ -221,7 +234,7 @@ class StreakHistoryActivity : AppCompatActivity() {
         }
     }
 
-    private fun weightedParams(height: Int = dp(40), margin: Int = dp(1)): LinearLayout.LayoutParams {
+    private fun weightedParams(height: Int = dp(42), margin: Int = dp(1)): LinearLayout.LayoutParams {
         return LinearLayout.LayoutParams(0, height, 1f).apply {
             setMargins(margin, margin, margin, margin)
         }
@@ -235,12 +248,12 @@ class StreakHistoryActivity : AppCompatActivity() {
         val background: Int?,
         val textColor: Int
     ) {
-        Completed(R.drawable.streak_day_completed, R.color.white),
-        Missed(R.drawable.streak_day_missed, R.color.dashboard_subtitle),
-        Protected(R.drawable.streak_day_protected, R.color.white),
-        Today(R.drawable.streak_day_today, R.color.red_color),
-        Upcoming(null, R.color.black),
-        Normal(null, R.color.black)
+        Completed(R.drawable.bg_calendar_day_completed, R.color.white),
+        Missed(null, R.color.search_grey),
+        Protected(R.drawable.bg_calendar_day_protected, R.color.white),
+        Today(R.drawable.bg_calendar_day_today, R.color.red_color),
+        Upcoming(null, R.color.search_grey),
+        Normal(R.drawable.bg_calendar_day_active, R.color.blue)
     }
 
     private companion object {

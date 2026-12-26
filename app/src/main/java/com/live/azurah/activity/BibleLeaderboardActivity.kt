@@ -1,6 +1,7 @@
 package com.live.azurah.activity
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -41,14 +42,14 @@ class BibleLeaderboardActivity : AppCompatActivity() {
         }
 
         binding.ivBack.setOnClickListener {
-           onBackPressedDispatcher.onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
         binding.tvFollowing.setOnClickListener { selectTab(Tab.FOLLOWING) }
         binding.tvTop100.setOnClickListener { selectTab(Tab.TOP_100) }
         binding.tvHowItWorks.setOnClickListener { selectTab(Tab.HOW_IT_WORKS) }
 
         if (savedInstanceState == null) {
-            selectTab(Tab.FOLLOWING)
+            selectTab(Tab.TOP_100)
         }
     }
 
@@ -60,11 +61,18 @@ class BibleLeaderboardActivity : AppCompatActivity() {
         binding.tvHowItWorks.background =
             if (tab == Tab.HOW_IT_WORKS) ContextCompat.getDrawable(this, R.drawable.leaderboard_tab_selected) else null
 
-        val bold = ResourcesCompat.getFont(this, R.font.inter_bold)
-        val regular = ResourcesCompat.getFont(this, R.font.inter)
-        binding.tvFollowing.typeface = if (tab == Tab.FOLLOWING) bold else regular
-        binding.tvTop100.typeface = if (tab == Tab.TOP_100) bold else regular
-        binding.tvHowItWorks.typeface = if (tab == Tab.HOW_IT_WORKS) bold else regular
+        val bold = ResourcesCompat.getFont(this, R.font.source_sans_3_bold)
+        val semibold = ResourcesCompat.getFont(this, R.font.source_sans_3_semibold)
+        val selectedColor = Color.WHITE
+        val unselectedColor = Color.parseColor("#88B2D8")
+
+        binding.tvFollowing.typeface = if (tab == Tab.FOLLOWING) bold else semibold
+        binding.tvTop100.typeface = if (tab == Tab.TOP_100) bold else semibold
+        binding.tvHowItWorks.typeface = if (tab == Tab.HOW_IT_WORKS) bold else semibold
+
+        binding.tvFollowing.setTextColor(if (tab == Tab.FOLLOWING) selectedColor else unselectedColor)
+        binding.tvTop100.setTextColor(if (tab == Tab.TOP_100) selectedColor else unselectedColor)
+        binding.tvHowItWorks.setTextColor(if (tab == Tab.HOW_IT_WORKS) selectedColor else unselectedColor)
 
         val fragment: Fragment = when (tab) {
             Tab.FOLLOWING -> LeaderboardFollowingFragment()

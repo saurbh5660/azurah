@@ -116,7 +116,7 @@ class NewPasswordActivity : AppCompatActivity(), Observer<Resource<Any>> {
 
         val spannableString = SpannableString(text)
         spannableString.setSpan(
-            ForegroundColorSpan(if (focus) ContextCompat.getColor(this,R.color.blue) else ContextCompat.getColor(this,R.color.light_black)),
+            ForegroundColorSpan(if (focus) android.graphics.Color.parseColor("#004475") else ContextCompat.getColor(this,R.color.light_black)),
             0,
             asteriskIndex,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE

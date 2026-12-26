@@ -16,9 +16,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.RecyclerView
 import com.live.azurah.R
+import com.live.azurah.adapter.CategoryAdapter
 import com.live.azurah.adapter.NotificationAdapter
 import com.live.azurah.databinding.ActivityNotificationBinding
+import com.live.azurah.model.CategoryModel
 import com.live.azurah.model.CommonResponse
 import com.live.azurah.model.DetailResponse
 import com.live.azurah.model.InterestModel
@@ -46,6 +49,14 @@ class NotificationActivity : AppCompatActivity(), Observer<Resource<Any>> {
     private val viewModel by viewModels<CommonViewModel>()
     private var notificationList = ArrayList<NotificationListingResponse.Body.Data>()
     private var notificationAdapter: NotificationAdapter? = null
+    private var categoryAdapter: CategoryAdapter? = null
+    private val catList = ArrayList<CategoryModel>()
+    private var selectedType = "All"
+    private var currentPage = 1
+    private var totalPageCount = 0
+    private var resetPage = true
+    private var isApiRunning = false
+    private var showDialog = true
     private var isNotification = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,12 +80,43 @@ class NotificationActivity : AppCompatActivity(), Observer<Resource<Any>> {
         }
         isNotification = intent.getStringExtra("isNotification") ?: ""
         initListener()
+        setCategoryAdapter()
         setAdapter()
         getNotification()
     }
 
     private fun getNotification() {
-        viewModel.getNotification(this).observe(this, this)
+        isApiRunning = true
+        if (resetPage) {
+            currentPage = 1
+        }
+        val map = HashMap<String, String>()
+        map["page"] = currentPage.toString()
+        map["limit"] = "10"
+        if (selectedType != "All") {
+            map["type"] = selectedType
+        }
+        viewModel.getNotification(map, this).observe(this, this)
+    }
+
+    private fun setCategoryAdapter() {
+        catList.clear()
+        catList.add(CategoryModel(name = "All", id = "All", isSelected = true))
+        catList.add(CategoryModel(name = "Likes", id = "Likes"))
+        catList.add(CategoryModel(name = "Comments", id = "Comments"))
+        catList.add(CategoryModel(name = "Mentions", id = "Mention"))
+        catList.add(CategoryModel(name = "Prayers", id = "Prayers"))
+        catList.add(CategoryModel(name = "Followers", id = "Followers"))
+        catList.add(CategoryModel(name = "Updates", id = "Updates"))
+
+        categoryAdapter = CategoryAdapter(this, catList, useSolidBlueSelection = true)
+        binding.rvCategory.adapter = categoryAdapter
+        categoryAdapter?.categoryListener = { _, model ->
+            selectedType = model.id ?: "All"
+            resetPage = true
+            showDialog = true
+            getNotification()
+        }
     }
 
     private fun initListener() {
@@ -137,6 +179,19 @@ class NotificationActivity : AppCompatActivity(), Observer<Resource<Any>> {
            list.add(InterestModel(false, icon = R.drawable.comment_icon, name = "Hamid_Mir commented on your post"))*/
         notificationAdapter = NotificationAdapter(this, notificationList)
         binding.rvNotification.adapter = notificationAdapter
+
+        binding.rvNotification.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                if (!recyclerView.canScrollVertically(1)) {
+                    if (currentPage <= totalPageCount && !isApiRunning) {
+                        resetPage = false
+                        showDialog = false
+                        getNotification()
+                    }
+                }
+            }
+        })
 
         notificationAdapter?.acceptRejectListener = { pos, model, status ->
             val map = HashMap<String, String>()
@@ -206,30 +261,38 @@ class NotificationActivity : AppCompatActivity(), Observer<Resource<Any>> {
     override fun onChanged(value: Resource<Any>) {
         when (value.status) {
             Status.SUCCESS -> {
-               LoaderDialog.dismiss()
+                isApiRunning = false
+                LoaderDialog.dismiss()
                 when (value.data) {
                     is NotificationListingResponse -> {
                         val res = value.data.body
-                        notificationList.clear()
+                        if (resetPage) {
+                            notificationList.clear()
+                        }
                         notificationList.addAll(res?.data ?: ArrayList())
                         notificationAdapter?.notifyDataSetChanged()
 
-                        if (notificationList.isEmpty()){
+                        if (notificationList.isEmpty()) {
                             binding.tvNoDataFound.visible()
-                        }else{
+                        } else {
                             binding.tvNoDataFound.gone()
+                            currentPage = (res?.current_page ?: currentPage) + 1
                         }
+                        totalPageCount = res?.total_pages ?: 0
                     }
 
                 }
             }
 
             Status.LOADING -> {
-                LoaderDialog.show(this)
+                if (showDialog) {
+                    LoaderDialog.show(this)
+                }
             }
 
             Status.ERROR -> {
-               LoaderDialog.dismiss()
+                isApiRunning = false
+                LoaderDialog.dismiss()
                 showCustomSnackbar(this, binding.root, value.message.toString())
             }
         }

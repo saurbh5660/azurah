@@ -4,7 +4,7 @@
     <color name="title_color">#021F31</color>
     <color name="white">#FFFFFFFF</color>
     <color name="blue">#0779B8</color>
-    <color name="dashboard_primary">#004C83</color>
+    <color name="dashboard_primary">#005587</color>
     <color name="badges_navy">#061A2E</color>
     <color name="badges_navy_mid">#0B3352</color>
     <color name="dashboard_secondary">#105B90</color>
@@ -77,6 +77,7 @@
     <color name="online_color">#0779B8</color>
     <color name="cream">#F4FFD6</color>
     <color name="golden_yellow">#FBB041</color>
+    <color name="blue11">#0779B8</color>
     <color name="bookmark_unselected_color">#64748B</color>
     <color name="new_divider_color">#F1F5F9</color>
     <color name="less_light_black_color">#20222C</color>
@@ -91,4 +92,12 @@
     <color name="notification_background_color">#F0F4F9</color>
     <color name="challange_background_color">#F6F6F9</color>
     <color name="cp_divider_color">#e5e5e5</color>
+    <color name="settings_card_border">#0077B6</color>
+    <color name="settings_icon_blue">#007AFF</color>
+    <color name="settings_icon_slate">#7A8B9B</color>
+    <color name="settings_icon_orange">#E6983A</color>
+    <color name="settings_icon_red">#EE5253</color>
+    <color name="settings_icon_green">#10AC84</color>
+    <color name="settings_delete_red">#EF5350</color>
+    <color name="settings_back_circle">#26FFFFFF</color>
 </resources>

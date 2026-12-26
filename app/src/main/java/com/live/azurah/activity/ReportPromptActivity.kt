@@ -96,8 +96,8 @@ class ReportPromptActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 onBackPressedDispatcher.onBackPressed()
             }
 
-            val hintTypeface = ResourcesCompat.getFont(this@ReportPromptActivity,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@ReportPromptActivity,R.font.poppins)
+            val hintTypeface = ResourcesCompat.getFont(this@ReportPromptActivity,R.font.source_sans_3_medium)
+            val editTextTypeface = ResourcesCompat.getFont(this@ReportPromptActivity,R.font.source_sans_3)
 
             binding.tlPassword.typeface = hintTypeface
             binding.etPassword.typeface = editTextTypeface
@@ -249,7 +249,7 @@ class ReportPromptActivity : AppCompatActivity(), Observer<Resource<Any>> {
             override fun updateDrawState(ds: TextPaint) {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(this@ReportPromptActivity, R.color.black)
-                val typeface = ResourcesCompat.getFont(this@ReportPromptActivity, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(this@ReportPromptActivity, R.font.source_sans_3_semibold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }

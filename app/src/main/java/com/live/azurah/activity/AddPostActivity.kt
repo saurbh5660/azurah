@@ -1,96 +1,96 @@
 package com.live.azurah.activity
 
+import HashtagAdapter
 import android.app.Dialog
-import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.media.MediaMetadataRetriever
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.util.Log
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.RelativeLayout
-import android.widget.TextView
-import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
-import androidx.core.app.ActivityCompat
-import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
+import androidx.fragment.app.Fragment
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.live.azurah.R
-import com.live.azurah.adapter.AddPostImageAdapter
+import com.live.azurah.adapter.PostMediaPagerAdapter
 import com.live.azurah.databinding.ActivityAddPostBinding
-import com.live.azurah.databinding.LayoutPlayerBinding
 import com.live.azurah.databinding.RoyaltyFreeDialogBinding
+import com.live.azurah.fragment.HashTagFragment
 import com.live.azurah.model.FullImageModel
+import com.live.azurah.model.HashTagResponse
 import com.live.azurah.model.ImageVideoModel
+import com.live.azurah.retrofit.Status
 import com.live.azurah.util.ImagePickerActivity
 import com.live.azurah.util.ShowImagesDialogFragment
+import com.live.azurah.util.containsBannedWord
 import com.live.azurah.util.getPreference
+import com.live.azurah.util.gone
 import com.live.azurah.util.savePreference
-import java.io.File
-import java.io.FileOutputStream
-import java.io.IOException
-import kotlin.math.max
+import com.live.azurah.util.showCustomSnackbar
+import com.live.azurah.util.visible
+import com.live.azurah.viewmodel.CommonViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
-class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener {
+@AndroidEntryPoint
+class AddPostActivity : ImagePickerActivity() {
+
     private lateinit var binding: ActivityAddPostBinding
     private var list = ArrayList<ImageVideoModel>()
-    private lateinit var adapter: AddPostImageAdapter
-    private lateinit var bottomSheetBehavior : BottomSheetBehavior<View>
+    private lateinit var mediaPagerAdapter: PostMediaPagerAdapter
+    private lateinit var hashtagAdapter: HashtagAdapter
+    private lateinit var bottomSheetBehavior: BottomSheetBehavior<View>
+    private val viewModel by viewModels<CommonViewModel>()
+    private var hashtagJob: Job? = null
+    private var isInsertingHashtag = false
+    var hashTagList = ArrayList<HashTagResponse.Body.Data>()
+
+    // Video handling commented out for now as requested
+    /*
     private var isVideo = false
-    private var player: ExoPlayer? = null
+    private var player: androidx.media3.exoplayer.ExoPlayer? = null
+    */
 
     override fun selectedImage(imagePath: String?, code: Int) {
-        bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
-        binding.inPost.clPostSheet.visibility = View.GONE
+        hideChooseSourceSheet()
 
-        if (!imagePath.isNullOrEmpty()){
-            if (code == 10 || code == 11){
-                val width = binding.ivPosts.width
-                val height = binding.ivPosts.height
-                val thumb = createVideoThumb(this,imagePath.toUri(),width,height)
-                if (list.first().image.isNullOrEmpty()){
-                    list[0].image = thumb
-                    list[0].video = imagePath
-                    list[0].type = "2"
-                }else{
-                    list.add(ImageVideoModel(image = thumb,video = imagePath, type = "2"))
-                }
-            }else{
-                if (list.first().image.isNullOrEmpty()){
-                    list[0].image = imagePath
-                    list[0].type = "1"
-                }else{
-                    list.add(ImageVideoModel(image = imagePath, type = "1"))
-                }
+        /* Video selection commented out for now as requested
+        if (code == 10 || code == 11) {
+            val width = binding.flMediaContainer.width
+            val height = binding.flMediaContainer.height
+            val thumb = createVideoThumb(this, imagePath.toUri(), width, height)
+            if (list.size < 3) {
+                list.add(ImageVideoModel(image = thumb, video = imagePath, type = "2"))
             }
+        } else {
+        */
+        if (!imagePath.isNullOrEmpty()) {
+            if (list.size < 3) {
+                list.add(ImageVideoModel(image = imagePath, type = "1"))
+            }
+        }
+        // }
 
+        mediaPagerAdapter.notifyDataSetChanged()
+        if (list.isNotEmpty()) {
+            binding.vpMedia.setCurrentItem(list.size - 1, true)
         }
-        if (list.size == 3){
-            binding.btnMorePhotos.backgroundTintList = ActivityCompat.getColorStateList(this,R.color.button_grey)
-            binding.btnMorePhotos.isEnabled = false
-        }else{
-            binding.btnMorePhotos.backgroundTintList = ActivityCompat.getColorStateList(this,R.color.blue)
-            binding.btnMorePhotos.isEnabled = true
-        }
-        binding.btnMorePhotos.visibility = View.VISIBLE
-        binding.btnCaption.visibility = View.VISIBLE
-        adapter.notifyDataSetChanged()
+        updateMediaUi()
+        updatePostButtonState()
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -101,8 +101,9 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
         window.statusBarColor = getColor(R.color.white)
         WindowCompat.setDecorFitsSystemWindows(window, true)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
+            val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
             view.updatePadding(
@@ -113,10 +114,10 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
             )
             insets
         }
+
         bottomSheetBehavior = BottomSheetBehavior.from(binding.inPost.clPostSheet)
         ViewCompat.setOnApplyWindowInsetsListener(binding.inPost.clPostSheet) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
             view.setPadding(
                 view.paddingLeft,
                 view.paddingTop,
@@ -125,275 +126,466 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
             )
             insets
         }
+
         list.clear()
-        list.add(ImageVideoModel())
 
-        setAdapter()
-        initListener()
+        setupMediaAdapter()
+        setupHashtagAdapter()
         initBottomSheetBehavior()
-        binding.inPost.clPostSheet.visibility = View.GONE
+        initListener()
+        updateMediaUi()
+        updatePostButtonState()
 
-        val dontShowAgain= getPreference("showAgain",false)
-        if (!dontShowAgain){
+        /* Music disclaimer dialog commented out as requested
+        val dontShowAgain = getPreference("showAgain", false)
+        if (!dontShowAgain) {
             confirmationDialog()
         }
+        */
     }
 
-    private fun setAdapter() {
-        adapter = AddPostImageAdapter(this,list,this,0)
-        binding.rvPostImages.adapter = adapter
-
-        adapter.zoomImageListener = { pos ->
-            if (list[pos].type == "2"){
-                playVideo(list[pos].video.toString())
-            }else{
-                val imageList = list.filter { it.type == "1" }.map { FullImageModel(image = it.image, type = 0) } as ArrayList
+    private fun setupMediaAdapter() {
+        mediaPagerAdapter = PostMediaPagerAdapter(this, list) { pos ->
+            // Tap image to open full screen zoom preview
+            val imageList = list.filter { it.type == "1" }
+                .map { FullImageModel(image = it.image, type = 0) } as ArrayList
+            if (imageList.isNotEmpty() && pos in imageList.indices) {
                 val fullImageDialog = ShowImagesDialogFragment.newInstance(imageList, pos)
                 fullImageDialog.show(supportFragmentManager, "FullImageDialog")
             }
-
         }
-
-        adapter.addImageVideo = { pos ->
-            imageVideoPickerDialog()
-        }
-
+        binding.vpMedia.adapter = mediaPagerAdapter
     }
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun initListener() {
-        with(binding){
-            backIcon.setOnClickListener {
-                onBackPressedDispatcher.onBackPressed()
-            }
+    private fun setupHashtagAdapter() {
+        hashtagAdapter = HashtagAdapter(ArrayList()) { hashtag ->
+            insertHashtagIntoEditText(hashtag.name ?: "")
+        }
+        binding.rvHashTag.adapter = hashtagAdapter
+        binding.rvHashTag.visibility = View.GONE
+    }
 
-            btnCaption.setOnClickListener {
-                startActivity(Intent(this@AddPostActivity,AddPostCaptionActivity::class.java).apply {
-                    putExtra("images",list)
-                })
-            }
-            inPost.clCamera.setOnClickListener {
-                if (isVideo){
-                    askStorageManagerPermission(this@AddPostActivity,10,true,2)
-                }else{
-                    askStorageManagerPermission(this@AddPostActivity,98,false,2)
-                }
-            }
-
-            inPost.clGallery.setOnClickListener {
-                if (isVideo){
-                    askStorageManagerPermission(this@AddPostActivity,11,true,2)
-                }else{
-                    askStorageManagerPermission(this@AddPostActivity,99,false,2)
-                }
-            }
-
-            btnMorePhotos.setOnClickListener {
-                imageVideoPickerDialog()
-            }
+    private fun updateMediaUi() {
+        binding.tvMediaCount.text = "${list.size}/3"
+        if (list.isEmpty()) {
+            binding.clEmptyMedia.visibility = View.VISIBLE
+            binding.clPopulatedMedia.visibility = View.GONE
+            binding.btnDashedAdd.visibility = View.VISIBLE
+        } else {
+            binding.clEmptyMedia.visibility = View.GONE
+            binding.clPopulatedMedia.visibility = View.VISIBLE
+            binding.btnDashedAdd.visibility = if (list.size < 3) View.VISIBLE else View.GONE
         }
     }
 
     private fun initBottomSheetBehavior() {
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
-//        bottomSheetBehavior.peekHeight = BottomSheetBehavior.STATE_EXPANDED
-//        bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
-        bottomSheetBehavior.isHideable = true // This allows it to be completely hidden
+        bottomSheetBehavior.isHideable = true
         bottomSheetBehavior.skipCollapsed = true
+        binding.inPost.clPostSheet.visibility = View.GONE
+        binding.viewScrim.visibility = View.GONE
+
         bottomSheetBehavior.addBottomSheetCallback(object :
             BottomSheetBehavior.BottomSheetCallback() {
             override fun onStateChanged(bottomSheet: View, newState: Int) {
-               when(newState){
-                   BottomSheetBehavior.STATE_HIDDEN -> {
-                       binding.inPost.clPostSheet.visibility = View.GONE
-                   }
-                   BottomSheetBehavior.STATE_EXPANDED -> {
-                       // Expanded and visible
-                       binding.inPost.clPostSheet.visibility = View.VISIBLE
-                   }
-                   BottomSheetBehavior.STATE_COLLAPSED -> {
-                       // Collapsed state - you can hide it here too if you want
-                       binding.inPost.clPostSheet.visibility = View.GONE
-                       bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
-                   }
-               }
-            }
-            override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                Log.d("kjbdgjfg",slideOffset.toString())
+                when (newState) {
+                    BottomSheetBehavior.STATE_HIDDEN -> {
+                        binding.inPost.clPostSheet.visibility = View.GONE
+                        binding.viewScrim.visibility = View.GONE
+                    }
+                    BottomSheetBehavior.STATE_EXPANDED -> {
+                        binding.inPost.clPostSheet.visibility = View.VISIBLE
+                        binding.viewScrim.visibility = View.VISIBLE
+                    }
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        binding.inPost.clPostSheet.visibility = View.GONE
+                        binding.viewScrim.visibility = View.GONE
+                        bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+                    }
+                }
             }
 
+            override fun onSlide(bottomSheet: View, slideOffset: Float) {
+                if (slideOffset > 0) {
+                    binding.viewScrim.visibility = View.VISIBLE
+                    binding.viewScrim.alpha = slideOffset
+                } else {
+                    binding.viewScrim.visibility = View.GONE
+                }
+            }
         })
     }
 
-    private fun imageVideoPickerDialog() {
-        val dialog = Dialog(this)
-        dialog.setContentView(R.layout.image_video_picker)
-        val window = dialog.window
-        window!!.setGravity(Gravity.BOTTOM)
-        window.setLayout(
-            RelativeLayout.LayoutParams.MATCH_PARENT,
-            RelativeLayout.LayoutParams.WRAP_CONTENT)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        val camera = dialog.findViewById<TextView>(R.id.select_camera)
-        val cancel = dialog.findViewById<TextView>(R.id.cancel)
-        val gallery = dialog.findViewById<TextView>(R.id.select_photo_library)
-        cancel.setOnClickListener { dialog.dismiss() }
-        var isCameraOrGallerySelected = false
-        camera.setOnClickListener {
-            dialog.dismiss()
-            isCameraOrGallerySelected = true
-            isVideo = false
-            binding.inPost.clPostSheet.visibility = View.VISIBLE
-            bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
-        }
+    private fun openChooseSourceSheet() {
+        binding.viewScrim.visibility = View.VISIBLE
+        binding.viewScrim.alpha = 1.0f
+        binding.inPost.clPostSheet.visibility = View.VISIBLE
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+    }
 
-        gallery.setOnClickListener {
-            dialog.dismiss()
-            isCameraOrGallerySelected = true
-            isVideo = true
-            binding.inPost.clPostSheet.visibility = View.VISIBLE
-            bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+    private fun hideChooseSourceSheet() {
+        bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+        binding.inPost.clPostSheet.visibility = View.GONE
+        binding.viewScrim.visibility = View.GONE
+    }
 
-        }
-
-        dialog.setOnDismissListener {
-            // Only hide bottom sheet if user didn't select camera or gallery
-            if (!isCameraOrGallerySelected) {
-                // Ensure bottom sheet stays hidden
-                binding.inPost.clPostSheet.visibility = View.GONE
-                bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun initListener() {
+        with(binding) {
+            backIcon.setOnClickListener {
+                onBackPressedDispatcher.onBackPressed()
             }
-        }
-        dialog.show()
-    }
 
-    override fun onClick(position: Int) {
-        if (list.size == 1){
-            list[0] = ImageVideoModel()
-            binding.btnMorePhotos.visibility = View.GONE
-            binding.btnCaption.visibility = View.GONE
-        }else{
-            list.removeAt(position)
-        }
-        adapter.notifyDataSetChanged()
-        if (list.size == 3){
-            binding.btnMorePhotos.backgroundTintList = ActivityCompat.getColorStateList(this,R.color.button_grey)
-            binding.btnMorePhotos.isEnabled = false
-        }else{
-            binding.btnMorePhotos.backgroundTintList = ActivityCompat.getColorStateList(this,R.color.blue)
-            binding.btnMorePhotos.isEnabled = true
-        }
-    }
+            clEmptyMedia.setOnClickListener {
+                openChooseSourceSheet()
+            }
 
+            btnDashedAdd.setOnClickListener {
+                if (list.size < 3) {
+                    openChooseSourceSheet()
+                }
+            }
 
-  /*  private fun createVideoThumb(context: Context, uri: Uri, viewWidth: Int, viewHeight: Int): String? {
-        try {
-            var path = ""
-            val mediaMetadataRetriever = MediaMetadataRetriever()
-            mediaMetadataRetriever.setDataSource(context, uri)
+            btnDeletePhoto.setOnClickListener {
+                val currentPos = vpMedia.currentItem
+                if (currentPos in list.indices) {
+                    list.removeAt(currentPos)
+                    mediaPagerAdapter.notifyDataSetChanged()
+                    updateMediaUi()
+                    updatePostButtonState()
+                }
+            }
 
-            // Capture a frame at a specific time (e.g., at 1 second) for better quality
-            val thumbnail = mediaMetadataRetriever.getFrameAtTime(1000000, MediaMetadataRetriever.OPTION_CLOSEST)
+            viewScrim.setOnClickListener {
+                hideChooseSourceSheet()
+            }
 
-            if (thumbnail != null) {
-                // Get the original dimensions of the thumbnail
-                val originalWidth = thumbnail.width
-                val originalHeight = thumbnail.height
+            inPost.btnCancel.setOnClickListener {
+                hideChooseSourceSheet()
+            }
 
-                Log.d("dfkjghdjd", originalWidth.toString())
-                Log.d("dfkjghdjd", originalHeight.toString())
-
-                // Calculate the scale factor to maintain the aspect ratio
-                val scaleFactor: Float
-                var scaledWidth: Int
-                var scaledHeight: Int
-
-                val viewAspectRatio = viewWidth.toFloat() / viewHeight.toFloat()
-                val videoAspectRatio = originalWidth.toFloat() / originalHeight.toFloat()
-
-                if (videoAspectRatio > viewAspectRatio) {
-                    // Scale based on the width (video is wider than the view)
-                    scaledWidth = viewWidth
-                    scaledHeight = (viewWidth / videoAspectRatio).toInt()
+            inPost.clCamera.setOnClickListener {
+                hideChooseSourceSheet()
+                /* Video mode commented out for now as requested
+                if (isVideo) {
+                    askStorageManagerPermission(this@AddPostActivity, 10, true, 2)
                 } else {
-                    // Scale based on the height (video is taller than the view)
-                    scaledHeight = viewHeight
-                    scaledWidth = (viewHeight * videoAspectRatio).toInt()
-                }
-
-                // Create a new bitmap with the target size
-                val newBitmap = Bitmap.createBitmap(scaledWidth, scaledHeight, Bitmap.Config.ARGB_8888)
-                val canvas = Canvas(newBitmap)
-                val rect = Rect(0, 0, scaledWidth, scaledHeight)
-                canvas.drawBitmap(thumbnail, null, rect, null)
-
-                // Convert the final bitmap to a file
-                val thumbFile = convertBitmapToFile(newBitmap, Calendar.getInstance().time.time.toString())
-                if (thumbFile != null) {
-                    path = thumbFile.absolutePath
-                }
-                Log.d("VideoThumbnail", "Thumbnail created: $path")
-            } else {
-                Toast.makeText(context, "Thumbnail could not be generated", Toast.LENGTH_SHORT).show()
+                */
+                askStorageManagerPermission(this@AddPostActivity, 98, false, 2)
+                // }
             }
 
-            return path
-        } catch (ex: Exception) {
-            Log.e("VideoThumbnail", "Error generating thumbnail: ${ex.message}", ex)
-            Toast.makeText(context, "Error generating thumbnail", Toast.LENGTH_SHORT).show()
+            inPost.clGallery.setOnClickListener {
+                hideChooseSourceSheet()
+                /* Video mode commented out for now as requested
+                if (isVideo) {
+                    askStorageManagerPermission(this@AddPostActivity, 11, true, 2)
+                } else {
+                */
+                askStorageManagerPermission(this@AddPostActivity, 99, false, 2)
+                // }
+            }
+
+            tvSeeMore.setOnClickListener {
+                replaceFragment(HashTagFragment())
+            }
+
+            // Preview Post button - opens PreviewPostActivity directly without opening caption activity
+            btnPreview.setOnClickListener {
+                if (containsBannedWord(etDes.text.toString().trim())) {
+                    showCustomSnackbar(
+                        this@AddPostActivity,
+                        it,
+                        "Your post contains banned or inappropriate words. Please remove them before posting."
+                    )
+                    return@setOnClickListener
+                }
+
+                val description = etDes.text.toString().trim()
+                val hashtags = etDes1.text.toString().trim()
+
+                val combinedText = if (hashtags.isNotEmpty()) {
+                    if (description.isNotEmpty()) {
+                        "$description\n$hashtags"
+                    } else {
+                        hashtags
+                    }
+                } else {
+                    description
+                }
+
+                startActivity(
+                    Intent(
+                        this@AddPostActivity,
+                        PreviewPostActivity::class.java
+                    ).apply {
+                        putExtra("images", list)
+                        putExtra("desc", combinedText)
+                    }
+                )
+            }
+
+            etDes.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable?) {
+                    updatePostButtonState()
+                    updateWordCount(s)
+                }
+            })
+
+            etDes1.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    if (isInsertingHashtag) return
+
+                    val text = s.toString()
+
+                    // Prevent text entry without # at the beginning of each hashtag
+                    if (count == 1 && s?.get(start) != '#' && s?.get(start) != ' ') {
+                        if (start == 0 || (start > 0 && text[start - 1] == ' ')) {
+                            etDes1.removeTextChangedListener(this)
+                            val beforeText = text.substring(0, start)
+                            val afterText = text.substring(start + 1)
+                            etDes1.setText(beforeText + afterText)
+                            etDes1.setSelection(start)
+                            etDes1.addTextChangedListener(this)
+                            return
+                        }
+                    }
+
+                    // Prevent spaces within hashtag words (between # and space)
+                    if (count == 1 && s?.get(start) == ' ') {
+                        val lastHashIndex = text.substring(0, start).lastIndexOf('#')
+                        if (lastHashIndex != -1) {
+                            val spaceAfterThisHashtag = text.indexOf(' ', lastHashIndex)
+                            if (spaceAfterThisHashtag == -1 || spaceAfterThisHashtag > start) {
+                                val beforeText = text.substring(0, start)
+                                val afterText = text.substring(start + 1)
+                                etDes1.removeTextChangedListener(this)
+                                etDes1.setText(beforeText + afterText)
+                                etDes1.setSelection(start)
+                                etDes1.addTextChangedListener(this)
+                                return
+                            }
+                        }
+                    }
+
+                    // Regular hashtag search logic
+                    if (text.contains("#") && text.isNotEmpty()) {
+                        val lastHashSymbol = text.lastIndexOf('#')
+                        val spaceAfterHashtag = text.indexOf(' ', lastHashSymbol)
+                        val endOfCurrentHashtag =
+                            if (spaceAfterHashtag != -1) spaceAfterHashtag else text.length
+
+                        val searchQuery = text.substring(lastHashSymbol + 1, endOfCurrentHashtag)
+
+                        if (searchQuery.isNotEmpty()) {
+                            searchHashtagsWithDebounce(searchQuery)
+                        } else {
+                            rvHashTag.visibility = View.GONE
+                            hashtagJob?.cancel()
+                        }
+                    } else {
+                        rvHashTag.visibility = View.GONE
+                        hashtagJob?.cancel()
+                    }
+                }
+
+                override fun afterTextChanged(s: Editable?) {}
+            })
         }
-        return null
     }
 
-    private fun convertBitmapToFile(bitmap: Bitmap, fileName: String): File? {
-     *//*   val directory = File(cacheDir, "thumbnails")
-        if (!directory.exists()) {
-            directory.mkdirs()
-        }*//*
+    private fun searchHashtagsWithDebounce(searchQuery: String) {
+        hashtagJob?.cancel()
+        hashtagJob = MainScope().launch {
+            delay(500)
 
-//        val file = File(directory, "$fileName.png")
-        val file = createImageTempFile(this,System.currentTimeMillis().toString()+"_thubmnail",".jpg")
-        try {
-            val outStream = FileOutputStream(file)
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, outStream) // Ensure PNG format
-            outStream.flush()
-            outStream.close()
-            return file
-        } catch (e: Exception) {
-            Log.e("VideoThumbnail", "Error saving bitmap: ${e.message}", e)
+            val map = HashMap<String, String>()
+            map["limit"] = "20"
+            map["page"] = "1"
+            map["search_string"] = searchQuery
+
+            viewModel.getHashTagList(map, this@AddPostActivity).observe(this@AddPostActivity) { resource ->
+                when (resource.status) {
+                    Status.LOADING -> {}
+                    Status.SUCCESS -> {
+                        when (resource.data) {
+                            is HashTagResponse -> {
+                                val res = resource.data.body?.data ?: ArrayList()
+                                hashTagList = res as ArrayList
+
+                                if (res.isNotEmpty()) {
+                                    val limitedList = if (res.size > 3) {
+                                        binding.tvSeeMore.visible()
+                                        res.subList(0, 3)
+                                    } else {
+                                        binding.tvSeeMore.gone()
+                                        res
+                                    }
+                                    hashtagAdapter.updateList(limitedList)
+                                    binding.rvHashTag.visibility = View.VISIBLE
+                                } else {
+                                    binding.tvSeeMore.gone()
+                                    binding.rvHashTag.visibility = View.GONE
+                                }
+                            }
+                        }
+                    }
+                    Status.ERROR -> {
+                        binding.rvHashTag.visibility = View.GONE
+                    }
+                }
+            }
         }
-        return null
-    }*/
+    }
 
+    fun insertHashtagIntoEditText(tag: String) {
+        isInsertingHashtag = true
+
+        val currentText = binding.etDes1.text.toString()
+        val lastHashSymbol = currentText.lastIndexOf('#')
+
+        if (lastHashSymbol != -1) {
+            val spaceAfterLastHashtag = currentText.indexOf(' ', lastHashSymbol)
+            if (spaceAfterLastHashtag != -1) {
+                val newText = currentText.substring(0, lastHashSymbol) + "#$tag " + currentText.substring(spaceAfterLastHashtag + 1)
+                binding.etDes1.setText(newText)
+                binding.etDes1.setSelection(lastHashSymbol + tag.length + 2)
+            } else {
+                val newText = currentText.substring(0, lastHashSymbol) + "#$tag "
+                binding.etDes1.setText(newText)
+                binding.etDes1.setSelection(newText.length)
+            }
+        } else {
+            val newText = if (currentText.isEmpty()) {
+                "#$tag "
+            } else {
+                if (currentText.last() == ' ') {
+                    "$currentText#$tag "
+                } else {
+                    "$currentText #$tag "
+                }
+            }
+            binding.etDes1.setText(newText)
+            binding.etDes1.setSelection(newText.length)
+        }
+
+        binding.rvHashTag.visibility = View.GONE
+        binding.tvSeeMore.gone()
+
+        binding.etDes1.post {
+            isInsertingHashtag = false
+        }
+    }
+
+    private fun updatePostButtonState() {
+        if (binding.etDes.text.toString().trim().isNotEmpty() && list.isNotEmpty()) {
+            binding.btnPreview.backgroundTintList = getColorStateList(R.color.badges_navy_mid)
+            binding.btnPreview.isEnabled = true
+        } else {
+            binding.btnPreview.backgroundTintList = getColorStateList(R.color.button_grey)
+            binding.btnPreview.isEnabled = false
+        }
+    }
+
+    private fun updateWordCount(s: Editable?) {
+        if (s.toString().trim().isNotEmpty()) {
+            val wordCount = countWords(s.toString())
+            binding.tvWords.text = (50 - wordCount).toString() + " words"
+            if (wordCount > 50) {
+                val trimmedText = trimToWordLimit(s.toString(), 50)
+                binding.etDes.setText(trimmedText)
+                binding.etDes.setSelection(trimmedText.length)
+            }
+        } else {
+            binding.tvWords.text = "50 words"
+        }
+    }
+
+    private fun countWords(text: String): Int {
+        val words = text.trim().split("\\s+".toRegex())
+        return words.size
+    }
+
+    private fun trimToWordLimit(text: String, limit: Int): String {
+        val words = text.trim().split("\\s+".toRegex())
+        return words.take(limit).joinToString(" ")
+    }
+
+    fun replaceFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(binding.fragmentContainer.id, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        hashtagJob?.cancel()
+        // releasePlayer() // Commented out with video support
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // resumePlayer() // Commented out with video support
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // pausePlayer() // Commented out with video support
+    }
+
+    /* Music disclaimer dialog commented out as requested
+    private fun confirmationDialog() {
+        val customDialog = Dialog(this)
+        customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        val confirmationBinding = RoyaltyFreeDialogBinding.inflate(layoutInflater)
+        customDialog.setContentView(confirmationBinding.root)
+        customDialog.window?.setGravity(Gravity.CENTER)
+        customDialog.setCancelable(false)
+        customDialog.setCanceledOnTouchOutside(false)
+        customDialog.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        customDialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        confirmationBinding.tvNo.setOnClickListener {
+            customDialog.dismiss()
+            savePreference("showAgain", true)
+        }
+
+        confirmationBinding.tvYes.setOnClickListener {
+            customDialog.dismiss()
+        }
+        customDialog.show()
+    }
+    */
+
+    /* Video player and thumbnail generation commented out for now as requested
     private fun createVideoThumb(context: Context, uri: Uri, viewWidth: Int, viewHeight: Int): String? {
         return try {
             val mediaMetadataRetriever = MediaMetadataRetriever().apply {
                 setDataSource(context, uri)
             }
-
-            // Get frame at 1 second (1,000,000 microseconds)
             val originalBitmap = mediaMetadataRetriever.getFrameAtTime(1000000, MediaMetadataRetriever.OPTION_CLOSEST)
                 ?: throw Exception("Failed to capture video frame")
 
-            // Calculate scale for center crop
             val scale = max(
                 viewWidth.toFloat() / originalBitmap.width,
                 viewHeight.toFloat() / originalBitmap.height
             )
-
-            // Calculate scaled dimensions
             val scaledWidth = (originalBitmap.width * scale).toInt()
             val scaledHeight = (originalBitmap.height * scale).toInt()
-
-            // First scale to cover the view dimensions
             val scaledBitmap = Bitmap.createScaledBitmap(
                 originalBitmap,
                 scaledWidth,
                 scaledHeight,
                 true
             )
-
-            // Then crop to the exact view dimensions
             val x = (scaledWidth - viewWidth) / 2
             val y = (scaledHeight - viewHeight) / 2
             val croppedBitmap = Bitmap.createBitmap(
@@ -403,8 +595,6 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
                 viewWidth.coerceAtMost(scaledWidth),
                 viewHeight.coerceAtMost(scaledHeight)
             )
-
-            // Save to file
             convertBitmapToFile(croppedBitmap, "thumb_${System.currentTimeMillis()}")?.absolutePath
         } catch (ex: Exception) {
             Log.e("VideoThumbnail", "Error generating thumbnail", ex)
@@ -426,15 +616,6 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
         }
     }
 
-    private fun createImageTempFile(context: Context, name: String, extension: String): File {
-        val storageDir = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-        return File.createTempFile(
-            name,
-            extension,
-            storageDir
-        )
-    }
-
     private fun playVideo(video: String) {
         val dialog = Dialog(this, R.style.Theme_Dialog)
         val videoBinding = LayoutPlayerBinding.inflate(layoutInflater)
@@ -451,7 +632,6 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
         videoBinding.ivClose.setOnClickListener {
             dialog.dismiss()
         }
-
         dialog.setOnDismissListener {
             releasePlayer()
         }
@@ -459,9 +639,8 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
         dialog.show()
     }
 
-
     private fun startPlayer(binding: LayoutPlayerBinding, url: String) {
-        var playerView = binding.playerView
+        val playerView = binding.playerView
         player = ExoPlayer.Builder(this).build()
         val mediaItem = MediaItem.fromUri(url)
         player?.setMediaItem(mediaItem)
@@ -470,9 +649,11 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
         player!!.repeatMode = Player.REPEAT_MODE_OFF
         player!!.playWhenReady = true
     }
+
     private fun releasePlayer() {
         if (player != null) {
             player!!.release()
+            player = null
         }
     }
 
@@ -481,50 +662,11 @@ class AddPostActivity : ImagePickerActivity(),AddPostImageAdapter.ClickListener 
             player!!.pause()
         }
     }
+
     private fun resumePlayer() {
         if (player != null) {
             player!!.play()
         }
     }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        releasePlayer()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        resumePlayer()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        pausePlayer()
-    }
-
-    private fun confirmationDialog() {
-        val customDialog = Dialog(this)
-        customDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        val confirmationBinding = RoyaltyFreeDialogBinding.inflate(layoutInflater)
-        customDialog.setContentView(confirmationBinding.root)
-        customDialog.window?.setGravity(Gravity.CENTER)
-        customDialog.setCancelable(false)
-        customDialog.setCanceledOnTouchOutside(false)
-        customDialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-        customDialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-
-        confirmationBinding.tvNo.setOnClickListener {
-            customDialog.dismiss()
-            savePreference("showAgain",true)
-        }
-
-        confirmationBinding.tvYes.setOnClickListener {
-            customDialog.dismiss()
-        }
-        customDialog.show()
-    }
+    */
 }
-

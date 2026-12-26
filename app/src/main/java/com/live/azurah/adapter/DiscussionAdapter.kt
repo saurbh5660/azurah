@@ -42,7 +42,7 @@ class DiscussionAdapter(
         with(holder.binding) {
             tvUsername.text = item.user?.username ?: "User"
             tvComment.text = item.description ?: ""
-            tvTime.text = getRelativeTime(item.created_at ?: "")
+            tvDate.text = getRelativeTime(item.created_at ?: "")
             
             if (!item.user?.profile_image.isNullOrEmpty()) {
                 ivAvatar.visibility = View.VISIBLE
@@ -56,8 +56,6 @@ class DiscussionAdapter(
             }
 
             ivDelete.visibility = View.GONE
-            tvFollowingBadge.visibility = View.GONE
-            tvTopBadge.visibility = View.GONE
 
             tvReply.text = "Reply (${item.comment_count ?: 0})"
 

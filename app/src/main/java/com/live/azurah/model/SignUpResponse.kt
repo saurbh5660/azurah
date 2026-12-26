@@ -38,6 +38,7 @@ data class SignUpResponse(
         val status: String? = null,
         val updated_at: String? = null,
         val user_timezone: String? = null,
-        val username: Any? = null
+        val username: Any? = null,
+        val is_show_me_on_leaderboard: String? = null
     )
 }

@@ -14,6 +14,7 @@ import com.live.azurah.databinding.ItemBlockUserBinding
 import com.live.azurah.model.BlockResposne
 import com.live.azurah.model.PostLikesResposne
 import com.live.azurah.retrofit.ApiConstants
+import com.live.azurah.util.AvatarUtils
 import com.live.azurah.util.gone
 import com.live.azurah.util.isInternetAvailable
 import com.live.azurah.util.loadImage
@@ -39,7 +40,9 @@ class BlockAdapter(val ctx: Context,val blockList: ArrayList<BlockResposne.Body.
         val model = blockList[holder.absoluteAdapterPosition]
         with(holder.binding){
 
-            ivImage.loadImage(ApiConstants.IMAGE_BASE_URL+model.blockToUser?.image,placeholder = R.drawable.profile_icon)
+            val rawUsername = model.blockToUser?.username ?: ""
+            val cleanUsername = rawUsername.removePrefix("@")
+            AvatarUtils.setupAvatar(ivImage, tvInitials, model.blockToUser?.image, cleanUsername)
 
             if (from == "search"){
                 if (model?.blockToUser?.display_name_preference == 1) {
@@ -66,13 +69,13 @@ class BlockAdapter(val ctx: Context,val blockList: ArrayList<BlockResposne.Body.
                     }
                 }
             }else{
-                tvName.text = buildString {
-                    append(model.blockToUser?.username ?: "")
-                }
+                tvUserName.gone()
+                tvName.text = if (rawUsername.startsWith("@")) rawUsername else "@$rawUsername"
             }
 
 
             if (from == "search"){
+                tvFollow.setBackgroundResource(R.drawable.round_stroke_with_background)
                 when (model.blockToUser?.isFollowByMe) {
                     0 -> {
                         tvFollow.text = "Requested"
@@ -105,25 +108,13 @@ class BlockAdapter(val ctx: Context,val blockList: ArrayList<BlockResposne.Body.
                         }
                         tvFollow.backgroundTintList = ContextCompat.getColorStateList(ctx,R.color.shop_cat_color)
                         tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.black))
-
-
-                     /*   if (model.blockToUser?.profile_type == 1) {
-                            tvFollow.text = "Request"
-                            tvFollow.backgroundTintList = ContextCompat.getColorStateList(ctx,R.color.divider_grey)
-//                            tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.blue))
-                            tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.black))
-                        } else {
-                            tvFollow.text = "Follow"
-                            tvFollow.backgroundTintList = ContextCompat.getColorStateList(ctx,R.color.divider_grey)
-//                            tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.blue))
-                            tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.black))
-                        }*/
                     }
                 }
             }
             else{
-                tvFollow.backgroundTintList = ContextCompat.getColorStateList(ctx,R.color.shop_cat_color)
-                tvFollow.setTextColor(ContextCompat.getColorStateList(ctx,R.color.black))
+                tvFollow.setBackgroundResource(R.drawable.bg_unblock_button)
+                tvFollow.backgroundTintList = null
+                tvFollow.setTextColor(ContextCompat.getColor(ctx, R.color.white))
 
                 if (model.status== "1"){
                     tvFollow.text = "Unblock"

@@ -32,7 +32,11 @@ import com.live.azurah.util.styleTextDes
 import com.live.azurah.util.visible
 import java.util.ArrayList
 
-class ReplyAdapter(val ctx: Context,val replies: ArrayList<CommentResponse.Replies>):RecyclerView.Adapter<ReplyAdapter.ViewHolder>() {
+class ReplyAdapter(
+    val ctx: Context,
+    val replies: ArrayList<CommentResponse.Replies>,
+    private val showMoreButton: Boolean = false
+):RecyclerView.Adapter<ReplyAdapter.ViewHolder>() {
     var menuListener : ((pos:Int,view:View,item: CommentResponse.Replies?,notificationId:String)->Unit)? =null
     var replyListener : ((pos:Int,view:View,model: CommentResponse.Replies)->Unit)? =null
     var onLikeUnlike: ((pos: Int,commentId: String,status:String) -> Unit)? = null
@@ -119,6 +123,15 @@ class ReplyAdapter(val ctx: Context,val replies: ArrayList<CommentResponse.Repli
 
             tvCommentsText.text = formatCount(model.like_count ?: 0)
             tvDate.text = getTime1(model.created_at ?: "")
+
+            if (showMoreButton) {
+                ivMore.visible()
+                ivMore.setOnClickListener {
+                    menuListener?.invoke(holder.absoluteAdapterPosition, ivMore, model, (model.notification_id ?: 0).toString())
+                }
+            } else {
+                ivMore.visibility = View.INVISIBLE
+            }
 
             val gestureDetector = GestureDetector(ctx, object : GestureDetector.SimpleOnGestureListener() {
                 override fun onLongPress(e: MotionEvent) {

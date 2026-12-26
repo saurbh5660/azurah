@@ -58,12 +58,12 @@
         android:id="@+id/tvFeedback"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/urbanist_semibold"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:fontFamily="@font/source_sans_3_bold"
         android:text="Notifications"
         android:textColor="@color/black"
-        android:textSize="@dimen/_19sdp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="@dimen/_20sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/toolbar" />
 
@@ -71,13 +71,13 @@
         android:id="@+id/tvMessage"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:fontFamily="@font/poppins"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:fontFamily="@font/source_sans_3"
         android:layout_marginHorizontal="@dimen/_16sdp"
         android:text="Manage how you receive updates and alerts about activities and interactions in the app."
-        android:textColor="@color/black"
-        android:gravity="center"
-        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/light_black"
+        android:gravity="start"
+        android:textSize="@dimen/_11sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvFeedback"/>
@@ -109,7 +109,7 @@
                 android:text="Messages"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchNews"
@@ -143,7 +143,7 @@
                 android:visibility="visible"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchNews"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view1"
@@ -169,7 +169,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchPrayerPush"
@@ -204,7 +204,7 @@
                 android:includeFontPadding="false"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchPrayerPush"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view6"
@@ -230,7 +230,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchMention"
@@ -265,7 +265,7 @@
                 android:includeFontPadding="false"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchMention"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view55"
@@ -291,7 +291,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <TextView
                 android:id="@+id/tvTypesNoti"
@@ -309,7 +309,7 @@
                 android:gravity="start"
                 android:includeFontPadding="false"
                 app:layout_constraintEnd_toStartOf="@+id/switchPush"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchPush"
@@ -351,7 +351,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchQuest"
@@ -386,7 +386,7 @@
                 android:visibility="visible"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchQuest"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view3"
@@ -411,7 +411,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <TextView
                 android:id="@+id/tvTypesShopNoti"
@@ -429,7 +429,7 @@
                 android:visibility="visible"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchShopPush"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchShopPush"
@@ -471,7 +471,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchTestimonyPush"
@@ -506,7 +506,7 @@
                 android:visibility="visible"
                 android:gravity="start"
                 app:layout_constraintEnd_toStartOf="@+id/switchTestimonyPush"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view5"
@@ -533,7 +533,7 @@
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:fontFamily="@font/source_sans_3_semibold"/>
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchForumPush"
@@ -568,7 +568,7 @@
                 android:gravity="start"
                 android:includeFontPadding="false"
                 app:layout_constraintEnd_toStartOf="@+id/switchForumPush"
-                android:fontFamily="@font/poppins"/>
+                android:fontFamily="@font/source_sans_3"/>
 
             <View
                 android:id="@+id/view7"

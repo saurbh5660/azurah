@@ -87,6 +87,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".activity.StreakProtectActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.CompletedQuestActivity"
             android:exported="false" />
         <activity
@@ -155,7 +158,16 @@
             android:name=".activity.BibleLeaderboardActivity"
             android:exported="false" />
         <activity
+            android:name=".activity.HowLeaguesWorkActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.LeaderboardBeforeQuestActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.BibleBadgesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.MyBadgesActivity"
             android:exported="false" />
         <activity
             android:name=".activity.BibleDiscussionActivity"
@@ -204,7 +216,7 @@
         <activity
             android:name=".activity.AddPostActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustNothing" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.ChallangeCompletedActivity"
             android:exported="false" />

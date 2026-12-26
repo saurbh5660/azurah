@@ -1,333 +1,816 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dashboard_background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:overScrollMode="never">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="@dimen/_14sdp"
-        android:paddingTop="@dimen/_12sdp"
-        android:paddingBottom="@dimen/_20sdp">
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:paddingTop="@dimen/_14sdp"
+        android:paddingBottom="@dimen/_24sdp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_68sdp"
-            android:background="@drawable/leaderboard_gold_card"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/_16sdp">
-
-            <TextView
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="🏆"
-                android:textSize="@dimen/_26sdp" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvHeaderTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/playfair_bold"
-                    android:includeFontPadding="false"
-                    android:text="Top 100"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_15sdp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_3sdp"
-                    android:fontFamily="@font/inter"
-                    android:includeFontPadding="false"
-                    android:text="Highest scorers across all of AZRIUS"
-                    android:textColor="#5E4B00"
-                    android:textSize="@dimen/_10sdp" />
-            </LinearLayout>
-        </LinearLayout>
-
+        <!-- Top Header Row: Leaderboard + Go Premium -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_14sdp"
-            android:background="@drawable/leaderboard_white_card"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:paddingTop="@dimen/_16sdp"
-            android:paddingBottom="0dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="match_parent"
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/inter_bold"
-                android:gravity="center"
+                android:layout_weight="1"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.14"
-                android:text="TOP 3"
-                android:textColor="#5B9EFF"
-                android:textSize="@dimen/_10sdp" />
+                android:text="Leaderboard"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_18sdp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvGoPremium"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_12sdp"
-                android:gravity="bottom"
-                android:layout_marginBottom="@dimen/_20sdp"
-                android:orientation="horizontal"
-                android:weightSum="3">
-
-                <!-- 2nd (Silver) -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/_50sdp"
-                        android:layout_height="@dimen/_50sdp"
-                        android:layout_marginTop="@dimen/_22sdp">
-
-                        <TextView
-                            android:id="@+id/tvSilverAvatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/leaderboard_avatar_silver"
-                            android:elevation="@dimen/_3sdp"
-                            android:fontFamily="@font/inter_bold"
-                            android:gravity="center"
-                            android:includeFontPadding="false"
-                            android:text="2"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/_13sdp" />
-
-                        <de.hdodenhof.circleimageview.CircleImageView
-                            android:id="@+id/ivSilverAvatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:elevation="@dimen/_3sdp"
-                            android:visibility="gone" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/tvSilverUsername"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:fontFamily="@font/inter_bold"
-                        android:includeFontPadding="false"
-                        android:text="--"
-                        android:textColor="#1F2937"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <TextView
-                        android:id="@+id/tvSilverPoints"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:fontFamily="@font/playfair_bold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="#9CA3AF"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_60sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:background="@drawable/leaderboard_podium_silver"
-                        android:fontFamily="@font/inter_bold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="2"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_22sdp" />
-                </LinearLayout>
-
-                <!-- 1st (Gold) -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/_64sdp"
-                        android:layout_height="@dimen/_72sdp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top|center_horizontal"
-                            android:includeFontPadding="false"
-                            android:text="👑"
-                            android:textSize="@dimen/_16sdp" />
-
-                        <TextView
-                            android:id="@+id/tvGoldAvatar"
-                            android:layout_width="@dimen/_58sdp"
-                            android:layout_height="@dimen/_58sdp"
-                            android:layout_gravity="bottom|center_horizontal"
-                            android:background="@drawable/leaderboard_avatar_gold"
-                            android:elevation="@dimen/_2sdp"
-                            android:fontFamily="@font/inter_bold"
-                            android:layout_marginBottom="@dimen/_2sdp"
-                            android:gravity="center"
-                            android:includeFontPadding="false"
-                            android:text="1"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/_14sdp" />
-
-                        <de.hdodenhof.circleimageview.CircleImageView
-                            android:id="@+id/ivGoldAvatar"
-                            android:layout_width="@dimen/_58sdp"
-                            android:layout_height="@dimen/_58sdp"
-                            android:layout_gravity="bottom|center_horizontal"
-                            android:layout_marginBottom="@dimen/_2sdp"
-                            android:elevation="@dimen/_2sdp"
-                            android:visibility="gone" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/tvGoldUsername"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:fontFamily="@font/inter_bold"
-                        android:includeFontPadding="false"
-                        android:text="--"
-                        android:textColor="#1F2937"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <TextView
-                        android:id="@+id/tvGoldPoints"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:fontFamily="@font/playfair_bold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="#C99010"
-                        android:textSize="@dimen/_12sdp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_70sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:background="@drawable/leaderboard_podium_gold"
-                        android:fontFamily="@font/inter_bold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="1"
-                        android:layout_marginBottom="@dimen/_24sdp"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_26sdp" />
-                </LinearLayout>
-
-                <!-- 3rd (Bronze) -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical">
-
-                    <FrameLayout
-                        android:layout_width="@dimen/_50sdp"
-                        android:layout_height="@dimen/_50sdp"
-                        android:layout_marginTop="@dimen/_34sdp">
-
-                        <TextView
-                            android:id="@+id/tvBronzeAvatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/leaderboard_avatar_bronze"
-                            android:elevation="@dimen/_3sdp"
-                            android:fontFamily="@font/inter_bold"
-                            android:gravity="center"
-                            android:includeFontPadding="false"
-                            android:text="3"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/_13sdp" />
-
-                        <de.hdodenhof.circleimageview.CircleImageView
-                            android:id="@+id/ivBronzeAvatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:elevation="@dimen/_3sdp"
-                            android:visibility="gone" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/tvBronzeUsername"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:fontFamily="@font/inter_bold"
-                        android:includeFontPadding="false"
-                        android:text="--"
-                        android:textColor="#1F2937"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <TextView
-                        android:id="@+id/tvBronzePoints"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:fontFamily="@font/playfair_bold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="#9CA3AF"
-                        android:textSize="@dimen/_11sdp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_55sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:background="@drawable/leaderboard_podium_bronze"
-                        android:fontFamily="@font/inter_bold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="3"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_22sdp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:background="@drawable/bg_leaderboard_premium_pill"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_6sdp"
+                android:text="✦ Go Premium"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_10sdp"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <TextView
+        <!-- State: Turned Off Card -->
+        <LinearLayout
+            android:id="@+id/cardTurnedOff"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_16sdp"
-            android:fontFamily="@font/playfair_bold"
-            android:includeFontPadding="false"
-            android:text="Positions 4–100"
-            android:textColor="@color/dashboard_card_text"
-            android:textSize="@dimen/_18sdp" />
+            android:background="@drawable/bg_league_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:paddingVertical="@dimen/_28sdp"
+            android:visibility="gone">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTop100"
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_64sdp"
+                android:layout_height="@dimen/_64sdp"
+                android:alpha="0.45"
+                android:src="@drawable/spark1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:text="Your leaderboard is turned off"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_15sdp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="You are not in leagues or the weekly race. Your streak and badges still count."
+                android:textColor="#64748B"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:id="@+id/btnTurnOnLeaderboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:background="@drawable/bg_leaderboard_cta_pill"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_12sdp"
+                android:text="Turn on"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp" />
+        </LinearLayout>
+
+        <!-- League Progress Card -->
+        <include
+            android:id="@+id/leagueCard"
+            layout="@layout/layout_league_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:visibility="gone" />
+
+        <!-- State: Not Joined Card -->
+        <LinearLayout
+            android:id="@+id/cardJoinRace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_league_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/_18sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:text="Join this week's race"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_14sdp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="Complete today's Quest to join this week's race in your league."
+                android:textColor="#64748B"
+                android:textSize="@dimen/_11sdp" />
+
+            <TextView
+                android:id="@+id/btnStartTodaysQuest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/bg_leaderboard_cta_pill"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_12sdp"
+                android:text="Start today's Quest"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp" />
+        </LinearLayout>
+
+        <!-- Your Week Card -->
+        <LinearLayout
+            android:id="@+id/cardYourWeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_league_card"
+            android:orientation="vertical"
+            android:padding="@dimen/_14sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3"
+                android:includeFontPadding="false"
+                android:text="Your week"
+                android:textColor="@color/light_black"
+                android:textSize="@dimen/_10sdp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:baselineAligned="true"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvWeeklyPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="0"
+                    android:textColor="@color/intro_black"
+                    android:textSize="@dimen/_20sdp"
+                    tools:text="3,200" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:includeFontPadding="false"
+                    android:text="points"
+                    android:textColor="@color/light_black"
+                    android:textSize="@dimen/_11sdp" />
+            </LinearLayout>
+
+            <!-- 7-day circle row -->
+            <LinearLayout
+                android:id="@+id/llWeekDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:orientation="horizontal"
+                android:weightSum="7">
+
+                <!-- Mon -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle0"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_done">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck0"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="M"
+                        android:textColor="@color/blue"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Tue -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle1"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_done">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck1"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="T"
+                        android:textColor="@color/blue"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Wed -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle2"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_done">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck2"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="W"
+                        android:textColor="@color/blue"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Thu -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle3"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_done">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck3"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="T"
+                        android:textColor="@color/blue"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Fri -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle4"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_dashed">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck4"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_semibold"
+                        android:includeFontPadding="false"
+                        android:text="F"
+                        android:textColor="@color/light_black"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Sat -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle5"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_dashed">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck5"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel5"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_semibold"
+                        android:includeFontPadding="false"
+                        android:text="S"
+                        android:textColor="@color/light_black"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- Sun -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/dayCircle6"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/bg_leaderboard_day_dashed">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/dayCheck6"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_streak_check_white"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/dayLabel6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="@font/source_sans_3_semibold"
+                        android:includeFontPadding="false"
+                        android:text="S"
+                        android:textColor="@color/light_black"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNotJoinedHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:text="Each Quest adds 500 points."
+                android:textColor="#64748B"
+                android:textSize="@dimen/_10sdp"
+                android:visibility="gone" />
+
+            <!-- Quests breakdown row -->
+            <LinearLayout
+                android:id="@+id/llQuestsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:background="@drawable/less_round_corner_background"
+                    android:backgroundTint="#EBF4FC">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_streak_lesson_book"
+                        app:tint="@color/blue" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="Quests"
+                        android:textColor="@color/intro_black"
+                        android:textSize="@dimen/_11sdp" />
+
+                    <TextView
+                        android:id="@+id/tvQuestsBreakdown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text=""
+                        android:textColor="@color/light_black"
+                        android:textSize="@dimen/_9sdp"
+                        tools:text="4 days × 500" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvQuestPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="0"
+                    android:textColor="@color/blue"
+                    android:textSize="@dimen/_12sdp"
+                    tools:text="2,000" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/vQuestQuizDivider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:background="#EEF2F6" />
+
+            <!-- Daily quiz row -->
+            <LinearLayout
+                android:id="@+id/llDailyQuizRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/flDailyQuizIcon"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:background="@drawable/less_round_corner_background"
+                    android:backgroundTint="#FEF6E6">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivDailyQuizIcon"
+                        android:layout_width="@dimen/_14sdp"
+                        android:layout_height="@dimen/_14sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/badges_ic_lock"
+                        app:tint="#B45309" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="Daily quiz"
+                        android:textColor="@color/intro_black"
+                        android:textSize="@dimen/_11sdp" />
+
+                    <TextView
+                        android:id="@+id/tvDailyQuizSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="Premium · up to +500 a day"
+                        android:textColor="@color/light_black"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTryFree"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_leaderboard_cta_pill"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:paddingVertical="@dimen/_7sdp"
+                    android:text="Try free"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_10sdp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvDailyQuizPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="0"
+                    android:textColor="#15803D"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="visible" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Group Section Wrapper -->
+        <LinearLayout
+            android:id="@+id/llYourGroupSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <!-- YOUR GROUP / POINTS THIS WEEK Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_2sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:text="YOUR GROUP"
+                android:textColor="#475569"
+                android:textSize="@dimen/_9sdp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:text="POINTS THIS WEEK"
+                android:textColor="#475569"
+                android:textSize="@dimen/_9sdp" />
+        </LinearLayout>
+
+        <!-- Top 3 bonus banner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/bg_leaderboard_bonus_banner"
+            android:orientation="vertical"
+            android:padding="@dimen/_12sdp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:text="Top 3 this week win bonus points"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_11sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <!-- 1st bonus -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_leaderboard_bonus_pill"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/_7sdp">
+
+                    <TextView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:background="@drawable/leaderboard_avatar_gold"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="1"
+                        android:textColor="#451A03"
+                        android:textSize="@dimen/_9sdp" />
+
+                    <TextView
+                        android:id="@+id/tvBonus1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="+500"
+                        android:textColor="#92400E"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+
+                <!-- 2nd bonus -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_leaderboard_bonus_pill"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/_7sdp">
+
+                    <TextView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:background="@drawable/leaderboard_avatar_silver"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="2"
+                        android:textColor="#1E293B"
+                        android:textSize="@dimen/_9sdp" />
+
+                    <TextView
+                        android:id="@+id/tvBonus2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="+300"
+                        android:textColor="#334155"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+
+                <!-- 3rd bonus -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_leaderboard_bonus_pill"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/_7sdp">
+
+                    <TextView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:background="@drawable/leaderboard_avatar_bronze"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="3"
+                        android:textColor="#451A03"
+                        android:textSize="@dimen/_9sdp" />
+
+                    <TextView
+                        android:id="@+id/tvBonus3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="+200"
+                        android:textColor="#7C2D12"
+                        android:textSize="@dimen/_10sdp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Group Leaderboard List Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
-            android:background="@drawable/leaderboard_user_list_background"
-            android:clipToPadding="false"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never"
-            android:paddingVertical="@dimen/_2sdp" />
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="@dimen/_14sdp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E6ECF2"
+            app:strokeWidth="1dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTop100"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                tools:itemCount="8"
+                tools:listitem="@layout/item_group_leaderboard" />
+        </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

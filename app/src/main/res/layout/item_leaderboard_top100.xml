@@ -7,7 +7,7 @@
     <LinearLayout
         android:id="@+id/rowRoot"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_58sdp"
+        android:layout_height="@dimen/_56sdp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="@dimen/_14sdp">
@@ -16,17 +16,17 @@
             android:id="@+id/tvRank"
             android:layout_width="@dimen/_24sdp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
-            android:textColor="@color/dashboard_subtitle"
-            android:textSize="@dimen/_12sdp" />
+            android:textColor="#0F172A"
+            android:textSize="@dimen/_10sdp" />
 
         <TextView
             android:id="@+id/tvAvatar"
             android:layout_width="@dimen/_34sdp"
             android:layout_height="@dimen/_34sdp"
             android:background="@drawable/circle_background"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:gravity="center"
             android:includeFontPadding="false"
             android:textColor="@color/white"
@@ -44,18 +44,18 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_weight="1"
-            android:fontFamily="@font/inter_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
-            android:textColor="@color/dashboard_card_text"
+            android:textColor="#0F172A"
             android:textSize="@dimen/_12sdp" />
 
         <TextView
             android:id="@+id/tvPoints"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/cinzel_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
-            android:textColor="@color/dashboard_card_text"
+            android:textColor="#0F172A"
             android:textSize="@dimen/_12sdp" />
     </LinearLayout>
 

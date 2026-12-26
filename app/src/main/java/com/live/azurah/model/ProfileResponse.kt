@@ -127,7 +127,68 @@ data class ProfileResponse(
         var isFollowByMe: Int? = null,
         var isFollowByOther: Int? = null,
         var is_block_by_admin: String? = null,
+        @SerializedName("is_show_me_on_leaderboard")
+        val isShowMeOnLeaderboard: String? = null,
+        @SerializedName("league_badge")
+        val leagueBadge: LeagueBadge? = null,
+        @SerializedName("badges")
+        val badges: Badges? = null,
     ) {
+        data class LeagueBadge(
+            @SerializedName("level")
+            val level: Int? = null,
+            @SerializedName("key")
+            val key: String? = null,
+            @SerializedName("name")
+            val name: String? = null,
+            @SerializedName("min_points")
+            val minPoints: Int? = null,
+            @SerializedName("total_leagues")
+            val totalLeagues: Int? = null,
+            @SerializedName("total_points")
+            val totalPoints: Int? = null,
+            @SerializedName("is_champion")
+            val isChampion: Boolean? = null
+        )
+
+        data class Badges(
+            @SerializedName("total_earned")
+            val totalEarned: Int? = null,
+            @SerializedName("best_streak")
+            val bestStreak: Int? = null,
+            @SerializedName("streaks")
+            val streaks: BadgeCategory? = null,
+            @SerializedName("leagues")
+            val leagues: BadgeCategory? = null
+        ) {
+            data class BadgeCategory(
+                @SerializedName("earned_count")
+                val earnedCount: Int? = null,
+                @SerializedName("total_count")
+                val totalCount: Int? = null,
+                @SerializedName("items")
+                val items: List<BadgeItem?>? = null
+            )
+
+            data class BadgeItem(
+                @SerializedName("level")
+                val level: Int? = null,
+                @SerializedName("key")
+                val key: String? = null,
+                @SerializedName("name")
+                val name: String? = null,
+                @SerializedName("label")
+                val label: String? = null,
+                @SerializedName("min_streak")
+                val minStreak: Int? = null,
+                @SerializedName("min_points")
+                val minPoints: Int? = null,
+                @SerializedName("verse")
+                val verse: String? = null,
+                @SerializedName("achieved")
+                val achieved: Boolean? = null
+            )
+        }
         data class UserAnswer(
             @SerializedName("created")
             val created: Int? = null,

@@ -662,7 +662,7 @@ class OtherUserProfileActivity : AppCompatActivity(), Observer<Resource<Any>> {
         with(menuBinding) {
             ivUser.setImageResource(R.drawable.report_users_icon)
             ivReportUser.setImageResource(R.drawable.report_prompt)
-            ivBlockUser.setImageResource(R.drawable.block_user_icon)
+            ivBlockUser.setImageResource(R.drawable.block_users_icon)
 
             tvNotDone.text = "Report User"
             tvHaveDone.text = "Report Prompt"

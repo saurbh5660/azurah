@@ -13,14 +13,15 @@
     <string name="get_started">Get Started?</string>
     <string name="returning_user">Returning User?</string>
     <string name="sign_in">Sign In</string>
-    <string name="register">Register</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="create_account">Create your account</string>
     <string name="let_s_get_started_enter_your_details_below">Let\'s get started! Fill in your details below to sign up!</string>
     <string name="first_name">First Name</string>
     <string name="first_name_star">First Name*</string>
     <string name="last_name_star">Last Name*</string>
     <string name="email_address_star">Email Address*</string>
     <string name="password">Password*</string>
-    <string name="sign_up">Sign Up</string>
+    <string name="create_account_button">Create Account</string>
     <string name="otp_verification">OTP Verification</string>
     <string name="please_enter_the_verification_code_that_has_been_sent_to_your_email">Enter the 6-digit code we sent to your email.</string>
     <string name="verify">Verify</string>
@@ -258,4 +259,5 @@ met.</string>
 You can always change this later.</string>
     <string name="invite_friends_unlock_free_premium"><![CDATA[Invite Friends & Unlock Free Premium!]]></string>
     <string name="streak_project">Streak Project</string>
+    <string name="ask_life_questions_share_answers"><![CDATA[Ask life questions & share answers]]></string>
 </resources>

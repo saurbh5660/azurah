@@ -52,7 +52,7 @@
             app:layout_constraintTop_toTopOf="parent"
             android:textColor="@color/black"
             android:text="Messaging Restricted"
-            android:fontFamily="@font/urbanist_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:textSize="@dimen/_16sdp"/>
 
         <TextView
@@ -67,7 +67,7 @@
             android:textColor="@color/black"
             android:layout_marginHorizontal="@dimen/_24sdp"
             android:text="To send a message, please follow this user and wait for them to accept your request. Messaging will be enabled once your follow request is accepted."
-            android:fontFamily="@font/poppins"
+            android:fontFamily="@font/source_sans_3"
             android:textSize="@dimen/_12sdp"/>
 
         <LinearLayout
@@ -89,15 +89,15 @@
                 android:layout_height="match_parent"
                 android:layout_marginHorizontal="@dimen/_8sdp"
                 android:layout_weight="1"
-                android:background="@drawable/full_round_corner_background"
+                android:background="@drawable/round_corner_background"
                 android:backgroundTint="@color/price__text_color"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:paddingVertical="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_10sdp"
                 android:text="Ok"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_12sdp" />
+                android:textSize="@dimen/_13sdp" />
 
         <!--    <TextView
                 android:id="@+id/tvNo"
@@ -111,7 +111,7 @@
                 android:layout_marginHorizontal="@dimen/_8sdp"
                 android:paddingVertical="@dimen/_8sdp"
                 android:textColor="@color/white"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:backgroundTint="@color/no_color"
                 android:background="@drawable/full_round_corner_background"/>
 -->

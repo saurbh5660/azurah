@@ -169,8 +169,8 @@ class RequestGroupChat : AppCompatActivity(),SocketManager.Observer {
                 formatHint("Description of Group*",tlPostDes,etPostDesc.isFocused)
             }
 
-            val hintTypeface = ResourcesCompat.getFont(this@RequestGroupChat,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@RequestGroupChat,R.font.poppins)
+            val hintTypeface = ResourcesCompat.getFont(this@RequestGroupChat,R.font.source_sans_3_medium)
+            val editTextTypeface = ResourcesCompat.getFont(this@RequestGroupChat,R.font.source_sans_3)
 
             tlPostDes.typeface = hintTypeface
             etPostDesc.typeface = editTextTypeface

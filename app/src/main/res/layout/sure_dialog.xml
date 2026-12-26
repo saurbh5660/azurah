@@ -43,7 +43,7 @@
             app:layout_constraintTop_toBottomOf="@+id/ivDel"
             android:textColor="@color/black"
             android:text="Are you sure you want to unfollow williamson?"
-            android:fontFamily="@font/urbanist_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:textSize="@dimen/_16sdp"/>
 
         <TextView
@@ -58,7 +58,7 @@
             android:textColor="@color/black"
             android:layout_marginHorizontal="@dimen/_24sdp"
             android:text=" If their account is private, you'll need to send a new follow request to follow them again. The user won't be notified that you've unfollowed them."
-            android:fontFamily="@font/poppins"
+            android:fontFamily="@font/source_sans_3"
             android:textSize="@dimen/_12sdp"/>
 
         <LinearLayout
@@ -82,15 +82,15 @@
                 android:layout_height="match_parent"
                 android:layout_marginHorizontal="@dimen/_8sdp"
                 android:layout_weight="1"
-                android:background="@drawable/full_round_corner_background"
+                android:background="@drawable/round_corner_background"
                 android:backgroundTint="@color/yes_color"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:paddingVertical="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_10sdp"
                 android:text="Yes"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_12sdp" />
+                android:textSize="@dimen/_13sdp" />
 
             <TextView
                 android:id="@+id/tvNo"
@@ -99,14 +99,14 @@
                 android:layout_weight="1"
                 android:text="No"
                 android:gravity="center"
-                android:textSize="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
                 android:includeFontPadding="false"
                 android:layout_marginHorizontal="@dimen/_8sdp"
-                android:paddingVertical="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_10sdp"
                 android:textColor="@color/white"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:backgroundTint="@color/no_color"
-                android:background="@drawable/full_round_corner_background"/>
+                android:background="@drawable/round_corner_background"/>
 
         </LinearLayout>
 

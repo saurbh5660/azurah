@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_8sdp"
-            android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:gravity="start"
             android:includeFontPadding="false"
             android:text="Report Comment"

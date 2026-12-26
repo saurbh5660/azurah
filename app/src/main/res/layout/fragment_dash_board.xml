@@ -21,14 +21,17 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="@dimen/_18sdp">
+            android:paddingBottom="@dimen/_20sdp">
 
+            <!-- Blue Header -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clHeader"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_82sdp"
+                android:layout_height="wrap_content"
                 android:background="@drawable/dashboard_header_background"
-                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:paddingTop="@dimen/_6sdp"
+                android:paddingBottom="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -37,9 +40,8 @@
                     android:id="@+id/tvLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/cinzel_bold"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.12"
                     android:text="AZRIUS"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_13sdp"
@@ -90,15 +92,15 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_12sdp"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_18sdp"
-                    app:layout_constraintBottom_toBottomOf="@+id/ivProfile"
-                    app:layout_constraintEnd_toStartOf="@+id/ivProfile"
+                    android:textSize="@dimen/_19sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/flProfileRing"
+                    app:layout_constraintEnd_toStartOf="@+id/flProfileRing"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/ivProfile"
-                    tools:text="Jenny" />
+                    app:layout_constraintTop_toTopOf="@+id/flProfileRing"
+                    tools:text="Hey, Jenny 👋" />
 
                 <TextView
                     android:id="@+id/tvGood"
@@ -108,67 +110,96 @@
                     app:layout_constraintStart_toStartOf="@+id/tvTime"
                     app:layout_constraintTop_toTopOf="@+id/tvTime" />
 
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:id="@+id/ivProfile"
-                    android:layout_width="@dimen/_45sdp"
-                    android:layout_height="@dimen/_45sdp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/profile_icon"
+                <FrameLayout
+                    android:id="@+id/flProfileRing"
+                    android:layout_width="@dimen/_44sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:background="@drawable/bg_dashboard_avatar_ring"
+                    android:padding="2.5dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent" />
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/profile_icon"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent" />
+
+                </FrameLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Verse of the Day Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clVerseDay"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_12sdp"
                 android:background="@drawable/dashboard_verse_background"
-                android:paddingHorizontal="@dimen/_14sdp"
-                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clHeader">
 
                 <TextView
+                    android:id="@+id/tvVersePill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_verse_pill"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.06"
+                    android:paddingHorizontal="@dimen/_10sdp"
+                    android:paddingVertical="@dimen/_4sdp"
+                    android:text="✦ VERSE OF THE DAY"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_8sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
                     android:id="@+id/tvMessage"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:fontFamily="@font/source_sans_3"
                     android:includeFontPadding="false"
                     android:lineSpacingExtra="@dimen/_2sdp"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_11sdp"
+                    android:textSize="@dimen/_12sdp"
                     android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you." />
+                    app:layout_constraintTop_toBottomOf="@+id/tvVersePill"
+                    tools:text="&quot;Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.&quot;" />
 
                 <TextView
                     android:id="@+id/tvBible"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8sdp"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
+                    android:letterSpacing="0.06"
+                    android:textAllCaps="true"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_8sdp"
+                    android:textSize="@dimen/_9sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvMessage"
-                    tools:text="Test 4:1:2" />
+                    tools:text="EPHESIANS 4:32" />
 
                 <TextView
                     android:id="@+id/tvVerse"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:includeFontPadding="false"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
@@ -179,17 +210,19 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Bible Quests Section Title (hidden to match new design while preserving ViewBinding) -->
             <TextView
                 android:id="@+id/tvBibleQuest"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_15sdp"
-                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
                 android:text="@string/bible_quests"
-                android:textColor="@color/dashboard_card_text"
-                android:textSize="@dimen/_18sdp"
+                android:textColor="#1A2130"
+                android:textSize="@dimen/_16sdp"
+                android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clVerseDay" />
 
@@ -198,7 +231,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_12sdp"
-                android:fontFamily="@font/poppins_medium"
+                android:fontFamily="@font/source_sans_3_medium"
                 android:includeFontPadding="false"
                 android:text="View all  →"
                 android:textColor="@color/blue"
@@ -216,18 +249,20 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/tvBibleQuest" />
 
+            <!-- Bible Quests Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clBibleQuest"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_12sdp"
                 android:background="@drawable/dashboard_card_background"
-                android:elevation="@dimen/_3sdp"
-                android:padding="@dimen/_20sdp"
+                android:elevation="@dimen/_1sdp"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_16sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvBibleQuest">
+                app:layout_constraintTop_toBottomOf="@+id/clVerseDay">
 
                 <com.makeramen.roundedimageview.RoundedImageView
                     android:id="@+id/ivBible"
@@ -242,87 +277,110 @@
                     app:riv_corner_radius="@dimen/_8sdp" />
 
                 <TextView
-                    android:id="@+id/tvAvailable"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:includeFontPadding="false"
-                android:text="🔥Day Streak"
-                    android:textColor="@color/dashboard_card_text"
-                    android:textSize="@dimen/_14sdp"
-                    app:layout_constraintEnd_toStartOf="@+id/ivQuestCalendar"
-                app:layout_constraintStart_toEndOf="@+id/tvStreakCount"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
                     android:id="@+id/tvStreakCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/cinzel_bold"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
-                    android:text="12"
-                    android:textColor="@color/dashboard_card_text"
-                    android:textSize="@dimen/_26sdp"
+                    android:text="0"
+                    android:textColor="#0F172A"
+                    android:textSize="@dimen/_21sdp"
                     app:layout_constraintBottom_toBottomOf="@+id/tvExplore"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tvAvailable" />
+
+                <TextView
+                    android:id="@+id/tvAvailable"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="🔥 Day Streak"
+                    android:textColor="#1A2130"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toStartOf="@+id/ivQuestCalendar"
+                    app:layout_constraintStart_toEndOf="@+id/tvStreakCount"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tvExplore"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
                     android:maxLines="2"
-                    android:text="Best: 21 days"
-                    android:textColor="@color/red_color"
-                    android:textSize="@dimen/_7sdp"
+                    android:text="Best: 1 days"
+                    android:textColor="#16A34A"
+                    android:textSize="@dimen/_9sdp"
                     app:layout_constraintEnd_toEndOf="@+id/tvAvailable"
                     app:layout_constraintStart_toStartOf="@+id/tvAvailable"
                     app:layout_constraintTop_toBottomOf="@+id/tvAvailable"
-                    tools:text="Best: 21 days" />
+                    tools:text="Best: 1 days" />
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/ivQuestCalendar"
-                    android:layout_width="@dimen/_36sdp"
-                    android:layout_height="@dimen/_36sdp"
-                    android:background="@drawable/dashboard_card_background"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/dashboard_calendar_btn_bg"
                     android:contentDescription="@string/app_name"
-                    android:padding="@dimen/_5sdp"
-                    android:src="@drawable/calendar_icon"
+                    android:padding="@dimen/_7sdp"
+                    android:src="@drawable/ic_dashboard_calendar_outline"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvExplore"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@+id/tvAvailable" />
 
-                <TextView
-                    android:id="@+id/tvQuestHint"
+                <!-- Hint Banner -->
+                <LinearLayout
+                    android:id="@+id/llQuestHintContainer"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
                     android:background="@drawable/dashboard_hint_background"
-                    android:fontFamily="@font/poppins"
-                    android:includeFontPadding="false"
-                    android:paddingHorizontal="@dimen/_16sdp"
-                    android:paddingVertical="@dimen/_14sdp"
-                    android:text="⚡ You're 9 days away from your personal best —&#10;    keep going, Jenny!"
-                    android:textColor="@color/dashboard_subtitle"
-                    android:textSize="@dimen/_11sdp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:paddingVertical="@dimen/_11sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvExplore" />
+                    app:layout_constraintTop_toBottomOf="@+id/tvExplore">
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="⚡"
+                        android:textSize="@dimen/_14sdp" />
+
+                    <TextView
+                        android:id="@+id/tvQuestHint"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/source_sans_3_medium"
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="@dimen/_2sdp"
+                        android:text="You're 9 days away from your personal best —&#10;keep going, Jenny!"
+                        android:textColor="#334155"
+                        android:textSize="@dimen/_9sdp" />
+                </LinearLayout>
+
+                <!-- 7-Day Week Circles -->
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:id="@+id/llQuestDays"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:gravity="center"
                     android:orientation="horizontal"
                     android:weightSum="7"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvQuestHint">
+                    app:layout_constraintTop_toBottomOf="@+id/llQuestHintContainer">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -336,17 +394,18 @@
                             android:layout_height="@dimen/_28sdp"
                             android:background="@drawable/dashboard_day_filled"
                             android:gravity="center"
+                            android:includeFontPadding="false"
                             android:text="🔥"
                             android:textSize="@dimen/_12sdp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="MON"
-                            android:textColor="#98A6BC"
-                            android:textSize="@dimen/_7sdp" />
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Mon"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -359,69 +418,21 @@
                         <TextView
                             android:layout_width="@dimen/_28sdp"
                             android:layout_height="@dimen/_28sdp"
-                            android:background="@drawable/dashboard_day_filled"
+                            android:background="@drawable/dashboard_day_missed"
                             android:gravity="center"
-                            android:text="🔥"
-                            android:textSize="@dimen/_12sdp" />
+                            android:includeFontPadding="false"
+                            android:text="•"
+                            android:textColor="#EF4444"
+                            android:textSize="@dimen/_18sdp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="TUE"
-                            android:textColor="#98A6BC"
-                            android:textSize="@dimen/_7sdp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="@dimen/_28sdp"
-                            android:layout_height="@dimen/_28sdp"
-                            android:background="@drawable/dashboard_day_filled"
-                            android:gravity="center"
-                            android:text="🔥"
-                            android:textSize="@dimen/_12sdp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="WED"
-                            android:textColor="#98A6BC"
-                            android:textSize="@dimen/_7sdp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="@dimen/_28sdp"
-                            android:layout_height="@dimen/_28sdp"
-                            android:background="@drawable/dashboard_day_filled"
-                            android:gravity="center"
-                            android:text="🔥"
-                            android:textSize="@dimen/_12sdp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="THU"
-                            android:textColor="#98A6BC"
-                            android:textSize="@dimen/_7sdp" />
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Tue"
+                            android:textColor="#EF4444"
+                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -436,18 +447,19 @@
                             android:layout_height="@dimen/_28sdp"
                             android:background="@drawable/dashboard_day_today"
                             android:gravity="center"
+                            android:includeFontPadding="false"
                             android:text="•"
-                            android:textColor="@color/blue"
+                            android:textColor="#3B82F6"
                             android:textSize="@dimen/_18sdp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="TODAY"
-                            android:textColor="@color/blue"
-                            android:textSize="@dimen/_7sdp" />
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Today"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -461,16 +473,17 @@
                             android:layout_width="@dimen/_28sdp"
                             android:layout_height="@dimen/_28sdp"
                             android:background="@drawable/dashboard_day_empty"
-                            android:gravity="center" />
+                            android:gravity="center"
+                            android:includeFontPadding="false" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="SAT"
-                            android:textColor="@color/day_unselected_color"
-                            android:textSize="@dimen/_7sdp" />
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Thu"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -484,49 +497,100 @@
                             android:layout_width="@dimen/_28sdp"
                             android:layout_height="@dimen/_28sdp"
                             android:background="@drawable/dashboard_day_empty"
-                            android:gravity="center" />
+                            android:gravity="center"
+                            android:includeFontPadding="false" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="SUN"
-                            android:textColor="@color/day_unselected_color"
-                            android:textSize="@dimen/_7sdp" />
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Fri"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="@dimen/_28sdp"
+                            android:layout_height="@dimen/_28sdp"
+                            android:background="@drawable/dashboard_day_empty"
+                            android:gravity="center"
+                            android:includeFontPadding="false" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Sat"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="@dimen/_28sdp"
+                            android:layout_height="@dimen/_28sdp"
+                            android:background="@drawable/dashboard_day_empty"
+                            android:gravity="center"
+                            android:includeFontPadding="false" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="Sun"
+                            android:textColor="#64748B"
+                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
+                <!-- Continue Today's Quest Button -->
                 <TextView
                     android:id="@+id/tvContinueQuest"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_54sdp"
-                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_marginTop="@dimen/_18sdp"
                     android:background="@drawable/dashboard_button_background"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:gravity="center"
                     android:includeFontPadding="false"
-                    android:text="🔥 Continue Today's Quest"
+                    android:text="Continue Today's Quest"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_15sdp"
+                    android:textSize="@dimen/_12sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/llQuestDays" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Community Hub Section Title -->
             <TextView
                 android:id="@+id/tvCommunity"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:fontFamily="@font/poppins_semibold"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
                 android:text="@string/community_hub"
-                android:textColor="@color/dashboard_card_text"
-                android:textSize="@dimen/_13sdp"
+                android:textColor="#1A2130"
+                android:textSize="@dimen/_16sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clBibleQuest" />
 
@@ -538,106 +602,114 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/tvCommunity" />
 
+            <!-- Community Hub Cards -->
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/llCommunity"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvCommunity">
 
-                <androidx.appcompat.widget.LinearLayoutCompat
+                <!-- Full-Width Forum Card -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clCommunity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:weightSum="2">
+                    android:background="@drawable/dashboard_card_background"
+                    android:paddingHorizontal="@dimen/_16sdp"
+                    android:paddingVertical="@dimen/_16sdp">
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/clCommunity"
+                    <!-- Hidden preserved view -->
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/ivComm"
+                        android:layout_width="@dimen/_1sdp"
+                        android:layout_height="@dimen/_1sdp"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/community_forum_icon"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:riv_corner_radius="@dimen/_6sdp" />
+
+                    <ImageView
+                        android:id="@+id/tvForumIcon"
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="@dimen/_40sdp"
+                        android:src="@drawable/forum_icon1"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_85sdp"
-                        android:layout_marginEnd="@dimen/_5sdp"
-                        android:layout_weight="1"
-                        android:background="@drawable/dashboard_card_background"
-                        android:padding="@dimen/_10sdp">
-
-                        <com.makeramen.roundedimageview.RoundedImageView
-                            android:id="@+id/ivComm"
-                            android:layout_width="@dimen/_1sdp"
-                            android:layout_height="@dimen/_1sdp"
-                            android:contentDescription="@string/app_name"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/community_forum_icon"
-                            android:visibility="gone"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:riv_corner_radius="@dimen/_6sdp" />
-
-                        <TextView
-                            android:id="@+id/tvForumIcon"
-                            android:layout_width="@dimen/_24sdp"
-                            android:layout_height="@dimen/_24sdp"
-                            android:gravity="center"
-                            android:text="💬"
-                            android:textColor="#1E293B"
-                            android:textSize="@dimen/_15sdp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:id="@+id/appCompatImageView"
-                            android:layout_width="@dimen/_14sdp"
-                            android:layout_height="@dimen/_14sdp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/arrow_right"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/appCompatImageView"
+                        app:layout_constraintStart_toEndOf="@+id/tvForumIcon"
+                        app:layout_constraintTop_toTopOf="parent">
 
                         <TextView
                             android:id="@+id/tvCommunityForum"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_bold"
                             android:includeFontPadding="false"
                             android:maxLines="1"
                             android:text="Forum"
-                            android:textColor="@color/dashboard_card_text"
-                            android:textSize="@dimen/_10sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvForumIcon"
+                            android:textColor="#1A2130"
+                            android:textSize="@dimen/_13sdp"
                             tools:text="Forum" />
 
                         <TextView
                             android:id="@+id/tvCommuDesc"
-                            android:layout_width="0dp"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_2sdp"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:includeFontPadding="false"
                             android:maxLines="1"
-                            android:text="Discussions &amp; Ideas"
-                            android:textColor="@color/dashboard_subtitle"
-                            android:textSize="@dimen/_7sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvCommunityForum"
-                            tools:text="Discussion and ideas" />
+                            android:text="Your answers to daily reflections"
+                            android:textColor="#94A3B8"
+                            android:textSize="@dimen/_10sdp" />
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/appCompatImageView"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/ic_chevron_right_muted"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- 2-Column Row: Prayer & Testimonies -->
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/clPrayerRequest"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_85sdp"
-                        android:layout_marginStart="@dimen/_5sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_5sdp"
                         android:layout_weight="1"
                         android:background="@drawable/dashboard_card_background"
-                        android:padding="@dimen/_10sdp">
+                        android:paddingHorizontal="@dimen/_16sdp"
+                        android:paddingVertical="@dimen/_16sdp">
 
                         <com.makeramen.roundedimageview.RoundedImageView
                             android:id="@+id/ivRequest"
@@ -651,23 +723,21 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:riv_corner_radius="@dimen/_6sdp" />
 
-                        <TextView
+                        <ImageView
                             android:id="@+id/tvPrayerIcon"
-                            android:layout_width="@dimen/_24sdp"
-                            android:layout_height="@dimen/_24sdp"
-                            android:gravity="center"
-                            android:text="🙏"
-                            android:textColor="#1E293B"
-                            android:textSize="@dimen/_15sdp"
+                            android:layout_width="@dimen/_40sdp"
+                            android:layout_height="@dimen/_40sdp"
+                            android:src="@drawable/prayer_icon1"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
                         <androidx.appcompat.widget.AppCompatImageView
                             android:id="@+id/ivPrayerArrow"
-                            android:layout_width="@dimen/_14sdp"
-                            android:layout_height="@dimen/_14sdp"
+                            android:layout_width="@dimen/_16sdp"
+                            android:layout_height="@dimen/_16sdp"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/arrow_right"
+                            android:src="@drawable/ic_dashboard_arrow_right"
+                            android:visibility="gone"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
@@ -675,13 +745,13 @@
                             android:id="@+id/tvRequest"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:fontFamily="@font/source_sans_3_bold"
                             android:includeFontPadding="false"
                             android:maxLines="1"
                             android:text="Prayer"
-                            android:textColor="@color/dashboard_card_text"
-                            android:textSize="@dimen/_10sdp"
+                            android:textColor="#1A2130"
+                            android:textSize="@dimen/_13sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/tvPrayerIcon"
@@ -691,37 +761,28 @@
                             android:id="@+id/tvRequestMessage"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2sdp"
-                            android:fontFamily="@font/poppins"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:includeFontPadding="false"
-                            android:maxLines="1"
-                            android:text="Request &amp; intercede"
-                            android:textColor="@color/dashboard_subtitle"
-                            android:textSize="@dimen/_7sdp"
+                            android:maxLines="2"
+                            android:text="Share needs &amp; pray for others"
+                            android:textColor="#94A3B8"
+                            android:textSize="@dimen/_9sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvRequest"
-                            tools:text="Request and praise" />
+                            app:layout_constraintTop_toBottomOf="@+id/tvRequest" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
-
-                </androidx.appcompat.widget.LinearLayoutCompat>
-
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_10sdp"
-                    android:orientation="horizontal"
-                    android:weightSum="2">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/clTestimonies"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/_85sdp"
-                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
                         android:layout_weight="1"
                         android:background="@drawable/dashboard_card_background"
-                        android:padding="@dimen/_10sdp">
+                        android:paddingHorizontal="@dimen/_16sdp"
+                        android:paddingVertical="@dimen/_16sdp">
 
                         <com.makeramen.roundedimageview.RoundedImageView
                             android:id="@+id/ivTestimonies"
@@ -735,23 +796,21 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:riv_corner_radius="@dimen/_6sdp" />
 
-                        <TextView
+                        <ImageView
                             android:id="@+id/tvTestimonyIcon"
-                            android:layout_width="@dimen/_24sdp"
-                            android:layout_height="@dimen/_24sdp"
-                            android:gravity="center"
-                            android:text="⭐"
-                            android:textColor="#1E293B"
-                            android:textSize="@dimen/_15sdp"
+                            android:layout_width="@dimen/_40sdp"
+                            android:layout_height="@dimen/_40sdp"
+                            android:src="@drawable/start_icon1"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
                         <androidx.appcompat.widget.AppCompatImageView
                             android:id="@+id/ivTestimonyArrow"
-                            android:layout_width="@dimen/_14sdp"
-                            android:layout_height="@dimen/_14sdp"
+                            android:layout_width="@dimen/_16sdp"
+                            android:layout_height="@dimen/_16sdp"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/arrow_right"
+                            android:src="@drawable/ic_dashboard_arrow_right"
+                            android:visibility="gone"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
@@ -759,13 +818,13 @@
                             android:id="@+id/tvTestimonies"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:fontFamily="@font/source_sans_3_bold"
                             android:includeFontPadding="false"
                             android:maxLines="1"
                             android:text="Testimonies"
-                            android:textColor="@color/dashboard_card_text"
-                            android:textSize="@dimen/_10sdp"
+                            android:textColor="#1A2130"
+                            android:textSize="@dimen/_13sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/tvTestimonyIcon"
@@ -775,91 +834,88 @@
                             android:id="@+id/tvRequestTestimonies"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2sdp"
-                            android:fontFamily="@font/poppins"
+                            android:layout_marginTop="@dimen/_3sdp"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:includeFontPadding="false"
-                            android:maxLines="1"
-                            android:text="Share answered prayer"
-                            android:textColor="@color/dashboard_subtitle"
-                            android:textSize="@dimen/_7sdp"
+                            android:maxLines="2"
+                            android:text="Celebrate what God has done"
+                            android:textColor="#94A3B8"
+                            android:textSize="@dimen/_9sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvTestimonies"
-                            tools:text="Share answered prayer" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/clShop"
-                        android:layout_width="0dp"
-                        android:layout_height="@dimen/_85sdp"
-                        android:layout_marginStart="@dimen/_5sdp"
-                        android:layout_weight="1"
-                        android:background="@drawable/dashboard_card_background"
-                        android:padding="@dimen/_10sdp">
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:id="@+id/ivShopCard"
-                            android:layout_width="@dimen/_1sdp"
-                            android:layout_height="@dimen/_1sdp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/selected_shop"
-                            android:visibility="gone"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
-                            android:id="@+id/tvShopIcon"
-                            android:layout_width="@dimen/_24sdp"
-                            android:layout_height="@dimen/_24sdp"
-                            android:gravity="center"
-                            android:text="🛍️"
-                            android:textColor="#1E293B"
-                            android:textSize="@dimen/_15sdp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:id="@+id/ivShopArrow"
-                            android:layout_width="@dimen/_14sdp"
-                            android:layout_height="@dimen/_14sdp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/arrow_right"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
-                            android:id="@+id/tvShopTitle"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:includeFontPadding="false"
-                            android:text="Shop"
-                            android:textColor="@color/dashboard_card_text"
-                            android:textSize="@dimen/_10sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvShopIcon" />
-
-                        <TextView
-                            android:id="@+id/tvShopDesc"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2sdp"
-                            android:fontFamily="@font/poppins"
-                            android:includeFontPadding="false"
-                            android:maxLines="1"
-                            android:text="Faith and fitness merch"
-                            android:textColor="@color/dashboard_subtitle"
-                            android:textSize="@dimen/_7sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvShopTitle" />
+                            app:layout_constraintTop_toBottomOf="@+id/tvTestimonies" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <!-- Preserved Shop & Group views (hidden per design) -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clShop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivShopCard"
+                        android:layout_width="@dimen/_1sdp"
+                        android:layout_height="@dimen/_1sdp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/selected_shop"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvShopIcon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:gravity="center"
+                        android:text="🛍️"
+                        android:textColor="#1E293B"
+                        android:textSize="@dimen/_15sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivShopArrow"
+                        android:layout_width="@dimen/_14sdp"
+                        android:layout_height="@dimen/_14sdp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/arrow_right"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvShopTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:fontFamily="@font/source_sans_3_semibold"
+                        android:includeFontPadding="false"
+                        android:text="Shop"
+                        android:textColor="@color/dashboard_card_text"
+                        android:textSize="@dimen/_10sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvShopIcon" />
+
+                    <TextView
+                        android:id="@+id/tvShopDesc"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="Faith and fitness merch"
+                        android:textColor="@color/dashboard_subtitle"
+                        android:textSize="@dimen/_7sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvShopTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/clGroup"
@@ -893,6 +949,96 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/llCommunity" />
 
+            <!-- Your Activity Section Title -->
+            <TextView
+                android:id="@+id/tvYourActivity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:text="Your Activity"
+                android:textColor="#1A2130"
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/llCommunity" />
+
+            <!-- My Comments Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clMyComments"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/dashboard_card_background"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_16sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvYourActivity">
+
+                <ImageView
+                    android:id="@+id/tvMyCommentsIcon"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:src="@drawable/my_comment_icon1"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivMyCommentsArrow"
+                    app:layout_constraintStart_toEndOf="@+id/tvMyCommentsIcon"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="My Comments"
+                        android:textColor="#1A2130"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="Your answers to daily reflections"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp" />
+
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivMyCommentsArrow"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_dashboard_arrow_right"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Anchor view for song section to constrain from -->
+            <View
+                android:id="@+id/vActivitySectionEnd"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="@dimen/_1sdp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/clMyComments" />
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/ivSong"
                 android:layout_width="@dimen/_18sdp"
@@ -902,14 +1048,14 @@
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/song_icon"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/llCommunity" />
+                app:layout_constraintTop_toBottomOf="@+id/clMyComments" />
 
             <TextView
                 android:id="@+id/tvSong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:includeFontPadding="false"
                 android:text="Songs of the Day"
                 android:textColor="@color/dashboard_card_text"
@@ -923,7 +1069,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_12sdp"
-                android:fontFamily="@font/poppins_medium"
+                android:fontFamily="@font/source_sans_3_medium"
                 android:includeFontPadding="false"
                 android:text="@string/view_more"
                 android:textColor="@color/blue"
@@ -973,7 +1119,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:includeFontPadding="false"
                 android:text="@string/songs_of_the_week"
                 android:textColor="@color/dashboard_card_text"
@@ -987,7 +1133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_12sdp"
-                android:fontFamily="@font/poppins_medium"
+                android:fontFamily="@font/source_sans_3_medium"
                 android:includeFontPadding="false"
                 android:text="@string/view_more"
                 android:textColor="@color/blue"

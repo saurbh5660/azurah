@@ -228,7 +228,8 @@ class BlockedProfileActivity : AppCompatActivity(), Observer<Resource<Any>> {
 
         confirmationBinding.tvUsernameTaken.text = buildString {
             append("Are you sure you want to unblock @")
-            append(model?.username)
+            append(model?.username?.removePrefix("@"))
+            append("?")
         }
         confirmationBinding.tvMsg.text = buildString {
         append("They won't be notified that you've unblocked them.")

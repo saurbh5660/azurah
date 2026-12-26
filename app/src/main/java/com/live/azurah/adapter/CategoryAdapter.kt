@@ -16,7 +16,12 @@ import com.live.azurah.databinding.ItemCategoryBinding
 import com.live.azurah.model.CategoryModel
 import com.live.azurah.model.PostResponse
 
-class CategoryAdapter(val ctx: Context, val catList: ArrayList<CategoryModel>,val type: Int = 0):RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {
+class CategoryAdapter(
+    val ctx: Context,
+    val catList: ArrayList<CategoryModel>,
+    val type: Int = 0,
+    val useSolidBlueSelection: Boolean = false
+):RecyclerView.Adapter<CategoryAdapter.ViewHolder>() {
     var categoryListener: ((pos: Int,model: CategoryModel) -> Unit)? = null
 
     class ViewHolder(val binding: ItemCategoryBinding): RecyclerView.ViewHolder(binding.root)
@@ -35,17 +40,24 @@ class CategoryAdapter(val ctx: Context, val catList: ArrayList<CategoryModel>,va
             tvCat.text = catList[position].name
 
             if (catList[position].isSelected){
-                clCat.setCardBackgroundColor(ColorStateList.valueOf(Color.parseColor("#EDF5FE")))
-                clCat.strokeColor = Color.parseColor("#2F80ED")
-                clCat.strokeWidth = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._1sdp) * 3 / 2
-                tvCat.setTextColor(Color.parseColor("#2F80ED"))
-                tvCat.typeface = ctx.resources.getFont(R.font.poppins_semibold)
+                if (useSolidBlueSelection) {
+                    clCat.setCardBackgroundColor(ColorStateList.valueOf(Color.parseColor("#0068A5")))
+                    clCat.strokeWidth = 0
+                    tvCat.setTextColor(Color.WHITE)
+                    tvCat.typeface = ctx.resources.getFont(R.font.source_sans_3_semibold)
+                } else {
+                    clCat.setCardBackgroundColor(ColorStateList.valueOf(Color.parseColor("#EDF5FE")))
+                    clCat.strokeColor = Color.parseColor("#2F80ED")
+                    clCat.strokeWidth = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._1sdp) * 3 / 2
+                    tvCat.setTextColor(Color.parseColor("#2F80ED"))
+                    tvCat.typeface = ctx.resources.getFont(R.font.source_sans_3_semibold)
+                }
             }else{
                 clCat.setCardBackgroundColor(ColorStateList.valueOf(Color.WHITE))
                 clCat.strokeColor = Color.parseColor("#E2E8F0")
                 clCat.strokeWidth = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._1sdp)
-                tvCat.setTextColor(Color.parseColor("#64748B"))
-                tvCat.typeface = ctx.resources.getFont(R.font.poppins)
+                tvCat.setTextColor(if (useSolidBlueSelection) Color.parseColor("#334155") else Color.parseColor("#64748B"))
+                tvCat.typeface = ctx.resources.getFont(R.font.source_sans_3)
             }
 
             root.setOnClickListener {

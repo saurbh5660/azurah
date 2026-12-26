@@ -85,13 +85,15 @@ class BiblePostAdapter(val ctx: Context,val listener: ClickListener,val type:Int
 
                 if (getPreference("id","") == item.user?.id.toString()){
                     ivMore.gone()
-                    val marginPx = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._9sdp)
+                    val marginPx = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._2sdp)
                     val layoutParam = clCat.layoutParams as ViewGroup.MarginLayoutParams
                     layoutParam.marginEnd = marginPx
+                    clCat.layoutParams = layoutParam
                 }else{
-                    val marginPx = 0
+                    val marginPx = ctx.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._4sdp)
                     val layoutParam = clCat.layoutParams as ViewGroup.MarginLayoutParams
                     layoutParam.marginEnd = marginPx
+                    clCat.layoutParams = layoutParam
                     ivMore.visible()
                 }
             }
@@ -103,11 +105,14 @@ class BiblePostAdapter(val ctx: Context,val listener: ClickListener,val type:Int
             tvTitle.text = buildString {
                 append(item.title ?: "")
             }
-            if (item.category == null) {
+            val catName = item.category?.name
+            if (catName.isNullOrBlank()) {
+                clCat.gone()
                 tvCat.gone()
-            }
-            tvCat.text = buildString {
-                append(item.category?.name ?: "")
+            } else {
+                clCat.visible()
+                tvCat.visible()
+                tvCat.text = catName
             }
 
             tvCat.setOnClickListener {
@@ -115,28 +120,9 @@ class BiblePostAdapter(val ctx: Context,val listener: ClickListener,val type:Int
             }
 
             tvLikes.text = formatCount(item.like_count ?: 0)
-
-            val commentText = if ((item.comment_count ?: 0) == 1) "Comment" else "Comments"
-            tvComments.text = buildString {
-                append(formatCount(item.comment_count ?: 0))
-                append(" ")
-                append(commentText)
-            }
+            tvComments.text = formatCount(item.comment_count ?: 0)
             val relativeTime = getRelativeTime(item.created_at ?: "")
-            if (type == 1) {
-                val categoryName = item.category?.name ?: item.prayer_category?.name ?: item.testimony_category?.name
-                if (!categoryName.isNullOrBlank()) {
-                    tvTime.text = buildString {
-                        append(relativeTime)
-                        append(" · ")
-                        append(categoryName)
-                    }
-                } else {
-                    tvTime.text = relativeTime
-                }
-            } else {
-                tvTime.text = relativeTime
-            }
+            tvTime.text = relativeTime
 
             AvatarUtils.setupAvatar(ivPosts, tvInitials, item.user?.image, item.user?.username)
 
@@ -162,9 +148,9 @@ class BiblePostAdapter(val ctx: Context,val listener: ClickListener,val type:Int
                 ImageViewCompat.setImageTintList(ivLike, ContextCompat.getColorStateList(ctx, R.color.star_red_color))
             } else {
                 ivLike.setImageResource(R.drawable.unselected_heart)
-                ImageViewCompat.setImageTintList(ivLike, ContextCompat.getColorStateList(ctx, R.color.black))
+                ImageViewCompat.setImageTintList(ivLike, ContextCompat.getColorStateList(ctx, R.color.less_light_black_color))
             }
-            ImageViewCompat.setImageTintList(ivComment, ContextCompat.getColorStateList(ctx, R.color.black))
+            ImageViewCompat.setImageTintList(ivComment, ContextCompat.getColorStateList(ctx, R.color.less_light_black_color))
 
             root.setOnClickListener {
                 ctx.startActivity(Intent(ctx, QuestDetailActivity::class.java).apply {
@@ -216,7 +202,7 @@ class BiblePostAdapter(val ctx: Context,val listener: ClickListener,val type:Int
                         item.is_like = 0
                         item.like_count= (item.like_count?: 0).minus(1)
                         ivLike.setImageResource(R.drawable.unselected_heart)
-                        ImageViewCompat.setImageTintList(ivLike, ContextCompat.getColorStateList(ctx, R.color.black))
+                        ImageViewCompat.setImageTintList(ivLike, ContextCompat.getColorStateList(ctx, R.color.less_light_black_color))
                     }else{
                         item.is_like = 1
                         item.like_count= (item.like_count?:0).plus(1)

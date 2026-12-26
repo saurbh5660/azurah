@@ -172,9 +172,9 @@ class ReportProblemActivity : ImagePickerActivity(), AddPostImageAdapter.ClickLi
             }
 
             val hintTypeface =
-                ResourcesCompat.getFont(this@ReportProblemActivity, R.font.poppins_medium)
+                ResourcesCompat.getFont(this@ReportProblemActivity, R.font.source_sans_3_medium)
             val editTextTypeface =
-                ResourcesCompat.getFont(this@ReportProblemActivity, R.font.poppins)
+                ResourcesCompat.getFont(this@ReportProblemActivity, R.font.source_sans_3)
 
             binding.tlTitle.typeface = hintTypeface
             binding.etTitle.typeface = editTextTypeface

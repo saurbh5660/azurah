@@ -115,9 +115,12 @@ class HomeActivity : AppCompatActivity() {
             )
             view.updatePadding(
                 left = systemBars.left,
-                bottom = systemBars.bottom,
+                bottom = 0,
                 right = systemBars.right,
                 top = systemBars.top
+            )
+            binding.flBottomNavWrapper.updatePadding(
+                bottom = systemBars.bottom
             )
             insets
         }
@@ -150,7 +153,7 @@ class HomeActivity : AppCompatActivity() {
             }
 
             // Set default tab to Home
-            setTabBackgroundView(binding.ivHome, binding.tvHome, R.drawable.selected_home_icon)
+            setTabBackgroundView(binding.ivHome, binding.tvHome, R.drawable.ic_bottom_nav_home_selected)
             searchType = 0
             binding.viewPager.setCurrentItem(0,false)
             currentPos = 0
@@ -164,13 +167,13 @@ class HomeActivity : AppCompatActivity() {
 
     private fun restoreTabUI(position: Int) {
         when(position) {
-            0 -> setTabBackgroundView(binding.ivHome, binding.tvHome, R.drawable.selected_home_icon)
-            1 -> setTabBackgroundView(binding.ivDash, binding.tvDash, R.drawable.selected_bookmark)
-            2 -> setTabBackgroundView(binding.ivEvents, binding.tvEvents, R.drawable.ic_nav_bible_selected)
-            3 -> setTabBackgroundView(binding.ivShop, binding.tvShop, R.drawable.selected_event)
-            4 -> setTabBackgroundView(binding.ivProfile, binding.tvProfile, R.drawable.selected_profile)
+            0 -> setTabBackgroundView(binding.ivHome, binding.tvHome, R.drawable.ic_bottom_nav_home_selected)
+            1 -> setTabBackgroundView(binding.ivDash, binding.tvDash, R.drawable.ic_bottom_nav_dash_selected)
+            2 -> setTabBackgroundView(binding.ivEvents, binding.tvEvents, R.drawable.ic_bottom_nav_bible_selected)
+            3 -> setTabBackgroundView(binding.ivShop, binding.tvShop, R.drawable.ic_bottom_nav_events_selected)
+            4 -> setTabBackgroundView(binding.ivProfile, binding.tvProfile, R.drawable.ic_bottom_nav_profile_selected)
             8 -> {
-                setTabBackgroundView(binding.ivDash, binding.tvDash, R.drawable.selected_bookmark)
+                setTabBackgroundView(binding.ivDash, binding.tvDash, R.drawable.ic_bottom_nav_dash_selected)
             }
         }
     }
@@ -304,7 +307,7 @@ class HomeActivity : AppCompatActivity() {
                     val homeFragment = (binding.viewPager.adapter as ViewPagerAdapter).getFragment(currentItem)
                     lifecycleScope.launch(Dispatchers.Main){
                         if (homeFragment is HomeFragment) {
-                            Log.d("sdgsfgsfg", "fragmentContainer is empty and HomeFragment is visible — resuming video")
+                            Log.d("sdgsfgsfg", "fragmentContainer is empty and HomeFragment is visible ΓÇö resuming video")
                             homeFragment.resumeVideo()
                         }
                     }
@@ -313,7 +316,7 @@ class HomeActivity : AppCompatActivity() {
                         is ShopFragment -> showHideHomeIcon(5)
                         is SearchProductFragment -> showHideHomeIcon(6)
                         is FavouriteFragment -> showHideHomeIcon(8)
-                        is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment -> showHideHomeIcon(9)
+                        is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment, is SearchHomeFragment -> showHideHomeIcon(9)
                     }
                 }
             }
@@ -344,7 +347,7 @@ class HomeActivity : AppCompatActivity() {
                             is ShopFragment, is FavouriteFragment, is SearchProductFragment, is ShopDetailFragment -> {
                                 Log.d("sffdfds","dfdsbfdsbdbsg")
                                 LocalBroadcastManager.getInstance(this@HomeActivity).sendBroadcast(Intent("Shop"))
-                                setTabBackgroundView(ivDash, tvDash, R.drawable.selected_bookmark)
+                                setTabBackgroundView(ivDash, tvDash, R.drawable.ic_bottom_nav_dash_selected)
                                 searchType = 1
                                 showHideHomeIcon(1)
                                 binding.viewPager.setCurrentItem(1, false)
@@ -367,7 +370,7 @@ class HomeActivity : AppCompatActivity() {
             }
 
             onBackPressedDispatcher.addCallback(this@HomeActivity, backPressedCallback)
-//            setTabBackgroundView(ivHome,tvHome,R.drawable.selected_home_icon)
+//            setTabBackgroundView(ivHome,tvHome,R.drawable.ic_bottom_nav_home_selected)
 //            searchType = 0
 //            binding.viewPager.setCurrentItem(0,false)
 //            showHideHomeIcon(0)
@@ -435,7 +438,7 @@ class HomeActivity : AppCompatActivity() {
                 if (supportFragmentManager.backStackEntryCount > 0) {
                     onBackPressedDispatcher.onBackPressed()
                 } else if (viewPager.currentItem == 5) {
-                    setTabBackgroundView(ivDash, tvDash, R.drawable.selected_bookmark)
+                    setTabBackgroundView(ivDash, tvDash, R.drawable.ic_bottom_nav_dash_selected)
                     searchType = 1
                     showHideHomeIcon(1)
                     viewPager.setCurrentItem(1, false)
@@ -466,7 +469,7 @@ class HomeActivity : AppCompatActivity() {
 
             llHome.setOnClickListener {
                 removeFragment()
-                setTabBackgroundView(ivHome,tvHome,R.drawable.selected_home_icon)
+                setTabBackgroundView(ivHome,tvHome,R.drawable.ic_bottom_nav_home_selected)
                 searchType = 0
                 binding.viewPager.setCurrentItem(0,false)
                 showHideHomeIcon(0)
@@ -474,7 +477,7 @@ class HomeActivity : AppCompatActivity() {
 
             llDash.setOnClickListener {
                 removeFragment()
-                setTabBackgroundView(ivDash,tvDash,R.drawable.selected_bookmark)
+                setTabBackgroundView(ivDash,tvDash,R.drawable.ic_bottom_nav_dash_selected)
                 searchType = 1
                 showHideHomeIcon(1)
                 binding.viewPager.setCurrentItem(1,false)
@@ -483,7 +486,7 @@ class HomeActivity : AppCompatActivity() {
 
             llEvent.setOnClickListener {
                 removeFragment()
-                setTabBackgroundView(ivEvents,tvEvents,R.drawable.ic_nav_bible_selected)
+                setTabBackgroundView(ivEvents,tvEvents,R.drawable.ic_bottom_nav_bible_selected)
                 searchType = 2
                 showHideHomeIcon(2)
                 binding.viewPager.setCurrentItem(2,false)
@@ -491,7 +494,7 @@ class HomeActivity : AppCompatActivity() {
 
             llShop.setOnClickListener {
                 removeFragment()
-                setTabBackgroundView(ivShop,tvShop,R.drawable.selected_event)
+                setTabBackgroundView(ivShop,tvShop,R.drawable.ic_bottom_nav_events_selected)
                 searchType = 3
                 showHideHomeIcon(3)
                 binding.viewPager.setCurrentItem(3,false)
@@ -500,7 +503,7 @@ class HomeActivity : AppCompatActivity() {
 
             llProfile.setOnClickListener {
                 removeFragment()
-                setTabBackgroundView(ivProfile,tvProfile,R.drawable.selected_profile)
+                setTabBackgroundView(ivProfile,tvProfile,R.drawable.ic_bottom_nav_profile_selected)
                 showHideHomeIcon(4)
                 binding.viewPager.setCurrentItem(4,false)
             }
@@ -527,9 +530,9 @@ class HomeActivity : AppCompatActivity() {
 
     private fun showHideHomeIcon(type:Int){
         with(binding){
-            toolbar.visibility = if (type == 9) View.GONE else View.VISIBLE
+            toolbar.visibility = if (type == 9 || type == 2) View.GONE else View.VISIBLE
             view.visibility = if (type == 9) View.GONE else View.VISIBLE
-            applyDashboardToolbarStyle(type == 1 || type == 2)
+            applyDashboardToolbarStyle(type)
             when(type){
                 0->{
                     ivNotification.visibility = View.VISIBLE
@@ -606,9 +609,10 @@ class HomeActivity : AppCompatActivity() {
                     ivFavCount.visibility = View.GONE
                     ivSetting.visibility = View.GONE
                     ivShare.visibility = View.GONE
-                    tvCenterTitle.visibility = View.GONE
+                    tvCenterTitle.visibility = View.VISIBLE
+                    tvCenterTitle.text = "AZRIUS"
                     backIcon.visibility = View.GONE
-                    tvTitle.visibility = View.VISIBLE
+                    tvTitle.visibility = View.GONE
                     bottomNav.visibility = View.VISIBLE
                     removeShortFragment()
                 }
@@ -748,17 +752,20 @@ class HomeActivity : AppCompatActivity() {
                     removeShortFragment()
                 }
         }
+            flBottomNavWrapper.visibility = bottomNav.visibility
         }
     }
 
-    private fun applyDashboardToolbarStyle(isDashboard: Boolean) {
-        val backgroundColor = ContextCompat.getColor(
-            this,
-            if (isDashboard) R.color.dashboard_primary else R.color.white
-        )
+    private fun applyDashboardToolbarStyle(type: Int) {
+        val isDarkHeader = (type == 1 || type == 2)
+        val backgroundColor = when (type) {
+            1 -> ContextCompat.getColor(this, R.color.dashboard_primary)
+            2 -> android.graphics.Color.parseColor("#06335C")
+            else -> ContextCompat.getColor(this, R.color.white)
+        }
         val foregroundColor = ContextCompat.getColor(
             this,
-            if (isDashboard) R.color.white else R.color.black
+            if (isDarkHeader) R.color.white else R.color.black
         )
         val iconTint = ColorStateList.valueOf(foregroundColor)
 
@@ -766,11 +773,32 @@ class HomeActivity : AppCompatActivity() {
             root.setBackgroundColor(backgroundColor)
             toolbar.setBackgroundColor(backgroundColor)
             tvTitle.setTextColor(foregroundColor)
+            tvCenterTitle.setTextColor(foregroundColor)
             ivSearch.imageTintList = iconTint
             ivChat.imageTintList = iconTint
             ivNotification.imageTintList = iconTint
+
+            val isDashboard = (type == 1)
+            val sizePx = resources.getDimensionPixelSize(
+                if (isDashboard) com.intuit.sdp.R.dimen._28sdp else com.intuit.sdp.R.dimen._22sdp
+            )
+            val padPx = if (isDashboard) resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._6sdp) else 0
+            listOf(ivSearch, ivChat, ivNotification).forEach { icon ->
+                val lp = icon.layoutParams
+                lp.width = sizePx
+                lp.height = sizePx
+                icon.layoutParams = lp
+                icon.setPadding(padPx, padPx, padPx, padPx)
+                if (isDashboard) {
+                    icon.setBackgroundResource(R.drawable.dashboard_icon_circle)
+                } else {
+                    icon.background = null
+                }
+            }
+
             window.statusBarColor = backgroundColor
-            WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isDashboard
+            window.navigationBarColor = ContextCompat.getColor(this@HomeActivity, R.color.dashboard_background)
+            WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isDarkHeader
         }
     }
 
@@ -785,7 +813,7 @@ class HomeActivity : AppCompatActivity() {
             is ShopFragment -> showHideHomeIcon(5)
             is SearchProductFragment -> showHideHomeIcon(6)
             is FavouriteFragment -> showHideHomeIcon(8)
-            is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment -> showHideHomeIcon(9)
+            is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment, is SearchHomeFragment -> showHideHomeIcon(9)
         }
         supportFragmentManager.beginTransaction().replace(binding.fragmentContainer.id, fragment).addToBackStack(null).commit()
     }
@@ -797,7 +825,7 @@ class HomeActivity : AppCompatActivity() {
                 is ShopFragment -> showHideHomeIcon(5)
                 is SearchProductFragment -> showHideHomeIcon(6)
                 is FavouriteFragment -> showHideHomeIcon(8)
-                is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment -> showHideHomeIcon(9)
+                is ShopDetailFragment, is CategoryDetailFragment, is AllShopCategoryFragment, is UserLikesFragment, is SuggetionForYouFragment, is SearchHomeFragment -> showHideHomeIcon(9)
                 else -> showHideHomeIcon(binding.viewPager.currentItem)
             }
         } else {
@@ -859,34 +887,46 @@ class HomeActivity : AppCompatActivity() {
     }
 
 
-    private fun setTabBackgroundView(imageView: ImageView, textView: TextView,selectedIcon:Int){
-        with(binding){
-            ivHome.setImageResource(R.drawable.unselected_home)
-            ivDash.setImageResource(R.drawable.unselected_bookmark_icon)
-            ivEvents.setImageResource(R.drawable.ic_nav_bible_unselected)
-            ivShop.setImageResource(R.drawable.unselected_event)
-            ivProfile.setImageResource(R.drawable.unselected_profile)
+    private fun setTabBackgroundView(imageView: ImageView, textView: TextView, selectedIcon: Int) {
+        with(binding) {
+            ivHome.setImageResource(R.drawable.ic_bottom_nav_home_unselected)
+            ivDash.setImageResource(R.drawable.ic_bottom_nav_dash_unselected)
+            ivEvents.setImageResource(R.drawable.ic_bottom_nav_bible_unselected)
+            ivShop.setImageResource(R.drawable.ic_bottom_nav_events_unselected)
+            ivProfile.setImageResource(R.drawable.ic_bottom_nav_profile_unselected)
 
-            val typeface = ResourcesCompat.getFont(this@HomeActivity,R.font.poppins)
-            tvHome.typeface = typeface
-            tvDash.typeface = typeface
-            tvEvents.typeface = typeface
-            tvShop.typeface = typeface
-            tvProfile.typeface = typeface
+            llHomeContainer.setBackgroundResource(if (imageView == ivHome) R.drawable.bg_bottom_nav_pill else 0)
+            llDashContainer.setBackgroundResource(if (imageView == ivDash) R.drawable.bg_bottom_nav_pill else 0)
+            llEventContainer.setBackgroundResource(if (imageView == ivEvents) R.drawable.bg_bottom_nav_pill else 0)
+            llShopContainer.setBackgroundResource(if (imageView == ivShop) R.drawable.bg_bottom_nav_pill else 0)
+            llProfileContainer.setBackgroundResource(if (imageView == ivProfile) R.drawable.bg_bottom_nav_pill else 0)
 
-            tvHome.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.menu_item_unselected))
-            tvDash.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.menu_item_unselected))
-            tvEvents.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.menu_item_unselected))
-            tvShop.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.menu_item_unselected))
-            tvProfile.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.menu_item_unselected))
+            val unselectedFont = ResourcesCompat.getFont(this@HomeActivity, R.font.source_sans_3)
+            val selectedFont = ResourcesCompat.getFont(this@HomeActivity, R.font.source_sans_3_bold)
+            val unselectedColor = android.graphics.Color.parseColor("#8A94A0")
+            val selectedColor = android.graphics.Color.parseColor("#1B5A96")
 
-            imageView.setImageResource(selectedIcon)
-            textView.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.black))
+            tvHome.typeface = if (textView == tvHome) selectedFont else unselectedFont
+            tvDash.typeface = if (textView == tvDash) selectedFont else unselectedFont
+            tvEvents.typeface = if (textView == tvEvents) selectedFont else unselectedFont
+            tvShop.typeface = if (textView == tvShop) selectedFont else unselectedFont
+            tvProfile.typeface = if (textView == tvProfile) selectedFont else unselectedFont
 
-            val typeface1 = ResourcesCompat.getFont(this@HomeActivity,R.font.poppins_semibold)
-            textView.typeface = typeface1
+            tvHome.setTextColor(if (textView == tvHome) selectedColor else unselectedColor)
+            tvDash.setTextColor(if (textView == tvDash) selectedColor else unselectedColor)
+            tvEvents.setTextColor(if (textView == tvEvents) selectedColor else unselectedColor)
+            tvShop.setTextColor(if (textView == tvShop) selectedColor else unselectedColor)
+            tvProfile.setTextColor(if (textView == tvProfile) selectedColor else unselectedColor)
+
+            when (imageView) {
+                ivHome -> ivHome.setImageResource(R.drawable.ic_bottom_nav_home_selected)
+                ivDash -> ivDash.setImageResource(R.drawable.ic_bottom_nav_dash_selected)
+                ivEvents -> ivEvents.setImageResource(R.drawable.ic_bottom_nav_bible_selected)
+                ivShop -> ivShop.setImageResource(R.drawable.ic_bottom_nav_events_selected)
+                ivProfile -> ivProfile.setImageResource(R.drawable.ic_bottom_nav_profile_selected)
+                else -> imageView.setImageResource(selectedIcon)
+            }
         }
-
     }
 
     private fun copyToClipboard(text: String) {

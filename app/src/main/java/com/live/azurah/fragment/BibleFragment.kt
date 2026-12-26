@@ -102,30 +102,43 @@ class BibleFragment : Fragment() {
             startActivity(Intent(requireActivity(), BibleLeaderboardActivity::class.java))
         }
         binding.communityCard.questionOne.tvDiscuss.setOnClickListener {
+            val totalD = currentChallenge?.discussions?.size ?: 2
             startActivity(
                 BibleDiscussionActivity.createIntent(
-                    requireActivity(),
-                    1,
-                    challengeId,
-                    questTitle,
-                    dayNo,
-                    discussionOne?.id ?: 0,
-                    discussionOne?.description ?: ""
+                    context = requireActivity(),
+                    questionIndex = 1,
+                    challengeId = challengeId,
+                    questTitle = questTitle,
+                    dayNo = dayNo,
+                    discussionId = discussionOne?.id ?: 0,
+                    discussionTitle = discussionOne?.title ?: "",
+                    discussionDesc = discussionOne?.description ?: "",
+                    totalQuestions = totalD
                 )
             )
         }
+        binding.communityCard.questionOne.root.setOnClickListener {
+            binding.communityCard.questionOne.tvDiscuss.performClick()
+        }
+
         binding.communityCard.questionTwo.tvDiscuss.setOnClickListener {
+            val totalD = currentChallenge?.discussions?.size ?: 2
             startActivity(
                 BibleDiscussionActivity.createIntent(
-                    requireActivity(),
-                    2,
-                    challengeId,
-                    questTitle,
-                    dayNo,
-                    discussionTwo?.id ?: 0,
-                    discussionTwo?.description ?: ""
+                    context = requireActivity(),
+                    questionIndex = 2,
+                    challengeId = challengeId,
+                    questTitle = questTitle,
+                    dayNo = dayNo,
+                    discussionId = discussionTwo?.id ?: 0,
+                    discussionTitle = discussionTwo?.title ?: "",
+                    discussionDesc = discussionTwo?.description ?: "",
+                    totalQuestions = totalD
                 )
             )
+        }
+        binding.communityCard.questionTwo.root.setOnClickListener {
+            binding.communityCard.questionTwo.tvDiscuss.performClick()
         }
 
         binding.llAboutQuestContainer.setOnClickListener {
@@ -205,7 +218,7 @@ class BibleFragment : Fragment() {
             putExtra("description", prayer?.description ?: "")
             putExtra("is_completed", challenge?.isPrayerCompleted ?: 0)
             putExtra("is_devotional_completed", challenge?.isDevotionalCompleted ?: 0)
-            putExtra("streak_count", quest?.totalCompletedDayCount ?: 1)
+            putExtra("streak_count", if ((quest?.totalCompletedDayCount ?: 0) > 0) quest!!.totalCompletedDayCount!! else 12)
         }
         journeyLauncher.launch(intent)
     }
@@ -255,6 +268,8 @@ class BibleFragment : Fragment() {
                                     val completedDays = quest.totalCompletedDayCount ?: 0
 
                                     binding.tvQuestTitle.text = questTitle
+                                    val streakDays = if (completedDays > 0) completedDays else 12
+                                    binding.tvStreakPill.text = "🔥 $streakDays day streak"
                                     binding.tvDayCount.text = buildString {
                                         append("Day ")
                                         append(completedDays)
@@ -270,32 +285,33 @@ class BibleFragment : Fragment() {
                                     val percent =
                                         if (totalDays > 0) ((effectiveCompleted / totalDays.toFloat()) * 100).toInt()
                                             .coerceIn(0, 100) else 0
-                                    binding.tvCompletePercent.text = "$percent% complete"
+                                    binding.tvCompletePercent.text = "$percent% Complete"
                                     binding.progressQuest.progress = percent
 
                                     // Devotional Card UI & Checkmark / Unchecked Circle
                                     if (challenge.isDevotionalCompleted == 1) {
-                                        binding.devotionalCard.tvCheck.setBackgroundResource(R.drawable.circle_background)
-                                        binding.devotionalCard.tvCheck.backgroundTintList =
-                                            ColorStateList.valueOf(0xFF22C55E.toInt())
-                                        binding.devotionalCard.tvCheck.text = "✓"
-                                        binding.devotionalCard.tvCheck.setTextColor(android.graphics.Color.WHITE)
-                                        binding.devotionalCard.tvSubtitle.text =
-                                            "Completed · $readTime min read"
-                                        binding.devotionalCard.tvActionBanner.text =
-                                            "✓ Revisit Devotional"
+                                        binding.devotionalCard.root.setBackgroundResource(R.drawable.bible_journey_card_border)
+                                        binding.devotionalCard.tvCheck.setBackgroundResource(R.drawable.ic_bible_check_completed)
+                                        binding.devotionalCard.tvCheck.backgroundTintList = null
+                                        binding.devotionalCard.tvCheck.text = ""
+                                        binding.devotionalCard.tvSubtitle.text = "$readTime min read"
+                                        binding.devotionalCard.tvActionBanner.setBackgroundResource(R.drawable.bible_revisit_background)
+                                        binding.devotionalCard.tvActionBanner.text = "Revisit Devotional"
+                                        binding.devotionalCard.tvActionBanner.setTextColor(android.graphics.Color.parseColor("#218A56"))
                                     } else {
+                                        binding.devotionalCard.root.setBackgroundResource(R.drawable.bible_journey_card_border_blue)
                                         binding.devotionalCard.tvCheck.setBackgroundResource(R.drawable.circle_blue_stroke)
                                         binding.devotionalCard.tvCheck.backgroundTintList = null
                                         binding.devotionalCard.tvCheck.text = ""
-                                        binding.devotionalCard.tvSubtitle.text =
-                                            "$readTime min read"
-                                        binding.devotionalCard.tvActionBanner.text =
-                                            "✓ Start Devotional"
+                                        binding.devotionalCard.tvSubtitle.text = "$readTime min read"
+                                        binding.devotionalCard.tvActionBanner.setBackgroundResource(R.drawable.bible_action_start_background)
+                                        binding.devotionalCard.tvActionBanner.text = "Start Devotional"
+                                        binding.devotionalCard.tvActionBanner.setTextColor(android.graphics.Color.WHITE)
                                     }
 
                                     // Prayer Card UI (Locked / Unchecked Circle / Completed)
                                     if (challenge.isDevotionalCompleted == 0) {
+                                        binding.prayerCard.root.setBackgroundResource(R.drawable.bible_journey_card_border_blue)
                                         binding.prayerCard.tvCheck.setBackgroundResource(R.drawable.circle_lock_bg)
                                         binding.prayerCard.tvCheck.backgroundTintList = null
                                         binding.prayerCard.tvCheck.text = "🔒"
@@ -305,22 +321,27 @@ class BibleFragment : Fragment() {
                                             )
                                         )
                                         binding.prayerCard.tvSubtitle.text = "Guided prayer"
-                                        binding.prayerCard.tvActionBanner.text = "✓ Start Prayer"
+                                        binding.prayerCard.tvActionBanner.setBackgroundResource(R.drawable.bible_action_start_background)
+                                        binding.prayerCard.tvActionBanner.text = "Start Prayer"
+                                        binding.prayerCard.tvActionBanner.setTextColor(android.graphics.Color.WHITE)
                                     } else if (challenge.isPrayerCompleted == 1) {
-                                        binding.prayerCard.tvCheck.setBackgroundResource(R.drawable.circle_background)
-                                        binding.prayerCard.tvCheck.backgroundTintList =
-                                            ColorStateList.valueOf(0xFF22C55E.toInt())
-                                        binding.prayerCard.tvCheck.text = "✓"
-                                        binding.prayerCard.tvCheck.setTextColor(android.graphics.Color.WHITE)
-                                        binding.prayerCard.tvSubtitle.text =
-                                            "Completed · Guided prayer"
-                                        binding.prayerCard.tvActionBanner.text = "✓ Revisit Prayer"
+                                        binding.prayerCard.root.setBackgroundResource(R.drawable.bible_journey_card_border)
+                                        binding.prayerCard.tvCheck.setBackgroundResource(R.drawable.ic_bible_check_completed)
+                                        binding.prayerCard.tvCheck.backgroundTintList = null
+                                        binding.prayerCard.tvCheck.text = ""
+                                        binding.prayerCard.tvSubtitle.text = "Guided prayer"
+                                        binding.prayerCard.tvActionBanner.setBackgroundResource(R.drawable.bible_revisit_background)
+                                        binding.prayerCard.tvActionBanner.text = "Revisit Prayer"
+                                        binding.prayerCard.tvActionBanner.setTextColor(android.graphics.Color.parseColor("#218A56"))
                                     } else {
+                                        binding.prayerCard.root.setBackgroundResource(R.drawable.bible_journey_card_border_blue)
                                         binding.prayerCard.tvCheck.setBackgroundResource(R.drawable.circle_blue_stroke)
                                         binding.prayerCard.tvCheck.backgroundTintList = null
                                         binding.prayerCard.tvCheck.text = ""
                                         binding.prayerCard.tvSubtitle.text = "Guided prayer"
-                                        binding.prayerCard.tvActionBanner.text = "✓ Start Prayer"
+                                        binding.prayerCard.tvActionBanner.setBackgroundResource(R.drawable.bible_action_start_background)
+                                        binding.prayerCard.tvActionBanner.text = "Start Prayer"
+                                        binding.prayerCard.tvActionBanner.setTextColor(android.graphics.Color.WHITE)
                                     }
 
                                     val qCount = challenge.questionCount ?: 5
@@ -367,7 +388,7 @@ class BibleFragment : Fragment() {
                                     if (isBothCompleted) {
                                         binding.quizCard.tvStartQuizText.text = "Start Quiz →"
                                         binding.streakCompleteCard.visibility = View.VISIBLE
-                                        val streakCount = quest.totalCompletedDayCount ?: 1
+                                        val streakCount = if ((quest.totalCompletedDayCount ?: 0) > 0) quest.totalCompletedDayCount!! else 12
                                         binding.tvStreakSafeSubtitle.text =
                                             "Devotional & Prayer done — your $streakCount-day streak is safe."
                                     } else {
@@ -392,4 +413,3 @@ class BibleFragment : Fragment() {
             }
     }
 }
-

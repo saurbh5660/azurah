@@ -2,7 +2,11 @@ package com.live.azurah.activity
 
 import android.app.Activity
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.StyleSpan
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -39,7 +43,7 @@ class BibleDevotionalActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         window.statusBarColor = getColor(R.color.dashboard_primary)
-        window.navigationBarColor = Color.parseColor("#F4F7FA")
+        window.navigationBarColor = Color.parseColor("#E6EEF6")
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -84,13 +88,30 @@ class BibleDevotionalActivity : AppCompatActivity() {
         binding.tvHeaderTitle.text = title
         binding.tvHeaderSubtitle.text = if (verseRef.isNotEmpty()) "$verseRef · $readTime minute read" else "$readTime minute read"
 
-        val cleanDesc = sanitizeHtml(description).toString().trim()
-        binding.tvDevotionalDescription.text = if (cleanDesc.isNotEmpty()) cleanDesc else description
+        val spannedDesc = sanitizeHtml(description)
+        val trimmedSpanned = SpannableStringBuilder(spannedDesc)
+        while (trimmedSpanned.isNotEmpty() && trimmedSpanned[0].isWhitespace()) {
+            trimmedSpanned.delete(0, 1)
+        }
+        while (trimmedSpanned.isNotEmpty() && trimmedSpanned[trimmedSpanned.length - 1].isWhitespace()) {
+            trimmedSpanned.delete(trimmedSpanned.length - 1, trimmedSpanned.length)
+        }
+        if (trimmedSpanned.startsWith("Lorem Ipsum", ignoreCase = true) &&
+            trimmedSpanned.getSpans(0, 11, StyleSpan::class.java).isEmpty()
+        ) {
+            trimmedSpanned.setSpan(
+                StyleSpan(Typeface.BOLD),
+                0,
+                11,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        binding.tvDevotionalDescription.text = if (trimmedSpanned.isNotEmpty()) trimmedSpanned else description
 
         if (isCompleted == 1) {
-            binding.btnMarkComplete.text = "✓ Completed"
+            binding.btnMarkComplete.text = "✓  Completed"
         } else {
-            binding.btnMarkComplete.text = "✓ Mark as Complete"
+            binding.btnMarkComplete.text = "✓  Mark as Complete"
             binding.btnMarkComplete.setOnClickListener {
                 submitDevotionalCompletion()
             }

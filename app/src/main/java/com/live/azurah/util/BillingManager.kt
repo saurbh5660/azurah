@@ -8,8 +8,9 @@ import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.ProductDetails
+import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
-import com.google.gson.Gson
+import com.android.billingclient.api.QueryPurchasesParams
 import com.live.azurah.listener.BillingUpdatesListener
 
 class BillingManager(context: Context, private val listener: BillingUpdatesListener) {
@@ -28,13 +29,15 @@ class BillingManager(context: Context, private val listener: BillingUpdatesListe
             override fun onBillingSetupFinished(billingResult: BillingResult) {
                 if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
                     // BillingClient is ready
-                    Log.d("sdsdvsdvds","conectedddddddd")
+                    Log.d("BillingDebug", "Billing connected")
                     queryAvailableProducts()
+                } else {
+                    Log.e("BillingDebug", "Billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
                 }
             }
 
             override fun onBillingServiceDisconnected() {
-                Log.d("sdsdvsdvds","disconecteddddd")
+                Log.d("sdsdvsdvds", "disconecteddddd")
                 // Try to reconnect later
             }
         })
@@ -46,24 +49,45 @@ class BillingManager(context: Context, private val listener: BillingUpdatesListe
             QueryProductDetailsParams.Product.newBuilder()
                 .setProductId("bible_monthly")
                 .setProductType(BillingClient.ProductType.SUBS)
+                .build(),
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId("bible_yearly")
+                .setProductType(BillingClient.ProductType.SUBS)
+                .build(),
+            QueryProductDetailsParams.Product.newBuilder()
+                .setProductId("bible_annual")
+                .setProductType(BillingClient.ProductType.SUBS)
                 .build()
         )
 
         params.setProductList(productList)
 
         billingClient.queryProductDetailsAsync(params.build()) { billingResult, productDetailsList ->
-            Log.d("sdsdvsdvds",Gson().toJson(productDetailsList))
-            Log.d("sdsdvsdvds", "Billing result: ${billingResult.responseCode} - ${billingResult.debugMessage}")
+            Log.d("BillingDebug", "queryProductDetails result=${billingResult.responseCode} msg=${billingResult.debugMessage} count=${productDetailsList.size}")
+            productDetailsList.forEach { pd ->
+                Log.d("BillingDebug", "Product: id=${pd.productId}, title=${pd.title}, offers=${pd.subscriptionOfferDetails?.size ?: 0}")
+                pd.subscriptionOfferDetails?.forEachIndexed { idx, offer ->
+                    val phases = offer.pricingPhases.pricingPhaseList.joinToString(" | ") { ph ->
+                        "${ph.formattedPrice} (${ph.priceAmountMicros} ${ph.priceCurrencyCode}, period=${ph.billingPeriod}, rec=${ph.recurrenceMode})"
+                    }
+                    Log.d("BillingDebug", "  Offer[$idx]: basePlan=${offer.basePlanId}, offerId=${offer.offerId}, token=${offer.offerToken.take(12)}..., phases=[$phases]")
+                }
+            }
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
                 listener.onProductDetailsFetched(productDetailsList)
             }
         }
     }
 
-    fun launchBillingFlow(activity: Activity, productDetails: ProductDetails) {
-        val offerToken = productDetails.subscriptionOfferDetails
-            ?.firstOrNull() // You may want to filter for specific pricing phases
-            ?.offerToken
+    fun launchBillingFlow(
+        activity: Activity,
+        productDetails: ProductDetails,
+        selectedOfferToken: String? = null
+    ) {
+        val offerToken = selectedOfferToken
+            ?: productDetails.subscriptionOfferDetails
+                ?.firstOrNull()
+                ?.offerToken
 
         if (offerToken == null) {
             Log.e("BillingManager", "Offer token is missing for subscription product")
@@ -81,17 +105,21 @@ class BillingManager(context: Context, private val listener: BillingUpdatesListe
 
         billingClient.launchBillingFlow(activity, billingFlowParams)
     }
-  /*  fun launchBillingFlow(activity: Activity, productDetails: ProductDetails) {
-        val productDetailsParamsList = listOf(
-            BillingFlowParams.ProductDetailsParams.newBuilder()
-                .setProductDetails(productDetails)
-                .build()
-        )
 
-        val billingFlowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(productDetailsParamsList)
+    fun queryExistingPurchases(onResult: (List<Purchase>) -> Unit) {
+        if (!billingClient.isReady) {
+            onResult(emptyList())
+            return
+        }
+        val params = QueryPurchasesParams.newBuilder()
+            .setProductType(BillingClient.ProductType.SUBS)
             .build()
-
-        billingClient.launchBillingFlow(activity, billingFlowParams)
-    }*/
+        billingClient.queryPurchasesAsync(params) { billingResult, purchasesList ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                onResult(purchasesList)
+            } else {
+                onResult(emptyList())
+            }
+        }
+    }
 }

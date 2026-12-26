@@ -29,6 +29,7 @@ import com.live.azurah.model.CommunityForumResponse
 import com.live.azurah.model.InterestModel
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.getPreference
 import com.live.azurah.util.gone
 import com.live.azurah.util.showCustomSnackbar
@@ -145,6 +146,7 @@ class PrayerRequestFragment : Fragment() {
                             }
                             prayerList.addAll(res?.data ?: ArrayList())
                             prayerRequestAdapter?.notifyDataSetChanged()
+                            (activity as? RequestActivity)?.updatePostCount(0, res?.total_count ?: prayerList.size)
 
                             if (prayerList.isEmpty()){
                                 binding.tvNoDataFound.visible()
@@ -247,64 +249,28 @@ class PrayerRequestFragment : Fragment() {
     }
 
     private fun setPopUpWindow(view1: View, model: CommunityForumResponse.Body.Data) {
-        val view = MenuReportBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            500,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view){
-            tvHaveDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(requireContext(), ReportPostActivity::class.java).apply {
-                    putExtra("from","prayer")
-                    putExtra("id",model.id.toString())
-                    putExtra("reportedTo",model.user?.id.toString())
-
-                })
-            }
-
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(requireContext(), ReportUserActivity::class.java).apply {
-                    putExtra("from","prayer")
-                    putExtra("id",model.user?.id.toString())
-                    putExtra("username",model.user?.username.toString())
-
-                })
-            }
-
-            ivReportUser.setOnClickListener {
-                myPopupWindow.dismiss()
+        ForumBottomSheets.showPostOptionsBottomSheet(
+            context = requireContext(),
+            username = model.user?.username,
+            onReportPost = {
                 startActivity(Intent(requireContext(), ReportPostActivity::class.java).apply {
                     putExtra("from", "prayer")
                     putExtra("id", model.id.toString())
                     putExtra("reportedTo", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
-
                 })
-            }
-
-            ivUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onReportUser = {
                 startActivity(Intent(requireContext(), ReportUserActivity::class.java).apply {
                     putExtra("from", "prayer")
                     putExtra("id", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
                 })
-            }
-
-            tvBlockUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onBlockUser = {
                 sureDialog(model)
             }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, 6)
+        )
     }
 
     private fun sureDialog(model: CommunityForumResponse.Body.Data) {
@@ -343,6 +309,7 @@ class PrayerRequestFragment : Fragment() {
                                 val userid =model.user?.id.toString()
                                 prayerList.removeAll{it.user?.id.toString() == userid}
                                 prayerRequestAdapter?.notifyDataSetChanged()
+                                (activity as? RequestActivity)?.updatePostCount(0, prayerList.size)
                             }
                         }
                     }

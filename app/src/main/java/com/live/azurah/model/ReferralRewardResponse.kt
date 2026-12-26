@@ -1,6 +1,5 @@
 package com.live.azurah.model
 
-
 import com.google.gson.annotations.SerializedName
 
 data class ReferralRewardResponse(
@@ -19,7 +18,11 @@ data class ReferralRewardResponse(
         @SerializedName("my_referral_code")
         val myReferralCode: String? = null,
         @SerializedName("referral_list")
-        val referralList: List<Referral>? = null
+        val referralList: List<Referral>? = null,
+        @SerializedName("total_referrals", alternate = ["friends_joined", "referral_count", "joined_count"])
+        val totalReferrals: Int? = null,
+        @SerializedName("target_referrals", alternate = ["max_referrals", "goal"])
+        val targetReferrals: Int? = null
     ) {
         data class Referral(
             @SerializedName("created_at")

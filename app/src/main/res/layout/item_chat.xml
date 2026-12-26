@@ -25,7 +25,7 @@
             android:textSize="@dimen/_10sdp"
             android:includeFontPadding="false"
             android:textColor="@color/black"
-            android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:paddingHorizontal="@dimen/_10sdp"
             android:paddingVertical="@dimen/_3sdp"/>
 
@@ -88,7 +88,7 @@
                     android:id="@+id/receiverMsg"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:visibility="visible"
                     android:layout_marginEnd="@dimen/_18sdp"
                     android:text="I’m fine, thanks bro."
@@ -118,7 +118,7 @@
                 android:id="@+id/tvTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins"
+                android:fontFamily="@font/source_sans_3"
                 android:text="18:06"
                 android:includeFontPadding="false"
                 android:textColor="@color/black"
@@ -207,7 +207,7 @@
                     android:id="@+id/senderMsg"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:gravity="start"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:visibility="visible"
@@ -252,7 +252,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_4sdp"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:includeFontPadding="false"
                     android:text="09:60"
                     android:textColor="@color/black"
@@ -295,7 +295,7 @@
             app:layout_constraintTop_toBottomOf="@+id/clSenderContainer"
             android:textColor="@color/black"
             android:textSize="@dimen/_10sdp"
-            android:fontFamily="@font/poppins"/>
+            android:fontFamily="@font/source_sans_3"/>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:layout_width="@dimen/_24sdp"

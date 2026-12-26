@@ -28,18 +28,19 @@ class AccountSettingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAccountSettingBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        window.statusBarColor = getColor(R.color.dashboard_primary)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
+            val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
+            binding.toolbar.updatePadding(top = systemBars.top)
             view.updatePadding(
                 left = systemBars.left,
                 bottom = systemBars.bottom,
                 right = systemBars.right,
-                top = systemBars.top
+                top = 0
             )
             insets
         }
@@ -115,7 +116,7 @@ class AccountSettingActivity : AppCompatActivity() {
 
                 override fun afterTextChanged(s: Editable?) {
                     if (s.toString().isNotEmpty()){
-                        binding.btnSignUp.backgroundTintList = getColorStateList(R.color.blue)
+                        binding.btnSignUp.backgroundTintList = getColorStateList(R.color.dashboard_primary)
                         binding.btnSignUp.isEnabled = true
                     }else{
                         binding.btnSignUp.backgroundTintList = getColorStateList(R.color.button_grey)
@@ -159,7 +160,7 @@ class AccountSettingActivity : AppCompatActivity() {
         Log.d("dfdgd",focus.toString())
         val spannableString = SpannableString(text)
         spannableString.setSpan(
-            ForegroundColorSpan(if (focus) ContextCompat.getColor(this,R.color.blue) else ContextCompat.getColor(this,R.color.light_black)),
+            ForegroundColorSpan(if (focus) ContextCompat.getColor(this,R.color.dashboard_primary) else ContextCompat.getColor(this,R.color.light_black)),
             0,
             asteriskIndex,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE

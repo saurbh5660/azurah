@@ -33,11 +33,11 @@ object AvatarUtils {
     fun getAvatarColor(name: String): Int {
         val letter = name.trim().firstOrNull { it.isLetter() }?.uppercaseChar() ?: 'A'
         return when (letter) {
-            'L', 'R', 'A', 'E', 'M' -> avatarColorPalette[0] // Red / Pink
+            'L', 'A', 'E', 'M' -> avatarColorPalette[0] // Red / Pink
             'J', 'P', 'B', 'F', 'T' -> avatarColorPalette[1] // Purple
             'N', 'G', 'C', 'K', 'V' -> avatarColorPalette[2] // Green
             'D', 'H', 'Q', 'W' -> avatarColorPalette[3]      // Blue
-            'S', 'I', 'O', 'Y', 'Z' -> avatarColorPalette[4] // Orange
+            'R', 'S', 'I', 'O', 'Y', 'Z' -> avatarColorPalette[4] // Orange
             else -> avatarColorPalette[kotlin.math.abs(letter.code) % avatarColorPalette.size]
         }
     }

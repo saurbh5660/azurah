@@ -99,7 +99,7 @@
             android:id="@+id/tvCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_medium"
+            android:fontFamily="@font/source_sans_3_medium"
             android:includeFontPadding="false"
             android:paddingHorizontal="@dimen/_6sdp"
             android:paddingVertical="@dimen/_3sdp"
@@ -150,20 +150,20 @@
         app:layout_constraintStart_toStartOf="@+id/iv_posts"
         app:tint="@color/white" />
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivFullScreen"
-        android:layout_width="@dimen/_18sdp"
-        android:layout_height="@dimen/_18sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_marginBottom="@dimen/_10sdp"
-        android:background="@drawable/circle_background"
-        android:backgroundTint="@color/black_translucent"
-        android:contentDescription="@string/app_name"
-        android:padding="6dp"
-        android:src="@drawable/full_screen_icon"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="@+id/iv_posts"
-        app:tint="@color/white" />
+<!--    <androidx.appcompat.widget.AppCompatImageView-->
+<!--        android:id="@+id/ivFullScreen"-->
+<!--        android:layout_width="@dimen/_18sdp"-->
+<!--        android:layout_height="@dimen/_18sdp"-->
+<!--        android:layout_marginEnd="@dimen/_16sdp"-->
+<!--        android:layout_marginBottom="@dimen/_10sdp"-->
+<!--        android:background="@drawable/circle_background"-->
+<!--        android:backgroundTint="@color/black_translucent"-->
+<!--        android:contentDescription="@string/app_name"-->
+<!--        android:padding="6dp"-->
+<!--        android:src="@drawable/full_screen_icon"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintBottom_toBottomOf="@+id/iv_posts"-->
+<!--        app:tint="@color/white" />-->
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

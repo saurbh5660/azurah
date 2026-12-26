@@ -2,6 +2,7 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
@@ -9,11 +10,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/toolbar"
@@ -25,12 +22,13 @@
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/backIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:layout_marginStart="@dimen/_14sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:paddingVertical="@dimen/_10sdp"
-                android:src="@drawable/back_icon"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/_4sdp"
+                android:src="@drawable/ic_back_chevron_dark"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -39,28 +37,22 @@
                 android:id="@+id/ivHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
                 android:fontFamily="@font/cinzel_bold"
                 android:includeFontPadding="false"
                 android:text="AZRIUS"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_19sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- <androidx.appcompat.widget.AppCompatImageView
-                 android:layout_width="@dimen/_70sdp"
-                 android:layout_height="@dimen/_30sdp"
-                 app:layout_constraintBottom_toBottomOf="parent"
-                 android:src="@drawable/azurah_heading_icon"
-                 app:layout_constraintEnd_toEndOf="parent"
-                 app:layout_constraintStart_toStartOf="parent"
-                 app:layout_constraintTop_toTopOf="parent"/>-->
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/nestedScrollView"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:fillViewport="true"
@@ -71,123 +63,308 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/_24sdp">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/clPostBack"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvCreatePost"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:text="Create a Post"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_18sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvAddPhotosSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:text="Add up to 3 photos."
+                    android:textColor="#8A94A6"
+                    android:textSize="@dimen/_11sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCreatePost" />
+
+                <TextView
+                    android:id="@+id/tvMediaLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:text="Media"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvAddPhotosSub" />
+
+                <TextView
+                    android:id="@+id/tvMediaCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_16sdp"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:text="0/3"
+                    android:textColor="@color/blue"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvMediaLabel"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tvMediaLabel" />
+
+                <!-- Media container area -->
+                <FrameLayout
+                    android:id="@+id/flMediaContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_320sdp"
+                    android:layout_marginHorizontal="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    app:layout_constraintTop_toBottomOf="@+id/tvMediaLabel">
 
-                    <TextView
-                        android:id="@+id/tvCreateUsername"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_16sdp"
-                        android:layout_marginTop="@dimen/_24sdp"
-                        android:fontFamily="@font/urbanist_semibold"
-                        android:gravity="center"
-                        android:text="Create a Post"
+                    <!-- Empty state container for uploading first photo -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/clEmptyMedia"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_upload_photo_container"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivCameraCenter"
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            android:src="@drawable/ic_camera_black"
+                            app:layout_constraintBottom_toTopOf="@+id/tvUploadPhoto"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintVertical_chainStyle="packed" />
+
+                        <TextView
+                            android:id="@+id/tvUploadPhoto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:text="@string/upload_photo"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_14sdp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/ivCameraCenter" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Populated state container with ViewPager2 -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/clPopulatedMedia"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardMedia"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:cardBackgroundColor="@color/transparent"
+                            app:cardCornerRadius="@dimen/_14sdp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="0dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <androidx.viewpager2.widget.ViewPager2
+                                android:id="@+id/vpMedia"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/btnDeletePhoto"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:background="@drawable/bg_delete_photo_btn"
+                            android:elevation="6dp"
+                            android:padding="@dimen/_6sdp"
+                            android:src="@drawable/ic_trash_white"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </FrameLayout>
+
+                <!-- Dashed + button below the media container -->
+                <FrameLayout
+                    android:id="@+id/btnDashedAdd"
+                    android:layout_width="@dimen/_44sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/bg_dashed_add_photo"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/flMediaContainer">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_plus_grey" />
+                </FrameLayout>
+
+                <!-- Caption field with border container like caption screen -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clDesc"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_120sdp"
+                    android:layout_marginHorizontal="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/round_stroke_background"
+                    android:backgroundTint="@color/shop_cat_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/btnDashedAdd">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/etDes"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/source_sans_3"
+                        android:gravity="top|start"
+                        android:hint="Add a caption to your post..."
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:paddingTop="@dimen/_14sdp"
+                        android:paddingBottom="@dimen/_24sdp"
                         android:textColor="@color/black"
-                        android:textSize="@dimen/_19sdp"
+                        android:textColorHighlight="@color/cursor_color"
+                        android:textColorHint="@color/light_black"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <TextView
-                        android:id="@+id/tvMessage"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_16sdp"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        android:fontFamily="@font/poppins"
-                        android:gravity="center"
-                        android:text="Upload up to 3 photos or videos, with each video being 1 minute or less. Add a caption and post!"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/_12sdp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvCreateUsername" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
+                <!-- Word counter inside/at bottom-right of caption container -->
+                <TextView
+                    android:id="@+id/tvWords"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:text="50 words"
+                    android:textColor="@color/light_black"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/clDesc"
+                    app:layout_constraintEnd_toEndOf="@+id/clDesc" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
+                <!-- Hashtag field with border container like caption screen -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clHastag"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_60sdp"
+                    android:layout_marginHorizontal="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/round_stroke_background"
+                    android:backgroundTint="@color/shop_cat_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clDesc">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/etDes1"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginTop="@dimen/_18sdp"
-                        android:visibility="invisible"
-                        app:layout_constraintTop_toBottomOf="@+id/tvMessage">
-
-                        <com.makeramen.roundedimageview.RoundedImageView
-                            android:id="@+id/iv_posts"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/_400sdp"
-                            android:layout_marginHorizontal="@dimen/_8sdp"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:src="@drawable/event_detail_image"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvPostImages"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_18sdp"
-                        android:orientation="horizontal"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/source_sans_3"
+                        android:gravity="top|start"
+                        android:hint="# Add hashtags"
+                        android:inputType="text"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:paddingTop="@dimen/_14sdp"
+                        android:paddingBottom="@dimen/_14sdp"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textColorHighlight="@color/cursor_color"
+                        android:textColorHint="@color/light_black"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvMessage"
-                        tools:itemCount="3"
-                        tools:listitem="@layout/item_add_post_image_videos" />
-
+                        app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
+                <!-- See More button for hashtags -->
                 <TextView
-                    android:id="@+id/btnMorePhotos"
-                    android:layout_width="match_parent"
+                    android:id="@+id/tvSeeMore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
+                    android:fontFamily="@font/source_sans_3_medium"
+                    android:includeFontPadding="false"
+                    android:text="See More"
+                    android:textColor="@color/blue"
+                    android:textSize="@dimen/_11sdp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/clHastag" />
+
+                <!-- Hashtag suggestions RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvHashTag"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSeeMore"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_hashtag" />
+
+                <!-- Preview Post button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPreview"
+                    android:layout_width="0dp"
                     android:layout_height="@dimen/_40sdp"
                     android:layout_marginHorizontal="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_30sdp"
+                    android:layout_marginTop="@dimen/_28sdp"
                     android:background="@drawable/round_corner_background"
-                    android:backgroundTint="@color/blue"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
+                    android:backgroundTint="@color/button_grey"
+                    android:enabled="false"
+                    android:fontFamily="@font/source_sans_3_semibold"
                     android:includeFontPadding="false"
-                    android:text="@string/add_more_photos_videos"
+                    android:text="Preview Post"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_12sdp"
-                    android:visibility="gone"
-                    app:layout_constraintTop_toBottomOf="@+id/clPostBack" />
-
-                <TextView
-                    android:id="@+id/btnCaption"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_marginHorizontal="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_marginBottom="@dimen/_16sdp"
-                    android:background="@drawable/round_corner_background"
-                    android:backgroundTint="@color/restart_color"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:text="Add a Caption"
-                    android:textAllCaps="false"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_12sdp"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/btnMorePhotos" />
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rvHashTag" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -195,8 +372,24 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Scrim view to dim screen when bottom sheet is open -->
+    <View
+        android:id="@+id/viewScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:visibility="gone" />
+
+    <!-- Choose source bottom sheet -->
     <include
         android:id="@+id/inPost"
         layout="@layout/bottom_sheet_post" />
+
+    <!-- Container for child fragments if HashTagFragment is opened -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="20dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

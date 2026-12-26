@@ -5,8 +5,8 @@ object ApiConstants {
 //    const val BASE_URL = "https://app.azrius.co.uk/"
     const val BASE_URL = "https://devapp.azrius.co.uk/"
 //    const val IMAGE_BASE_URL = "https://app.azrius.co.uk"
-//    const val IMAGE_BASE_URL = "https://azurahapp.s3.eu-west-2.amazonaws.com"
-    const val IMAGE_BASE_URL = "https://devapp.azrius.co.uk"
+    const val IMAGE_BASE_URL = "https://azurahapp.s3.eu-west-2.amazonaws.com"
+//    const val IMAGE_BASE_URL = "https://devapp.azrius.co.uk"
 //    const val SOCKET_BASE_URL = "https://app.azrius.co.uk/"
     const val SOCKET_BASE_URL = "https://devapp.azrius.co.uk/"
     const val FLAG_URL = "https://azurahapp.s3.eu-west-2.amazonaws.com/falgs/"
@@ -50,6 +50,7 @@ object ApiConstants {
     const val DASHBOARD_DATA = "common_api/app_dashboard/testimony"
     const val BIBLE_QUEST_STREAK = "appApi/dashboard/bibleQuest/streak"
     const val STREAK_CALENDAR = "appApi/dashboard/bibleQuest/streak/calendar"
+    const val BIBLE_QUEST_STREAK_BUY_PROTECTION = "appApi/dashboard/bibleQuest/streak/protection/buy"
     const val POST_LIST = "appApi/post/list"
     const val POST_LIKE_UNLIKE = "appApi/post/likeUnlike"
     const val POST_BOOKMARK= "appApi/post/bookmark"
@@ -163,10 +164,17 @@ object ApiConstants {
     const val BIBLE_QUEST_DISCUSSION_COMMENT_ADD = "appApi/dashboard/bibleQuest/challenge/discussion/comment/add"
     const val BIBLE_QUEST_DISCUSSION_COMMENT_LIKE = "appApi/dashboard/bibleQuest/challenge/discussion/comment/likeUnlike"
     const val BIBLE_QUEST_DISCUSSION_COMMENT_DELETE = "appApi/dashboard/bibleQuest/challenge/discussion/comment/delete/{id}"
+    const val BIBLE_QUEST_DISCUSSION_COMMENTED_LIST = "appApi/dashboard/bibleQuest/challenge/discussion/commented/list"
 
     const val LEADERBOARD = "appApi/dashboard/bibleQuest/leaderboard/"
     const val LEADERBOARD_GLOBAL = "appApi/dashboard/bibleQuest/leaderboard/global"
     const val BIBLE_QUEST_GROWTH_LEVELS = "appApi/dashboard/bibleQuest/growth/levels"
+
+    // Weekly Leagues & Leaderboard APIs
+    const val LEAGUE_LEADERBOARD = "appApi/dashboard/bibleQuest/league/leaderboard"
+    const val LEAGUE_WEEK_RESULT = "appApi/dashboard/bibleQuest/league/weekResult"
+    const val LEAGUE_WEEK_RESULT_SEEN = "appApi/dashboard/bibleQuest/league/weekResult/seen"
+    const val LEAGUE_HOW_IT_WORKS = "appApi/dashboard/bibleQuest/league/howItWorks"
 
     var isMute = false
     var isNotification = false

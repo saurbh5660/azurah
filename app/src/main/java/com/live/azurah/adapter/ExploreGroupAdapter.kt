@@ -63,7 +63,7 @@ class ExploreGroupAdapter(
             override fun updateDrawState(ds: TextPaint) {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(ctx, R.color.black)
-                val typeface = ResourcesCompat.getFont(ctx, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(ctx, R.font.source_sans_3_semibold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }
@@ -86,7 +86,7 @@ class ExploreGroupAdapter(
         val blackSpan = object : ClickableSpan() {
             override fun updateDrawState(ds: TextPaint) {
                 ds.color = ContextCompat.getColor(context, R.color.black)
-                val typeface = ResourcesCompat.getFont(ctx, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(ctx, R.font.source_sans_3_semibold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }

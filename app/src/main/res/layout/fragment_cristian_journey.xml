@@ -74,7 +74,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_24sdp"
-                android:fontFamily="@font/urbanist_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:text="@string/how_far_along_are_you_in_your_christian_journey"
                 android:textColor="@color/black"
                 android:layout_marginHorizontal="@dimen/_24sdp"
@@ -90,7 +90,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tvFar"
                 android:layout_marginTop="@dimen/_40sdp"
-                android:background="@drawable/complete_round_stroke_background"
+                android:background="@drawable/christian_journey_item_bg"
                 android:backgroundTint="@color/divider_grey"
                 android:layout_marginHorizontal="@dimen/_16sdp">
 
@@ -104,18 +104,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="@dimen/_16sdp"
                     android:contentDescription="@string/app_name"
-                    android:paddingVertical="@dimen/_10sdp"/>
+                    android:paddingVertical="@dimen/_12sdp"/>
 
                 <TextView
                     android:id="@+id/tvInterested"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:text="@string/interested_new_christian"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_12sdp"
                     android:includeFontPadding="false"
-                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
                     app:layout_constraintEnd_toStartOf="@+id/rbInterested"
                     app:layout_constraintStart_toEndOf="@+id/ivInterested"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -141,8 +141,8 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clInterested"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:background="@drawable/complete_round_stroke_background"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:background="@drawable/christian_journey_item_bg"
                 android:backgroundTint="@color/divider_grey"
                 android:layout_marginHorizontal="@dimen/_16sdp">
 
@@ -156,18 +156,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="@dimen/_16sdp"
                     android:contentDescription="@string/app_name"
-                    android:paddingVertical="@dimen/_10sdp"/>
+                    android:paddingVertical="@dimen/_12sdp"/>
 
                 <TextView
                     android:id="@+id/tvNext"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:text="@string/taking_the_next_steps"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_12sdp"
                     android:includeFontPadding="false"
-                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
                     app:layout_constraintEnd_toStartOf="@+id/rbNext"
                     app:layout_constraintStart_toEndOf="@+id/ivNext"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -193,8 +193,8 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/clNextStep"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:background="@drawable/complete_round_stroke_background"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:background="@drawable/christian_journey_item_bg"
                 android:backgroundTint="@color/divider_grey"
                 android:layout_marginHorizontal="@dimen/_16sdp">
 
@@ -208,18 +208,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="@dimen/_16sdp"
                     android:contentDescription="@string/app_name"
-                    android:paddingVertical="@dimen/_10sdp"/>
+                    android:paddingVertical="@dimen/_12sdp"/>
 
                 <TextView
                     android:id="@+id/tvDeeper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:text="@string/delving_deeper"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_12sdp"
                     android:includeFontPadding="false"
-                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
                     app:layout_constraintEnd_toStartOf="@+id/rbDeeper"
                     app:layout_constraintStart_toEndOf="@+id/ivDeeper"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -244,7 +244,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:includeFontPadding="false"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:textSize="@dimen/_13sdp"
                 android:backgroundTint="@color/button_grey"
                 android:enabled="false"

@@ -27,8 +27,24 @@ class BadgeDetailBottomSheet : BottomSheetDialogFragment() {
         ROOTED,
         GROWING,
         STRONG,
+        FLOURISHING,
         FRUITFUL,
-        FLOURISHING
+        FAITHFUL;
+
+        companion object {
+            fun fromLevelName(levelName: String?): BadgeType {
+                val normalized = levelName?.trim()?.lowercase().orEmpty()
+                return when {
+                    normalized.contains("seed") || normalized.contains("beginner") -> SEED
+                    normalized.contains("rooted") -> ROOTED
+                    normalized.contains("growing") -> GROWING
+                    normalized.contains("flourish") || normalized.contains("strong") -> FLOURISHING
+                    normalized.contains("fruitful") -> FRUITFUL
+                    normalized.contains("faithful") -> FAITHFUL
+                    else -> runCatching { valueOf(levelName?.uppercase() ?: "SEED") }.getOrDefault(SEED)
+                }
+            }
+        }
     }
 
     override fun getTheme(): Int = R.style.CustomBottomSheetDialogTheme
@@ -69,8 +85,8 @@ class BadgeDetailBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun resolveBadgeType(): BadgeType {
-        val name = arguments?.getString(ARG_BADGE) ?: BadgeType.BEGINNER.name
-        return runCatching { BadgeType.valueOf(name.uppercase()) }.getOrDefault(BadgeType.BEGINNER)
+        val name = arguments?.getString(ARG_BADGE) ?: BadgeType.SEED.name
+        return BadgeType.fromLevelName(name)
     }
 
     private fun bindBadge(type: BadgeType) {
@@ -90,20 +106,10 @@ class BadgeDetailBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun contentFor(type: BadgeType): BadgeContent = when (type) {
-        BadgeType.BEGINNER -> BadgeContent(
-            iconRes = R.drawable.seed_icon,
-            title = "Beginner",
-            subtitle = "STARTING LEVEL",
-            congrats = "Welcome! You've started your Bible Quest journey on AZRIUS.",
-            means = "Every step towards God's Word builds your daily habit and strengthens your faith.",
-            insight = "Small daily habits lead to incredible spiritual growth.",
-            scriptureQuote = "“The fear of the LORD is the beginning of wisdom.”",
-            scriptureRef = "PROVERBS 9:10 (NIV)"
-        )
-        BadgeType.SEED -> BadgeContent(
-            iconRes = R.drawable.seed_icon,
+        BadgeType.BEGINNER, BadgeType.SEED -> BadgeContent(
+            iconRes = R.drawable.seed1,
             title = "Seed",
-            subtitle = "7-DAY STREAK",
+            subtitle = "DAY 1",
             congrats = "Congratulations! You've unlocked the Seed badge.",
             means = "Every time you spend time in God's Word or prayer, a seed is planted that can grow into something greater.",
             insight = "Jesus taught that God's Word is like a seed planted in our hearts. Even the smallest beginning has the potential to bear great fruit.",
@@ -111,7 +117,7 @@ class BadgeDetailBottomSheet : BottomSheetDialogFragment() {
             scriptureRef = "LUKE 8:11 (NIV)"
         )
         BadgeType.ROOTED -> BadgeContent(
-            iconRes = R.drawable.rooted_icon,
+            iconRes = R.drawable.rooted1,
             title = "Rooted",
             subtitle = "30-DAY STREAK",
             congrats = "Congratulations! You've unlocked the Rooted badge.",
@@ -121,34 +127,44 @@ class BadgeDetailBottomSheet : BottomSheetDialogFragment() {
             scriptureRef = "COLOSSIANS 2:7 (NIV)"
         )
         BadgeType.GROWING -> BadgeContent(
-            iconRes = R.drawable.growing_icon,
+            iconRes = R.drawable.growing1,
             title = "Growing",
-            subtitle = "90-DAY STREAK",
+            subtitle = "60-DAY STREAK",
             congrats = "Congratulations! You've unlocked the Growing badge.",
             means = "Growth takes time, but every step forward matters. Your relationship with God is actively developing through your daily habits.",
             insight = "Scripture calls believers to grow in their knowledge of Jesus. Faith that is exercised daily becomes stronger and more fruitful.",
             scriptureQuote = "“Grow in the grace and knowledge of our Lord and Savior Jesus Christ.”",
             scriptureRef = "2 PETER 3:18 (NIV)"
         )
-        BadgeType.STRONG -> BadgeContent(
-            iconRes = R.drawable.flourishing_icon,
-            title = "Strong",
-            subtitle = "180-DAY STREAK",
-            congrats = "Congratulations! You've unlocked the Strong badge.",
-            means = "Your consistency has built a firm, strong foundation in your spiritual journey.",
-            insight = "Be strong in the Lord and in his mighty power.",
-            scriptureQuote = "“Be strong in the Lord and in his mighty power.”",
-            scriptureRef = "EPHESIANS 6:10 (NIV)"
+        BadgeType.STRONG, BadgeType.FLOURISHING -> BadgeContent(
+            iconRes = R.drawable.flourshing1,
+            title = "Flourishing",
+            subtitle = "90-DAY STREAK",
+            congrats = "Congratulations! You've unlocked the Flourishing badge.",
+            means = "Like a tree planted by water, your life is being strengthened and sustained. Your faith has become a flourishing part of your daily life.",
+            insight = "The Bible describes the righteous as trees that flourish when rooted in God's courts.",
+            scriptureQuote = "“The righteous will flourish like a palm tree, they will grow like a cedar of Lebanon.”",
+            scriptureRef = "PSALM 92:12 (NIV)"
         )
-        BadgeType.FRUITFUL, BadgeType.FLOURISHING -> BadgeContent(
-            iconRes = R.drawable.flourishing_icon,
+        BadgeType.FRUITFUL -> BadgeContent(
+            iconRes = R.drawable.fruitful1,
             title = "Fruitful",
-            subtitle = "365-DAY STREAK",
+            subtitle = "180-DAY STREAK",
             congrats = "Congratulations! You've unlocked the Fruitful badge.",
-            means = "Like a tree planted by water, your life is being strengthened and sustained. Your faith has become a strong part of your daily life.",
-            insight = "The Bible describes the righteous as trees that flourish when rooted in God. A life nourished daily by His Word bears fruit in every season.",
-            scriptureQuote = "“They are like trees planted by streams of water, which yield their fruit in season and whose leaf does not wither.”",
-            scriptureRef = "PSALM 1:3 (NIV)"
+            means = "Abiding daily in Christ produces lasting spiritual fruit in your character, prayers, and walk with God.",
+            insight = "Jesus reminds us that remaining connected to Him is the true source of a fruitful life.",
+            scriptureQuote = "“I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit.”",
+            scriptureRef = "JOHN 15:5 (NIV)"
+        )
+        BadgeType.FAITHFUL -> BadgeContent(
+            iconRes = R.drawable.faithful1,
+            title = "Faithful",
+            subtitle = "365-DAY STREAK",
+            congrats = "Congratulations! You've unlocked the Faithful badge.",
+            means = "A full year of steadfast devotion reflects a heart committed to walking faithfully with God through every season.",
+            insight = "Scripture honours perseverance and faithfulness, promising the crown of life to those who remain steadfast.",
+            scriptureQuote = "“Be faithful, even to the point of death, and I will give you life as your victor's crown.”",
+            scriptureRef = "REVELATION 2:10 (NIV)"
         )
     }
 

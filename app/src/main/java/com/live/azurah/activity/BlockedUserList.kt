@@ -40,18 +40,21 @@ class BlockedUserList : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBlockedUserListBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        window.statusBarColor = android.graphics.Color.parseColor("#04396B")
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
+            val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            binding.toolbar.updatePadding(
+                top = systemBars.top + (8 * resources.displayMetrics.density).toInt()
             )
             view.updatePadding(
                 left = systemBars.left,
                 bottom = systemBars.bottom,
                 right = systemBars.right,
-                top = systemBars.top
+                top = 0
             )
             insets
         }
@@ -120,7 +123,8 @@ class BlockedUserList : AppCompatActivity() {
 
         confirmationBinding.tvUsernameTaken.text = buildString {
             append("Are you sure you want to unblock @")
-            append(model.blockToUser?.username)
+            append(model.blockToUser?.username?.removePrefix("@"))
+            append("?")
         }
         confirmationBinding.tvMsg.text = buildString {
         append("They won't be notified that you've unblocked them.")

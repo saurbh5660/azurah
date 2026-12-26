@@ -76,7 +76,7 @@
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginTop="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:fontFamily="@font/urbanist_semibold"
+        android:fontFamily="@font/source_sans_3_semibold"
         android:text="@string/songs_of_the_week"
         android:textColor="@color/black"
         android:includeFontPadding="false"

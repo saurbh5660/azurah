@@ -33,7 +33,7 @@
         android:id="@+id/tvNoDataFound"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_medium"
+        android:fontFamily="@font/source_sans_3_medium"
         android:text="@string/no_testimonies_have_been_shared_yet_why_not_encourage_others_by_sharing_yours"
         android:textColor="@color/black"
         android:textSize="@dimen/_14sdp"

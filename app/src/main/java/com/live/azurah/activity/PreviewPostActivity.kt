@@ -1,25 +1,18 @@
 package com.live.azurah.activity
 
-import android.app.Dialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.view.Gravity
-import android.widget.RelativeLayout
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
+import androidx.viewpager2.widget.ViewPager2
 import com.live.azurah.R
-import com.live.azurah.adapter.AddPostImageAdapter
+import com.live.azurah.adapter.PostMediaPagerAdapter
 import com.live.azurah.databinding.ActivityPreviewPostBinding
-import com.live.azurah.databinding.LayoutPlayerBinding
 import com.live.azurah.model.FullImageModel
 import com.live.azurah.model.ImageVideoModel
 import com.live.azurah.retrofit.ApiConstants
@@ -28,149 +21,117 @@ import com.live.azurah.util.colorOnlyHashtagsLine
 import com.live.azurah.util.getPreference
 import com.live.azurah.util.loadImage
 
-class PreviewPostActivity : AppCompatActivity(),AddPostImageAdapter.ClickListener {
+class PreviewPostActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityPreviewPostBinding
     private var list = ArrayList<ImageVideoModel>()
-    private lateinit var adapter: AddPostImageAdapter
     private var desc = ""
-    private var player: ExoPlayer? = null
 
+    // Video handling commented out for now as requested
+    /*
+    private var player: androidx.media3.exoplayer.ExoPlayer? = null
+    */
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding =ActivityPreviewPostBinding.inflate(layoutInflater)
+        binding = ActivityPreviewPostBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        window.statusBarColor = getColor(R.color.dashboard_background)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
-            )
-            view.updatePadding(
-                left = systemBars.left,
-                bottom = systemBars.bottom,
-                right = systemBars.right,
-                top = systemBars.top
-            )
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.toolbar.updatePadding(top = systemBars.top)
+            binding.btnPost.updatePadding(bottom = (12 * resources.displayMetrics.density).toInt())
             insets
         }
 
-        list = intent.getSerializableExtra("images") as ArrayList<ImageVideoModel>
+        list = (intent.getSerializableExtra("images") as? ArrayList<ImageVideoModel>) ?: ArrayList()
         desc = intent.getStringExtra("desc") ?: ""
-        binding.tvDescription.text = colorOnlyHashtagsLine(desc,this)
-        setAdapter()
+
+        setupUserInfo()
+        setupDescription()
+        setupMediaAdapter()
         initListener()
     }
 
-    private fun setAdapter() {
-        adapter = AddPostImageAdapter(this,list,this,1)
-        binding.rvPostImages.adapter = adapter
+    private fun setupUserInfo() {
+        val username = getPreference("username", "")
+        binding.tvName.text = if (username.isNotEmpty()) username else "gaurav"
+        binding.tvTime.text = "Just now"
 
-        adapter.zoomImageListener = { pos ->
-            if (list[pos].type == "2"){
-                playVideo(list[pos].video.toString())
-            }else{
-                val imageList = list.filter { it.type == "1" }.map { FullImageModel(image = it.image, type = 0) } as ArrayList
+        val userImage = getPreference("image", "")
+        if (userImage.isNotEmpty()) {
+            binding.ivUserProfile.loadImage(
+                ApiConstants.IMAGE_BASE_URL + userImage,
+                placeholder = R.drawable.profile_icon
+            )
+        } else {
+            binding.ivUserProfile.setImageResource(R.drawable.profile_icon)
+        }
+    }
+
+    private fun setupDescription() {
+        binding.tvDescription.text = colorOnlyHashtagsLine(desc, this)
+    }
+
+    private fun setupMediaAdapter() {
+        val adapter = PostMediaPagerAdapter(this, list) { pos ->
+            val imageList = list.filter { it.type == "1" }
+                .map { FullImageModel(image = it.image, type = 0) } as ArrayList
+            if (imageList.isNotEmpty() && pos in imageList.indices) {
                 val fullImageDialog = ShowImagesDialogFragment.newInstance(imageList, pos)
                 fullImageDialog.show(supportFragmentManager, "FullImageDialog")
             }
         }
+        binding.vpPostImages.adapter = adapter
 
+        if (list.size > 1) {
+            binding.clImageCount.visibility = View.VISIBLE
+            binding.tvCountBadge.text = "1/${list.size}"
 
+            binding.vpPostImages.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    binding.tvCountBadge.text = "${position + 1}/${list.size}"
+                }
+            })
+        } else {
+            binding.clImageCount.visibility = View.GONE
+        }
     }
 
     private fun initListener() {
-        with(binding){
+        with(binding) {
             backIcon.setOnClickListener {
                 onBackPressedDispatcher.onBackPressed()
             }
+
             btnPost.setOnClickListener {
-                startActivity(Intent(this@PreviewPostActivity,UploadActivity::class.java).apply {
-                    putExtra("images",list)
-                    putExtra("desc",desc)
+                startActivity(Intent(this@PreviewPostActivity, UploadActivity::class.java).apply {
+                    putExtra("images", list)
+                    putExtra("desc", desc)
                 })
             }
-
         }
-    }
-
-    override fun onClick(position: Int) {
-
-    }
-
-    private fun playVideo(video: String) {
-        val dialog = Dialog(this, R.style.Theme_Dialog)
-        val videoBinding = LayoutPlayerBinding.inflate(layoutInflater)
-        dialog.window!!.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.setContentView(videoBinding.root)
-        dialog.setCancelable(false)
-        dialog.setCanceledOnTouchOutside(true)
-        dialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        val window = dialog.window
-        window!!.setLayout(
-            RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT
-        )
-        window.setGravity(Gravity.CENTER)
-        videoBinding.ivClose.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialog.setOnDismissListener {
-            releasePlayer()
-        }
-
-        startPlayer(videoBinding, video)
-        dialog.show()
-    }
-
-
-    private fun startPlayer(binding: LayoutPlayerBinding, url: String) {
-        var playerView = binding.playerView
-        player = ExoPlayer.Builder(this).build()
-        val mediaItem = MediaItem.fromUri(url)
-        player?.setMediaItem(mediaItem)
-        playerView.player = player
-        player!!.prepare()
-        player!!.repeatMode = Player.REPEAT_MODE_OFF
-        player!!.playWhenReady = true
-    }
-    private fun releasePlayer() {
-        if (player != null) {
-            player!!.release()
-        }
-    }
-
-    private fun pausePlayer() {
-        if (player != null) {
-            player!!.pause()
-        }
-    }
-    private fun resumePlayer() {
-        if (player != null) {
-            player!!.play()
-        }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        releasePlayer()
     }
 
     override fun onResume() {
         super.onResume()
-        resumePlayer()
-        binding.ivPosts.loadImage(ApiConstants.IMAGE_BASE_URL+ getPreference("image",""),placeholder = R.drawable.profile_icon)
-        binding.tvName.text = buildString {
-            append("@")
-            append(getPreference("username",""))
-        }
+        setupUserInfo()
     }
 
-    override fun onPause() {
-        super.onPause()
-        pausePlayer()
+    override fun onDestroy() {
+        super.onDestroy()
+        // releasePlayer() // Commented out with video support
     }
 
-
+    /* Video methods commented out for now as requested
+    private fun playVideo(video: String) { ... }
+    private fun startPlayer(...) { ... }
+    private fun releasePlayer() { ... }
+    private fun pausePlayer() { ... }
+    private fun resumePlayer() { ... }
+    */
 }

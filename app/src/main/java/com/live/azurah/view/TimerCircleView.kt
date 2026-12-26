@@ -24,7 +24,7 @@ class TimerCircleView @JvmOverloads constructor(
         gravity = Gravity.CENTER
         textSize = 12f
         setTextColor(Color.WHITE)
-        typeface = ResourcesCompat.getFont(context, R.font.inter_bold)
+        typeface = ResourcesCompat.getFont(context, R.font.source_sans_3_bold)
         includeFontPadding = false
         text = "30"
     }

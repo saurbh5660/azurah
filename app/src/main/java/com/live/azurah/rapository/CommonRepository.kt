@@ -348,6 +348,14 @@ class CommonRepository @Inject constructor(
         }
     }
 
+    suspend fun buyStreakProtection(map: HashMap<String, String>, activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.buyStreakProtection(map))
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
     suspend fun getPostList(map: HashMap<String, String>, activity: Activity): Resource<Any> {
         return try {
             responseHandler.handleResponse(apiService.getPostList(map))
@@ -1066,9 +1074,9 @@ class CommonRepository @Inject constructor(
         }
     }
 
-    suspend fun getNotification(activity: Activity): Resource<Any> {
+    suspend fun getNotification(map: HashMap<String, String>, activity: Activity): Resource<Any> {
         return try {
-            responseHandler.handleResponse(apiService.getNotifications())
+            responseHandler.handleResponse(apiService.getNotifications(map))
         } catch (e: Exception) {
             responseHandler.handleException(e, activity)
         }
@@ -1332,6 +1340,14 @@ class CommonRepository @Inject constructor(
         }
     }
 
+    suspend fun getBibleQuestCommentedList(page: Int, limit: Int, sortBy: String, activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.getBibleQuestCommentedList(page, limit, sortBy))
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
     suspend fun getLeaderboard(activity: Activity): Resource<Any> {
         return try {
             responseHandler.handleResponse(apiService.getLeaderboard())
@@ -1351,6 +1367,38 @@ class CommonRepository @Inject constructor(
     suspend fun getGrowthLevels(activity: Activity): Resource<Any> {
         return try {
             responseHandler.handleResponse(apiService.getGrowthLevels())
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
+    suspend fun getLeagueLeaderboard(activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.getLeagueLeaderboard())
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
+    suspend fun getLeagueWeekResult(activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.getLeagueWeekResult())
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
+    suspend fun markLeagueWeekResultSeen(activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.markLeagueWeekResultSeen())
+        } catch (e: Exception) {
+            responseHandler.handleException(e, activity)
+        }
+    }
+
+    suspend fun getLeagueHowItWorks(activity: Activity): Resource<Any> {
+        return try {
+            responseHandler.handleResponse(apiService.getLeagueHowItWorks())
         } catch (e: Exception) {
             responseHandler.handleException(e, activity)
         }

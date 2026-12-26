@@ -1,17 +1,19 @@
 package com.live.azurah.fragment
 
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.tabs.TabLayoutMediator
+import androidx.viewpager2.widget.ViewPager2
 import com.live.azurah.R
 import com.live.azurah.adapter.HomeSearchViewPagerAdapter
 import com.live.azurah.adapter.RecentSearchAdapter
@@ -73,15 +75,75 @@ class SearchHomeFragment(var hashTag: String? = null) : Fragment(), Observer<Res
 
         setAdapter()
         setViewPagerAdapter()
-        TabLayoutMediator(binding.tbLayout, binding.viewPager) { tab, position ->
-            tab.text = tabList[position].first
-        }.attach()
+        setupSegmentedTabs()
 
 
         if (hashTag != null){
             binding.etSearch.setText(hashTag)
         }else{
             getRecentSearch()
+        }
+    }
+
+    private fun setupSegmentedTabs() {
+        updateSegmentedTabs(0)
+        binding.llTabPosts.setOnClickListener {
+            binding.viewPager.currentItem = 0
+        }
+        binding.llTabUsers.setOnClickListener {
+            binding.viewPager.currentItem = 1
+        }
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                updateSegmentedTabs(position)
+            }
+        })
+    }
+
+    private fun updateSegmentedTabs(selectedPosition: Int) {
+        val selectedFont = ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_semibold)
+        val unselectedFont = ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_medium)
+        val badgeSelectedFont = ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_bold)
+        val badgeUnselectedFont = ResourcesCompat.getFont(requireContext(), R.font.source_sans_3_semibold)
+        val selectedTextColor = Color.parseColor("#0F172A")
+        val unselectedTextColor = Color.parseColor("#64748B")
+        val selectedElevation = resources.displayMetrics.density * 1f
+
+        with(binding) {
+            if (selectedPosition == 0) {
+                llTabPosts.setBackgroundResource(R.drawable.bg_search_tab_selected)
+                llTabPosts.elevation = selectedElevation
+                tvTabPosts.setTextColor(selectedTextColor)
+                tvTabPosts.typeface = selectedFont
+                tvPostsCount.setBackgroundResource(R.drawable.bg_search_badge_selected)
+                tvPostsCount.setTextColor(selectedTextColor)
+                tvPostsCount.typeface = badgeSelectedFont
+
+                llTabUsers.background = null
+                llTabUsers.elevation = 0f
+                tvTabUsers.setTextColor(unselectedTextColor)
+                tvTabUsers.typeface = unselectedFont
+                tvUsersCount.setBackgroundResource(R.drawable.bg_search_badge_unselected)
+                tvUsersCount.setTextColor(unselectedTextColor)
+                tvUsersCount.typeface = badgeUnselectedFont
+            } else {
+                llTabUsers.setBackgroundResource(R.drawable.bg_search_tab_selected)
+                llTabUsers.elevation = selectedElevation
+                tvTabUsers.setTextColor(selectedTextColor)
+                tvTabUsers.typeface = selectedFont
+                tvUsersCount.setBackgroundResource(R.drawable.bg_search_badge_selected)
+                tvUsersCount.setTextColor(selectedTextColor)
+                tvUsersCount.typeface = badgeSelectedFont
+
+                llTabPosts.background = null
+                llTabPosts.elevation = 0f
+                tvTabPosts.setTextColor(unselectedTextColor)
+                tvTabPosts.typeface = unselectedFont
+                tvPostsCount.setBackgroundResource(R.drawable.bg_search_badge_unselected)
+                tvPostsCount.setTextColor(unselectedTextColor)
+                tvPostsCount.typeface = badgeUnselectedFont
+            }
         }
     }
 
@@ -141,6 +203,10 @@ class SearchHomeFragment(var hashTag: String? = null) : Fragment(), Observer<Res
                         ivCross.visibility = View.VISIBLE
                     }else{
                         ivCross.visibility = View.GONE
+                        if (recentSearch.isNotEmpty()) {
+                            binding.clRecentSearches.visible()
+                            binding.clTab.gone()
+                        }
                     }
                 }
 
@@ -294,6 +360,8 @@ class SearchHomeFragment(var hashTag: String? = null) : Fragment(), Observer<Res
                                 userCurrentPage = (users?.current_page ?: 0) + 1
                                 userTotalPageCount = users?.total_pages ?: 0
                             }
+                            binding.tvPostsCount.text = (res?.total_count ?: list.size).toString()
+                            binding.tvUsersCount.text = (users?.total_count ?: blockList.size).toString()
                             sharedViewModel.setPostSearchData(list)
                             sharedViewModel.setUserSearchData(blockList)
                             sharedViewModel.setSearchPair(Triple(search, currentPage, totalPageCount))

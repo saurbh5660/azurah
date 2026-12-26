@@ -58,7 +58,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/urbanist_semibold"
+        android:fontFamily="@font/source_sans_3_semibold"
         android:text="Shop Setting"
         android:textColor="@color/black"
         android:textSize="@dimen/_19sdp"
@@ -78,7 +78,7 @@
         android:text="New Product Notifications"
         android:textColor="@color/black"
         android:textSize="@dimen/_12sdp"
-        android:fontFamily="@font/poppins_medium"/>
+        android:fontFamily="@font/source_sans_3_medium"/>
 
     <androidx.appcompat.widget.SwitchCompat
         android:id="@+id/switchProduct"

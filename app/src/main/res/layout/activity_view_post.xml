@@ -63,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:layout_marginHorizontal="@dimen/_24sdp"
-        android:fontFamily="@font/poppins_medium"
+        android:fontFamily="@font/source_sans_3_medium"
         android:gravity="center"
         android:text="@string/you_haven_t_posted_anything_yet_start_a_conversation_and_share_your_thoughts"
         android:textColor="@color/black"

@@ -7,22 +7,33 @@
     android:background="@color/white"
     tools:context=".activity.AddPrayerRequestTestimonies">
 
+    <!-- Status Bar Background -->
+    <View
+        android:id="@+id/statusBarView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#0068A5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top Blue Toolbar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_48sdp"
+        android:background="#0068A5"
+        android:paddingHorizontal="@dimen/_14sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/statusBarView">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/backIcon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:paddingVertical="@dimen/_10sdp"
-            android:src="@drawable/back_icon"
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:padding="@dimen/_2sdp"
+            android:src="@drawable/ic_arrow_back_white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -31,25 +42,15 @@
             android:id="@+id/ivHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="AZRIUS"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:textColor="@color/black"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
-            android:fontFamily="@font/cinzel_bold"
-            android:textSize="@dimen/_19sdp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
-       <!-- <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="@dimen/_70sdp"
-            android:layout_height="@dimen/_30sdp"
+            android:text="Share a prayer request"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_15sdp"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:src="@drawable/azurah_heading_icon"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>-->
-
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -57,323 +58,317 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@+id/clBottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_16sdp"
+            android:paddingTop="@dimen/_14sdp"
+            android:paddingBottom="@dimen/_20sdp">
 
-            <TextView
-                android:id="@+id/tvTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:fontFamily="@font/urbanist_semibold"
-                android:text="Share Your Prayer Request or Testimony"
-                android:textColor="@color/title_color"
-                android:textSize="@dimen/_19sdp"
-                android:gravity="center"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tlTitle"
-                 style="@style/CustomTextInputLayout"
-                android:theme="@style/EditTextThemeOverlay"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:hint="Title*"
-                android:elevation="8dp"
-                app:hintTextAppearance="@style/addPostLabel"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_12sdp"
-                app:expandedHintEnabled="false"
-                android:textColorHint="@color/light_black"
-                app:boxStrokeColor="@color/blue"
-                app:cursorColor="@color/cursor_color"
-                app:boxCornerRadiusBottomEnd="@dimen/_20sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_20sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_20sdp"
-                app:boxCornerRadiusTopStart="@dimen/_20sdp"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvTitle">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_100sdp"
-                    android:layout_marginBottom="10dp"
-                    android:paddingTop="20dp"
-                    android:textColorHighlight="@color/cursor_color"
-                    android:textSize="@dimen/_12sdp"
-                    android:textCursorDrawable="@drawable/custom_cursor"
-                    android:gravity="start"
-                    android:fontFamily="@font/poppins"
-                    android:textColor="@color/black"
-                    android:inputType="textMultiLine"
-                    android:imeOptions="actionNext"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:id="@+id/tvTitleWords"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="30 characters"
-                android:fontFamily="@font/urbanist"
-                android:textSize="@dimen/_10sdp"
-                android:maxLength="30"
-                android:textColor="@color/light_black"
-                app:layout_constraintEnd_toEndOf="@+id/tlTitle"
-                app:layout_constraintBottom_toBottomOf="@+id/tlTitle"
-                android:layout_marginBottom="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_16sdp"/>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/clCategory"
+            <!-- Segmented Switcher: Prayer request | Testimony -->
+            <LinearLayout
+                android:id="@+id/clSegmented"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_80sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:background="@drawable/round_stroke_background"
-                android:backgroundTint="@color/divider_grey"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                app:layout_constraintTop_toBottomOf="@+id/tlTitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                android:layout_height="@dimen/_38sdp"
+                android:background="@drawable/bg_segmented_container"
+                android:orientation="horizontal"
+                android:padding="@dimen/_3sdp"
+                android:weightSum="2">
 
                 <LinearLayout
                     android:id="@+id/llPrayerRequest"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="@dimen/_5sdp"
-                    app:layout_constraintVertical_chainStyle="packed"
-                    app:layout_constraintBottom_toTopOf="@+id/llTestimoney"
-
-                    android:layout_marginStart="@dimen/_16sdp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:id="@+id/ivPrayerRequest"
-                        android:layout_width="@dimen/_16sdp"
-                        android:layout_height="@dimen/_16sdp"
-                        android:src="@drawable/unselected_radio_prayer"/>
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_segmented_tab_selected"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tvPrayerTab"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Prayer Request"
-                        android:fontFamily="@font/urbanist"
-                        android:textSize="@dimen/_13sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:includeFontPadding="false"
-                        android:textColor="@color/black"
-                        android:layout_marginStart="@dimen/_8sdp"/>
-
+                        android:text="Prayer request"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_11sdp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/llTestimoney"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    app:layout_constraintVertical_chainStyle="packed"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/llPrayerRequest">
-
-                    <ImageView
-                        android:id="@+id/ivTestimoney"
-                        android:layout_width="@dimen/_16sdp"
-                        android:layout_height="@dimen/_16sdp"
-                        android:src="@drawable/unselected_radio_prayer"/>
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tvTestimonyTab"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Testimony"
+                        android:fontFamily="@font/source_sans_3_semibold"
                         android:includeFontPadding="false"
-                        android:fontFamily="@font/urbanist"
-                        android:textSize="@dimen/_13sdp"
-                        android:textColor="@color/black"
-                        android:layout_marginStart="@dimen/_8sdp"/>
-
+                        android:text="Testimony"
+                        android:textColor="#64748B"
+                        android:textSize="@dimen/_11sdp" />
                 </LinearLayout>
 
-               <!-- <RadioGroup
+            </LinearLayout>
+
+            <!-- Field 1: Title * -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clTitleBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_outlined_field_normal"
+                    android:minHeight="@dimen/_44sdp"
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:paddingVertical="@dimen/_10sdp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/source_sans_3"
+                        android:gravity="center_vertical"
+                        android:hint="Add a title"
+                        android:imeOptions="actionNext"
+                        android:includeFontPadding="false"
+                        android:inputType="textCapSentences"
+                        android:maxLength="60"
+                        android:maxLines="2"
+                        android:padding="0dp"
+                        android:textColor="#0F172A"
+                        android:textColorHighlight="@color/cursor_color"
+                        android:textColorHint="#94A3B8"
+                        android:textCursorDrawable="@drawable/custom_cursor"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/tvTitleWords"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvTitleWords"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="0/60"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvTitleLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent">
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@color/white"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:text="Title *"
+                    android:textColor="#0F172A"
+                    android:textSize="@dimen/_10sdp" />
 
-                    <RadioButton
-                        android:id="@+id/rbPrayer"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:buttonTint="@color/blue"
-                        android:text="@string/prayer_request"
-                        android:fontFamily="@font/urbanist"
-                        android:textSize="@dimen/_12sdp"
-                        android:textColor="@color/black"/>
+            </FrameLayout>
 
-                    <RadioButton
-                        android:id="@+id/rvTestimonies"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:buttonTint="@color/blue"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:text="Testimony"
-                        android:fontFamily="@font/urbanist"
-                        android:textSize="@dimen/_12sdp"
-                        android:textColor="@color/black"/>
-
-                </RadioGroup>-->
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <TextView
-                android:id="@+id/tvCategory"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:text="Select a Category*"
-                android:textColor="@color/light_black"
-                android:background="@color/white"
-                android:fontFamily="@font/poppins_medium"
-                android:textSize="@dimen/_12sdp"
-                app:layout_constraintTop_toTopOf="@+id/clCategory"
-                app:layout_constraintStart_toStartOf="@+id/clCategory"
-                app:layout_constraintBottom_toTopOf="@+id/clCategory"/>
-
-
-            <TextView
-                android:id="@+id/tvCategory1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="Select a Category:"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_13sdp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/clCategory" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategory"
+            <!-- Field 2: Category (optional) -->
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                android:orientation="horizontal"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                tools:listitem="@layout/item_category"
-                android:layout_marginTop="@dimen/_6sdp"
-                app:layout_constraintTop_toBottomOf="@+id/tvCategory1"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                android:layout_marginTop="@dimen/_14sdp">
 
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tlPostDes"
-                 style="@style/CustomTextInputLayout"
-                android:theme="@style/EditTextThemeOverlay"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:hint="Description*"
-                android:elevation="8dp"
-                app:hintTextAppearance="@style/addPostLabel"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_12sdp"
-                app:expandedHintEnabled="false"
-                app:cursorColor="@color/cursor_color"
-                android:textColorHint="@color/light_black"
-                app:boxStrokeColor="@color/blue"
-                app:boxCornerRadiusBottomEnd="@dimen/_20sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_20sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_20sdp"
-                app:boxCornerRadiusTopStart="@dimen/_20sdp"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rvCategory">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPostDesc"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clCategoryPicker"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_170sdp"
-                    android:layout_marginBottom="10dp"
-                    android:paddingTop="20dp"
-                    android:textColorHighlight="@color/cursor_color"
-                    android:textSize="@dimen/_12sdp"
-                    android:gravity="start"
-                    android:textCursorDrawable="@drawable/custom_cursor"
-                    android:paddingBottom="@dimen/_30sdp"
-                    android:fontFamily="@font/poppins"
-                    android:textColor="@color/black"
-                    android:inputType="textMultiLine"
-                    android:imeOptions="actionDone"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp" />
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_outlined_field_normal"
+                    android:paddingHorizontal="@dimen/_14sdp">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <TextView
+                        android:id="@+id/tvSelectedCategory"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="Choose a category"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/ivCategoryChevron"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tvWords"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="150 words"
-                android:fontFamily="@font/urbanist"
-                android:textSize="@dimen/_10sdp"
-                android:textColor="@color/light_black"
-                app:layout_constraintEnd_toEndOf="@+id/tlPostDes"
-                app:layout_constraintBottom_toBottomOf="@+id/tlPostDes"
-                android:layout_marginBottom="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_16sdp"/>
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivCategoryChevron"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="@dimen/_16sdp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnPost"
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvCategoryLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@color/white"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:text="Category (optional)"
+                    android:textColor="#0F172A"
+                    android:textSize="@dimen/_10sdp" />
+
+            </FrameLayout>
+
+            <!-- Field 3: Your prayer request * / Your testimony * -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_40sdp"
-                android:includeFontPadding="false"
-                android:fontFamily="@font/poppins_semibold"
-                android:textSize="@dimen/_13sdp"
-                android:paddingVertical="@dimen/_10sdp"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_24sdp"
-                android:layout_marginBottom="@dimen/_16sdp"
-                android:background="@drawable/round_corner_background"
-                android:backgroundTint="@color/button_grey"
-                android:enabled="false"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clDescBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:background="@drawable/bg_outlined_field_normal"
+                    android:minHeight="@dimen/_140sdp"
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:paddingTop="@dimen/_12sdp"
+                    android:paddingBottom="@dimen/_10sdp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPostDesc"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/source_sans_3"
+                        android:gravity="top|start"
+                        android:hint="Share as much or as little as you like."
+                        android:imeOptions="actionDone"
+                        android:includeFontPadding="false"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:maxLength="1000"
+                        android:minHeight="@dimen/_105sdp"
+                        android:padding="0dp"
+                        android:paddingBottom="@dimen/_16sdp"
+                        android:textColor="#0F172A"
+                        android:textColorHighlight="@color/cursor_color"
+                        android:textColorHint="#94A3B8"
+                        android:textCursorDrawable="@drawable/custom_cursor"
+                        android:textSize="@dimen/_12sdp"
+                        app:layout_constraintBottom_toTopOf="@+id/tvWords"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvWords"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:text="0/1000"
+                        android:textColor="#94A3B8"
+                        android:textSize="@dimen/_10sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvDescLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@color/white"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_4sdp"
+                    android:text="Your prayer request *"
+                    android:textColor="#0F172A"
+                    android:textSize="@dimen/_10sdp" />
+
+            </FrameLayout>
+
+            <!-- Helper Note -->
+            <TextView
+                android:id="@+id/tvHelperNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/source_sans_3"
                 android:gravity="center"
-                android:text="@string/post"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tlPostDes"
-                app:layout_constraintVertical_bias="0.0"
-                tools:layout_editor_absoluteX="21dp" />
+                android:includeFontPadding="false"
+                android:text="You'll get a notification when someone prays for you."
+                android:textColor="#64748B"
+                android:textSize="@dimen/_10sdp" />
 
+        </LinearLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Pinned Post Button -->
+    <LinearLayout
+        android:id="@+id/clBottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/_16sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_16sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnPost"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_42sdp"
+            android:background="@drawable/bg_post_submit_button"
+            android:backgroundTint="#CBD5E1"
+            android:enabled="false"
+            android:fontFamily="@font/source_sans_3_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:stateListAnimator="@null"
+            android:text="@string/post"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_13sdp" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

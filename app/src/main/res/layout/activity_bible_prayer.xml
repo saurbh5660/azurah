@@ -22,20 +22,17 @@
         <!-- Top Bar -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_28sdp">
+            android:layout_height="wrap_content">
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/backIcon"
-                android:layout_width="@dimen/_28sdp"
-                android:layout_height="@dimen/_28sdp"
-                android:background="@drawable/dashboard_icon_circle"
+                android:layout_width="@dimen/_34sdp"
+                android:layout_height="@dimen/_34sdp"
                 android:contentDescription="@string/app_name"
-                android:padding="@dimen/_7sdp"
-                android:src="@drawable/back_icon"
+                android:src="@drawable/back_button1"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="@color/white" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -66,7 +63,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/_8sdp"
-            android:fontFamily="@font/inter_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:includeFontPadding="false"
             android:text="Day 1 · Prayer"
             android:textColor="#E2E8F0"
@@ -78,7 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/_4sdp"
-            android:fontFamily="@font/crimson_pro_bold"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
             android:text="Prayer"
             android:textColor="@color/white"
@@ -114,7 +111,7 @@
                     android:id="@+id/tvPrayerDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:lineSpacingExtra="5dp"
                     android:padding="@dimen/_16sdp"
                     android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry..."
@@ -132,7 +129,7 @@
         android:layout_marginHorizontal="@dimen/_14sdp"
         android:layout_marginVertical="@dimen/_12sdp"
         android:background="@drawable/about_quest_begin_button_bg"
-        android:fontFamily="@font/poppins_semibold"
+        android:fontFamily="@font/source_sans_3_semibold"
         android:gravity="center"
         android:text="✓ Prayer Complete"
         android:textColor="@color/white"

@@ -59,7 +59,7 @@
             android:id="@+id/tvCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_medium"
+            android:fontFamily="@font/source_sans_3_medium"
             android:text="1/20"
             android:textSize="@dimen/_14sdp"
             android:textColor="@color/white"

@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:text="Your profile’s looking a little quiet. Share your first post and let others get to know you!"
         android:visibility="gone"
-        android:fontFamily="@font/poppins_medium"
+        android:fontFamily="@font/source_sans_3_medium"
         android:textSize="@dimen/_14sdp"
         android:gravity="center"
         android:layout_marginTop="@dimen/_30sdp"

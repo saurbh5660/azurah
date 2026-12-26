@@ -146,8 +146,8 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 onBackPressedDispatcher.onBackPressed()
             }
 
-           /* val hintTypeface = ResourcesCompat.getFont(this@SignUpActivity,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@SignUpActivity,R.font.poppins)
+           /* val hintTypeface = ResourcesCompat.getFont(this@SignUpActivity,R.font.source_sans_3_medium)
+            val editTextTypeface = ResourcesCompat.getFont(this@SignUpActivity,R.font.source_sans_3)
 
             binding.tlFirstName.typeface = hintTypeface
             binding.tlLastName.typeface = hintTypeface
@@ -164,13 +164,16 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
             }
 
             tlLastName.addOnEditTextAttachedListener {
-                formatHint("Last Name*",tlLastName,etFirstName.isFocused)
+                formatHint("Last Name*",tlLastName,etLastName.isFocused)
             }
             tlEmailName.addOnEditTextAttachedListener {
                 formatHint("Email Address*",tlEmailName,etLEmailName.isFocused)
             }
             tlPassword.addOnEditTextAttachedListener {
                 formatHint("Password*",tlPassword,etPassword.isFocused)
+            }
+            tlReferral.addOnEditTextAttachedListener {
+                formatOptionalHint("Referral Code (Optional)",tlReferral,etReferralCode.isFocused)
             }
 
             etFirstName.setOnFocusChangeListener { _, hasFocus ->
@@ -187,6 +190,10 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
 
             etPassword.setOnFocusChangeListener { _, hasFocus ->
                 formatHint("Password*",tlPassword,hasFocus)
+            }
+
+            etReferralCode.setOnFocusChangeListener { _, hasFocus ->
+                formatOptionalHint("Referral Code (Optional)",tlReferral,hasFocus)
             }
 
         }
@@ -241,9 +248,8 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
 
     private fun setSpannableText(text:TextView){
         val termsAndConditionsText = "Terms & Conditions"
-        val privacyPolicyText = "Privacy Policy"
-        val privacyPolicyStar = "*"
-        val fullText = "By signing up, you agree to our $termsAndConditionsText and $privacyPolicyText.$privacyPolicyStar"
+        val privacyPolicyText = "Privacy Policy."
+        val fullText = "By signing up, you agree to our $termsAndConditionsText and $privacyPolicyText"
 
         val spannableString = SpannableString(fullText)
 
@@ -258,7 +264,7 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(this@SignUpActivity, R.color.black)
                // ds.textSize = 40f
-                val typeface = ResourcesCompat.getFont(this@SignUpActivity, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(this@SignUpActivity, R.font.source_sans_3_bold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }
@@ -279,7 +285,7 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(this@SignUpActivity, R.color.black)
                // ds.textSize = 40f
-                val typeface = ResourcesCompat.getFont(this@SignUpActivity, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(this@SignUpActivity, R.font.source_sans_3_bold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }
@@ -287,24 +293,6 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
             }
         }
         spannableString.setSpan(privacyClickableSpan, fullText.indexOf(privacyPolicyText), fullText.indexOf(privacyPolicyText) + privacyPolicyText.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
-
-
-        val privacyStar = object : ClickableSpan() {
-            override fun onClick(widget: View) {
-            }
-
-            override fun updateDrawState(ds: TextPaint) {
-                super.updateDrawState(ds)
-                ds.color = ContextCompat.getColor(this@SignUpActivity, R.color.star_red_color)
-                // ds.textSize = 40f
-                val typeface = ResourcesCompat.getFont(this@SignUpActivity, R.font.poppins)
-                if (typeface != null) {
-                    ds.typeface = typeface
-                }
-                ds.isUnderlineText = false
-            }
-        }
-        spannableString.setSpan(privacyStar, fullText.indexOf(privacyPolicyStar), fullText.indexOf(privacyPolicyStar) + privacyPolicyStar.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
 
         text.text = spannableString
         text.movementMethod = LinkMovementMethod.getInstance()
@@ -327,6 +315,18 @@ class SignUpActivity : AppCompatActivity(), Observer<Resource<Any>> {
             ForegroundColorSpan(ContextCompat.getColor(this,R.color.star_red_color)),
             asteriskIndex,
             asteriskIndex + 1,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        view.hint = spannableString
+    }
+
+    private fun formatOptionalHint(text: String, view: TextInputLayout, focus: Boolean) {
+        view.hint = ""
+        val spannableString = SpannableString(text)
+        spannableString.setSpan(
+            ForegroundColorSpan(if (focus) ContextCompat.getColor(this, R.color.blue) else ContextCompat.getColor(this, R.color.light_black)),
+            0,
+            text.length,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         view.hint = spannableString

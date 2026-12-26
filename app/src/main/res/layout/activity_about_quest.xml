@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FA"
+    android:background="@color/white"
     tools:context=".activity.AboutQuestActivity">
 
     <!-- Header layout -->
@@ -12,30 +12,27 @@
         android:id="@+id/headerLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/dashboard_primary"
+        android:background="#004475"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/_14sdp"
         android:paddingTop="@dimen/_14sdp"
-        android:paddingBottom="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_24sdp"
         app:layout_constraintTop_toTopOf="parent">
 
         <!-- Top Bar -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_28sdp">
+            android:layout_height="wrap_content">
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/backIcon"
-                android:layout_width="@dimen/_28sdp"
-                android:layout_height="@dimen/_28sdp"
-                android:background="@drawable/dashboard_icon_circle"
+                android:layout_width="@dimen/_34sdp"
+                android:layout_height="@dimen/_34sdp"
                 android:contentDescription="@string/app_name"
-                android:padding="@dimen/_7sdp"
-                android:src="@drawable/back_icon"
+                android:src="@drawable/back_button1"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="@color/white" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -44,25 +41,43 @@
                 android:includeFontPadding="false"
                 android:text="AZRIUS"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_16sdp"
+                android:textSize="@dimen/_19sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvDaysBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_days_pill_header"
+                android:fontFamily="@font/source_sans_3_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:paddingVertical="@dimen/_4sdp"
+                android:text="2 Days"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_9sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- Sub Badges Row -->
+        <!-- Sub Badges Row (hidden per design) -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_16sdp">
+            android:layout_marginTop="@dimen/_16sdp"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/tvOverviewPill"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_24sdp"
                 android:background="@drawable/bible_dark_pill_background"
-                android:fontFamily="@font/inter_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:paddingHorizontal="@dimen/_12sdp"
@@ -71,20 +86,6 @@
                 android:textSize="@dimen/_9sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tvDaysBadge"
-                android:layout_width="@dimen/_36sdp"
-                android:layout_height="@dimen/_36sdp"
-                android:background="@drawable/bible_dark_pill_background"
-                android:fontFamily="@font/inter_bold"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="1\nDays"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_8sdp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Quest Title -->
@@ -92,8 +93,8 @@
             android:id="@+id/tvHeaderQuestTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:fontFamily="@font/poppins_bold"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
             android:text="Test"
             android:textColor="@color/white"
@@ -102,16 +103,20 @@
 
     <!-- Main Scroll Body -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollBody"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#F4F7FA"
+        android:background="@color/white"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@+id/btnBeginQuest"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/headerLayout">
 
         <LinearLayout
+            android:id="@+id/llScrollContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_12sdp"
             android:paddingTop="@dimen/_14sdp"
@@ -123,9 +128,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_14sdp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="@dimen/_12sdp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardCornerRadius="@dimen/_14sdp"
+                app:cardElevation="3dp"
+                app:strokeColor="#E8EDF2"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -137,9 +143,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/about_quest_header_card_top"
-                        android:fontFamily="@font/poppins_semibold"
+                        android:fontFamily="@font/source_sans_3_bold"
                         android:paddingHorizontal="@dimen/_14sdp"
-                        android:paddingVertical="@dimen/_10sdp"
+                        android:paddingVertical="@dimen/_12sdp"
                         android:text="Test"
                         android:textColor="@color/white"
                         android:textSize="@dimen/_13sdp" />
@@ -148,12 +154,12 @@
                         android:id="@+id/tvQuestDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins"
+                        android:fontFamily="@font/source_sans_3"
                         android:lineSpacingExtra="4dp"
                         android:padding="@dimen/_14sdp"
                         android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry..."
-                        android:textColor="#334155"
-                        android:textSize="@dimen/_11sdp" />
+                        android:textColor="#1E293B"
+                        android:textSize="@dimen/_12sdp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -164,9 +170,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_14sdp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="@dimen/_12sdp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardCornerRadius="@dimen/_14sdp"
+                app:cardElevation="3dp"
+                app:strokeColor="#E8EDF2"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -179,21 +186,21 @@
                         android:background="@drawable/about_quest_header_card_top"
                         android:orientation="vertical"
                         android:paddingHorizontal="@dimen/_14sdp"
-                        android:paddingVertical="@dimen/_10sdp">
+                        android:paddingVertical="@dimen/_12sdp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_bold"
                             android:text="⚡ Quick Facts"
-                            android:textColor="#FFB703"
-                            android:textSize="@dimen/_10sdp" />
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_11sdp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2sdp"
-                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:fontFamily="@font/source_sans_3_bold"
                             android:text="Key people &amp; places"
                             android:textColor="@color/white"
                             android:textSize="@dimen/_13sdp" />
@@ -207,11 +214,12 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Card 3: What you'll explore -->
+            <!-- Card 3: What you'll explore (hidden per design) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/_14sdp"
+                android:visibility="gone"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="@dimen/_12sdp"
                 app:cardElevation="2dp"
@@ -226,7 +234,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_semibold"
+                        android:fontFamily="@font/source_sans_3_semibold"
                         android:text="📖 What you'll explore"
                         android:textColor="#0779B8"
                         android:textSize="@dimen/_11sdp" />
@@ -250,7 +258,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:text="How God places His people in the right place at the right time"
                             android:textColor="#475569"
                             android:textSize="@dimen/_10sdp" />
@@ -275,7 +283,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:text="What real courage looks like — acting despite fear, not without it"
                             android:textColor="#475569"
                             android:textSize="@dimen/_10sdp" />
@@ -300,7 +308,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:text="The power of fasting, community, and surrendering outcomes to God"
                             android:textColor="#475569"
                             android:textSize="@dimen/_10sdp" />
@@ -325,7 +333,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:text="How your current season, however uncomfortable, might be your calling"
                             android:textColor="#475569"
                             android:textSize="@dimen/_10sdp" />
@@ -344,7 +352,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:text="✦ Key Verse"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_11sdp" />
@@ -354,40 +362,37 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:fontFamily="@font/poppins"
-                    android:textStyle="italic"
-                    android:lineSpacingExtra="4dp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:lineSpacingExtra="5dp"
                     android:text="&quot;Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966...&quot;"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_11sdp" />
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="italic" />
 
                 <TextView
                     android:id="@+id/tvKeyVerseVersion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:fontFamily="@font/poppins_bold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:text="1:2:1"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_10sdp" />
             </LinearLayout>
+
+            <!-- Bottom Begin Quest Button -->
+            <TextView
+                android:id="@+id/btnBeginQuest"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_42sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/about_quest_begin_button_bg"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:text="Begin This Quest →"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_13sdp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom Begin Quest Button -->
-    <TextView
-        android:id="@+id/btnBeginQuest"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_42sdp"
-        android:layout_marginHorizontal="@dimen/_14sdp"
-        android:layout_marginVertical="@dimen/_12sdp"
-        android:background="@drawable/about_quest_begin_button_bg"
-        android:fontFamily="@font/poppins_semibold"
-        android:gravity="center"
-        android:text="Begin This Quest →"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_13sdp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

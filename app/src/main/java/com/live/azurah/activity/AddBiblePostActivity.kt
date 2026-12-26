@@ -1,11 +1,14 @@
 package com.live.azurah.activity
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.SpannableString
 import android.text.TextWatcher
 import android.text.style.ForegroundColorSpan
-import android.util.Log
+import android.view.WindowManager
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -14,21 +17,15 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
-import android.view.WindowManager
-import com.google.android.material.textfield.TextInputLayout
 import com.live.azurah.R
-import com.google.android.flexbox.FlexDirection
-import com.google.android.flexbox.FlexboxLayoutManager
-import com.google.android.flexbox.JustifyContent
-import com.live.azurah.adapter.AddPostCategoryAdapter
 import com.live.azurah.databinding.ActivityAddBiblePostBinding
 import com.live.azurah.model.CategoryModel
 import com.live.azurah.model.CommonResponse
 import com.live.azurah.model.CommunityCategoryResponse
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.containsBannedWord
-import com.live.azurah.util.set30Characters
 import com.live.azurah.util.showCustomSnackbar
 import com.live.azurah.viewmodel.CommonViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -37,20 +34,18 @@ import dagger.hilt.android.AndroidEntryPoint
 class AddBiblePostActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddBiblePostBinding
     private val catList = ArrayList<CategoryModel>()
-    private var categoryAdapter: AddPostCategoryAdapter? = null
-//    //   private val loaderDialog by lazy { LoaderDialog(this) }
-
     private val viewModel by viewModels<CommonViewModel>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAddBiblePostBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
+        window.statusBarColor = Color.parseColor("#0068A5")
         window.navigationBarColor = ContextCompat.getColor(this, R.color.white)
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
@@ -59,103 +54,69 @@ class AddBiblePostActivity : AppCompatActivity() {
                 params.height = systemBars.top
                 binding.statusBarView.layoutParams = params
             }
+            val bottomPadding = (16 * resources.displayMetrics.density).toInt()
             binding.clBottomBar.updatePadding(
-                bottom = maxOf(systemBars.bottom, ime.bottom)
+                bottom = maxOf(systemBars.bottom, ime.bottom) + bottomPadding
             )
             insets
         }
-        setCatAdapter()
         getCategoryList()
         initListener()
-
     }
 
     private fun initListener() {
         with(binding) {
+            formatRequiredLabel("Title *", tvTitleLabel)
+            formatOptionalLabel("Category (optional)", tvCategoryLabel)
+            formatRequiredLabel("Post *", tvDescLabel)
+
+            etTitle.setOnFocusChangeListener { _, hasFocus ->
+                clTitleBox.setBackgroundResource(
+                    if (hasFocus) R.drawable.bg_outlined_field_focused else R.drawable.bg_outlined_field_normal
+                )
+            }
+
+            etPostDesc.setOnFocusChangeListener { _, hasFocus ->
+                clDescBox.setBackgroundResource(
+                    if (hasFocus) R.drawable.bg_outlined_field_focused else R.drawable.bg_outlined_field_normal
+                )
+            }
+
+            clCategoryPicker.setOnClickListener {
+                if (catList.isEmpty()) return@setOnClickListener
+                ForumBottomSheets.showCategoryPickerBottomSheet(this@AddBiblePostActivity, catList) { chosen ->
+                    if (chosen != null) {
+                        tvSelectedCategory.text = chosen.name
+                        tvSelectedCategory.setTextColor(Color.parseColor("#0F172A"))
+                    } else {
+                        tvSelectedCategory.text = "Choose a category"
+                        tvSelectedCategory.setTextColor(Color.parseColor("#94A3B8"))
+                    }
+                }
+            }
 
             etTitle.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-
-                }
-
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    if (s.toString().trim().isNotEmpty() && binding.etPostDesc.text.toString()
-                            .trim().isNotEmpty()
-                    ) {
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.blue)
-                        binding.btnPost.isEnabled = true
-                    } else {
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.button_grey)
-                        binding.btnPost.isEnabled = false
-                    }
-
-                    if (s.toString().trim().isNotEmpty()) {
-                        tvTitleWords.text = buildString {
-                            append(set30Characters(s.toString().length))
-                            append(" characters")
-                        }
-                    } else {
-                        tvTitleWords.text = buildString {
-                            append("30 characters")
-                        }
-                    }
-
+                    tvTitleWords.text = "${s?.length ?: 0}/60"
+                    updatePostButtonState()
                 }
-
-                override fun afterTextChanged(s: Editable?) {
-
-                }
-
+                override fun afterTextChanged(s: Editable?) {}
             })
 
-            binding.etPostDesc.addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int
-                ) {
-
-                }
-
+            etPostDesc.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    if (s.toString().trim().isNotEmpty() && binding.etTitle.text.toString().trim()
-                            .isNotEmpty()
-                    ) {
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.blue)
-                        binding.btnPost.isEnabled = true
-                    } else {
-                        binding.btnPost.backgroundTintList = getColorStateList(R.color.button_grey)
-                        binding.btnPost.isEnabled = false
-                    }
-
-                    if (s.toString().trim().isNotEmpty()) {
-                        val wordCount = countWords(s.toString())
-                        tvWords.text = (150 - wordCount).toString() + " words"
-                        if (wordCount > 150) {
-                            val trimmedText = trimToWordLimit(s.toString(), 150)
-                            binding.etPostDesc.setText(trimmedText)
-                            binding.etPostDesc.setSelection(trimmedText.length)
-                        }
-                    } else {
-                        tvWords.text = "150 words"
-                    }
+                    tvWords.text = "${s?.length ?: 0}/1000"
+                    updatePostButtonState()
                 }
-
-                override fun afterTextChanged(s: Editable?) {
-
-                }
-
+                override fun afterTextChanged(s: Editable?) {}
             })
 
             backIcon.setOnClickListener {
                 onBackPressedDispatcher.onBackPressed()
             }
+
             btnPost.setOnClickListener {
                 if (containsBannedWord(binding.etTitle.text.toString().trim())) {
                     showCustomSnackbar(
@@ -175,12 +136,16 @@ class AddBiblePostActivity : AppCompatActivity() {
                 }
                 addBible()
             }
-
-            btnCancel.setOnClickListener {
-                onBackPressedDispatcher.onBackPressed()
-            }
         }
+    }
 
+    private fun updatePostButtonState() {
+        val ready = binding.etTitle.text.toString().trim().isNotEmpty() &&
+            binding.etPostDesc.text.toString().trim().isNotEmpty()
+        binding.btnPost.isEnabled = ready
+        binding.btnPost.backgroundTintList = ColorStateList.valueOf(
+            if (ready) Color.parseColor("#0068A5") else Color.parseColor("#CBD5E1")
+        )
     }
 
     private fun addBible() {
@@ -194,10 +159,9 @@ class AddBiblePostActivity : AppCompatActivity() {
         viewModel.addCommunity(map, this).observe(this) { value ->
             when (value.status) {
                 Status.SUCCESS -> {
-                   LoaderDialog.dismiss()
+                    LoaderDialog.dismiss()
                     when (value.data) {
                         is CommonResponse -> {
-                            //  LocalBroadcastManager.getInstance(this).sendBroadcast(Intent("addCommunity"))
                             finish()
                         }
                     }
@@ -208,7 +172,7 @@ class AddBiblePostActivity : AppCompatActivity() {
                 }
 
                 Status.ERROR -> {
-                   LoaderDialog.dismiss()
+                    LoaderDialog.dismiss()
                     showCustomSnackbar(this, binding.root, value.message.toString())
                 }
             }
@@ -222,7 +186,7 @@ class AddBiblePostActivity : AppCompatActivity() {
         viewModel.getCommunityCategory(map, this).observe(this) { value ->
             when (value.status) {
                 Status.SUCCESS -> {
-                   LoaderDialog.dismiss()
+                    LoaderDialog.dismiss()
                     when (value.data) {
                         is CommunityCategoryResponse -> {
                             catList.clear()
@@ -235,7 +199,6 @@ class AddBiblePostActivity : AppCompatActivity() {
                                 }
                                 catList.addAll(list)
                             }
-                            categoryAdapter?.notifyDataSetChanged()
                         }
                     }
                 }
@@ -245,57 +208,54 @@ class AddBiblePostActivity : AppCompatActivity() {
                 }
 
                 Status.ERROR -> {
-                   LoaderDialog.dismiss()
+                    LoaderDialog.dismiss()
                     showCustomSnackbar(this, binding.root, value.message.toString())
                 }
             }
         }
     }
 
-    private fun setCatAdapter() {
-        val flexboxLayoutManager = FlexboxLayoutManager(this).apply {
-            flexDirection = FlexDirection.ROW
-            justifyContent = JustifyContent.FLEX_START
+    private fun formatRequiredLabel(text: String, view: TextView) {
+        val starIdx = text.indexOf('*')
+        if (starIdx == -1) {
+            view.text = text
+            return
         }
-        binding.rvCategory.layoutManager = flexboxLayoutManager
-        categoryAdapter = AddPostCategoryAdapter(this, catList)
-        binding.rvCategory.adapter = categoryAdapter
-    }
-
-    private fun formatHint(text: String, view: TextInputLayout, focus: Boolean) {
-        view.hint = ""
-        val asteriskIndex = text.indexOf("*")
-
-        Log.d("dfdgd", focus.toString())
-        val spannableString = SpannableString(text)
-        spannableString.setSpan(
-            ForegroundColorSpan(
-                if (focus) ContextCompat.getColor(
-                    this,
-                    R.color.blue
-                ) else ContextCompat.getColor(this, R.color.light_black)
-            ),
+        val spannable = SpannableString(text)
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#0F172A")),
             0,
-            asteriskIndex,
+            starIdx,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        spannableString.setSpan(
+        spannable.setSpan(
             ForegroundColorSpan(ContextCompat.getColor(this, R.color.star_red_color)),
-            asteriskIndex,
-            asteriskIndex + 1,
+            starIdx,
+            starIdx + 1,
             SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        view.hint = spannableString
+        view.text = spannable
     }
 
-    private fun countWords(text: String): Int {
-        val words = text.trim().split("\\s+".toRegex())
-        return words.size
+    private fun formatOptionalLabel(text: String, view: TextView) {
+        val optIdx = text.indexOf("(optional)")
+        if (optIdx == -1) {
+            view.text = text
+            return
+        }
+        val spannable = SpannableString(text)
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#0F172A")),
+            0,
+            optIdx,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        spannable.setSpan(
+            ForegroundColorSpan(Color.parseColor("#64748B")),
+            optIdx,
+            text.length,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        view.text = spannable
     }
-
-    private fun trimToWordLimit(text: String, limit: Int): String {
-        val words = text.trim().split("\\s+".toRegex())
-        return words.take(limit).joinToString(" ")
-    }
-
 }

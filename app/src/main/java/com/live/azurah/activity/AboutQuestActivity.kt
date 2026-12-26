@@ -31,8 +31,8 @@ class AboutQuestActivity : AppCompatActivity() {
         binding = ActivityAboutQuestBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        window.statusBarColor = getColor(R.color.dashboard_primary)
-        window.navigationBarColor = android.graphics.Color.parseColor("#F4F7FA")
+        window.statusBarColor = android.graphics.Color.parseColor("#004475")
+        window.navigationBarColor = android.graphics.Color.WHITE
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -44,10 +44,8 @@ class AboutQuestActivity : AppCompatActivity() {
             val topPadding = (14 * resources.displayMetrics.density).toInt()
             binding.headerLayout.updatePadding(top = bars.top + topPadding)
 
-            val bottomMargin = (12 * resources.displayMetrics.density).toInt()
-            val params = binding.btnBeginQuest.layoutParams as android.view.ViewGroup.MarginLayoutParams
-            params.bottomMargin = bars.bottom + bottomMargin
-            binding.btnBeginQuest.layoutParams = params
+            val bottomPadding = (20 * resources.displayMetrics.density).toInt()
+            binding.llScrollContent.updatePadding(bottom = bars.bottom + bottomPadding)
             insets
         }
 
@@ -73,10 +71,8 @@ class AboutQuestActivity : AppCompatActivity() {
 
         binding.tvHeaderQuestTitle.text = title
         binding.tvCardQuestTitle.text = title
-        binding.tvDaysBadge.text = buildString {
-            append(totalDays)
-            append("\nDays")
-        }
+        val dayLabel = if (totalDays == 1) "Day" else "Days"
+        binding.tvDaysBadge.text = "$totalDays $dayLabel"
 
         val cleanDesc = sanitizeHtml(description).toString().trim()
         binding.tvQuestDesc.text = if (cleanDesc.isNotEmpty()) cleanDesc else description

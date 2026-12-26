@@ -1,5 +1,6 @@
 package com.live.azurah.fragment
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -10,13 +11,19 @@ import androidx.core.view.isGone
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import com.live.azurah.activity.HomeActivity
+import com.live.azurah.activity.MyBadgesActivity
 import com.live.azurah.adapter.InterestAdapter
+import com.live.azurah.adapter.ProfileBadgeAdapter
 import com.live.azurah.adapter.PromptAdapter
 import com.live.azurah.databinding.FragmentAboutBinding
 import com.live.azurah.model.CountryModel
 import com.live.azurah.model.InterestModel
 import com.live.azurah.model.InterestResponse
+import com.live.azurah.model.ProfileBadge
+import com.live.azurah.model.ProfileBadgesData
+import com.live.azurah.model.ProfileResponse
 import com.live.azurah.model.PromptModel
 import com.live.azurah.model.countryInfoList
 import com.live.azurah.retrofit.LoaderDialog
@@ -130,11 +137,107 @@ class AboutFragment(var from :Int = 0) : Fragment(),InterestAdapter.ClickListene
             if(promptList.isEmpty()){
                 binding.rvPrompts.gone()
                 binding.tvChoosePrompt.gone()
+                binding.view3.gone()
             }else{
                 binding.rvPrompts.visible()
                 binding.tvChoosePrompt.visible()
+                binding.view3.visible()
             }
+
+            setupBadgesSection(data)
         })
+    }
+
+    private fun setupBadgesSection(data: ProfileResponse.Body?) {
+        val streakBadges = ProfileBadgesData.achievedStreakBadges(data?.badges)
+        val leagueBadges = ProfileBadgesData.achievedLeagueBadges(data?.badges)
+
+        binding.clBadgesSection.visible()
+        binding.tvMyBadges.text = if (from == 0) "My Badges:" else "Badges:"
+
+        val totalStreaks = data?.badges?.streaks?.totalCount ?: 6
+        val totalLeagues = data?.badges?.leagues?.totalCount ?: 6
+        val totalEarned = streakBadges.size + leagueBadges.size
+
+        binding.llStreaksHeader.visible()
+        if (streakBadges.isEmpty()) {
+            binding.llViewAllStreaks.gone()
+            binding.rvStreakBadges.gone()
+            binding.tvNoStreaks.visible()
+        } else {
+            binding.tvNoStreaks.gone()
+            binding.rvStreakBadges.visible()
+            bindBadgePreviewRow(
+                badges = streakBadges,
+                recyclerView = binding.rvStreakBadges,
+                viewAllContainer = binding.llViewAllStreaks,
+                viewAllText = binding.tvViewAllStreaks,
+                scrollToSection = MyBadgesActivity.SECTION_STREAKS,
+                allStreakBadges = streakBadges,
+                allLeagueBadges = leagueBadges,
+                totalStreaks = totalStreaks,
+                totalLeagues = totalLeagues,
+                totalEarned = totalEarned
+            )
+        }
+
+        binding.llLeaguesHeader.visible()
+        if (leagueBadges.isEmpty()) {
+            binding.llViewAllLeagues.gone()
+            binding.rvLeagueBadges.gone()
+            binding.tvNoLeagues.visible()
+        } else {
+            binding.tvNoLeagues.gone()
+            binding.rvLeagueBadges.visible()
+            bindBadgePreviewRow(
+                badges = leagueBadges,
+                recyclerView = binding.rvLeagueBadges,
+                viewAllContainer = binding.llViewAllLeagues,
+                viewAllText = binding.tvViewAllLeagues,
+                scrollToSection = MyBadgesActivity.SECTION_LEAGUES,
+                allStreakBadges = streakBadges,
+                allLeagueBadges = leagueBadges,
+                totalStreaks = totalStreaks,
+                totalLeagues = totalLeagues,
+                totalEarned = totalEarned
+            )
+        }
+    }
+
+    private fun bindBadgePreviewRow(
+        badges: List<ProfileBadge>,
+        recyclerView: androidx.recyclerview.widget.RecyclerView,
+        viewAllContainer: View,
+        viewAllText: android.widget.TextView,
+        scrollToSection: String,
+        allStreakBadges: ArrayList<ProfileBadge>,
+        allLeagueBadges: ArrayList<ProfileBadge>,
+        totalStreaks: Int,
+        totalLeagues: Int,
+        totalEarned: Int
+    ) {
+        val previewBadges = badges.asReversed().take(3)
+        recyclerView.layoutManager = GridLayoutManager(requireContext(), 3)
+        recyclerView.adapter = ProfileBadgeAdapter(previewBadges)
+
+        if (badges.size > 3) {
+            viewAllContainer.visible()
+            viewAllText.text = "View all (${badges.size})"
+            viewAllContainer.setOnClickListener {
+                val intent = Intent(requireContext(), MyBadgesActivity::class.java).apply {
+                    putExtra(MyBadgesActivity.EXTRA_SCROLL_SECTION, scrollToSection)
+                    putExtra(MyBadgesActivity.EXTRA_STREAK_BADGES, allStreakBadges)
+                    putExtra(MyBadgesActivity.EXTRA_LEAGUE_BADGES, allLeagueBadges)
+                    putExtra(MyBadgesActivity.EXTRA_TOTAL_STREAKS, totalStreaks)
+                    putExtra(MyBadgesActivity.EXTRA_TOTAL_LEAGUES, totalLeagues)
+                    putExtra(MyBadgesActivity.EXTRA_TOTAL_EARNED, totalEarned)
+                    putExtra(MyBadgesActivity.EXTRA_IS_OTHER_USER, from != 0)
+                }
+                startActivity(intent)
+            }
+        } else {
+            viewAllContainer.gone()
+        }
     }
 
     private fun setInterestAdapter() {

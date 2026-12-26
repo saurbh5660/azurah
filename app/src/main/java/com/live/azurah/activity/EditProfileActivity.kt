@@ -340,6 +340,8 @@ class EditProfileActivity : ImagePickerActivity(), InterestAdapter.ClickListener
 
             rbInterested.setOnClickListener {
                 christianJourney = "Interested/New Christian"
+                ivType.setImageResource(R.drawable.unselected_christian_icon)
+                tvType.text = christianJourney
 
                 rbInterested.setImageResource(R.drawable.selected_radio_icon)
                 rbNext.setImageResource(R.drawable.unselected_radio_icon)
@@ -355,6 +357,9 @@ class EditProfileActivity : ImagePickerActivity(), InterestAdapter.ClickListener
 
             rbNext.setOnClickListener {
                 christianJourney = "Taking the Next Steps"
+                ivType.setImageResource(R.drawable.selected_christian_icon)
+                tvType.text = christianJourney
+
                 rbInterested.setImageResource(R.drawable.unselected_radio_icon)
                 rbNext.setImageResource(R.drawable.selected_radio_icon)
                 rbDeeper.setImageResource(R.drawable.unselected_radio_icon)
@@ -369,6 +374,8 @@ class EditProfileActivity : ImagePickerActivity(), InterestAdapter.ClickListener
 
             rbDeeper.setOnClickListener {
                 christianJourney = "Delving Deeper"
+                ivType.setImageResource(R.drawable.deeper_icon)
+                tvType.text = christianJourney
 
                 rbInterested.setImageResource(R.drawable.unselected_radio_icon)
                 rbNext.setImageResource(R.drawable.unselected_radio_icon)

@@ -16,7 +16,7 @@
         android:id="@+id/tvCat"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_medium"
+        android:fontFamily="@font/source_sans_3_medium"
         android:gravity="center"
         android:includeFontPadding="false"
         android:paddingHorizontal="@dimen/_14sdp"

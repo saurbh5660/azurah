@@ -185,7 +185,7 @@ fun isAgeValid(dobStr: String): Boolean {
     if (today.get(Calendar.DAY_OF_YEAR) < dobCalendar.get(Calendar.DAY_OF_YEAR)) {
         age--
     }
-    return age >= 13
+    return age >= 16
 }
 
 fun countWords(text: String): Int {

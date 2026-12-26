@@ -181,8 +181,8 @@ class LoginActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 startActivity(Intent(this@LoginActivity,ResetPasswordActivity::class.java))
             }
 
-           /* val hintTypeface = ResourcesCompat.getFont(this@LoginActivity,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@LoginActivity,R.font.poppins)
+           /* val hintTypeface = ResourcesCompat.getFont(this@LoginActivity,R.font.source_sans_3_medium)
+            val editTextTypeface = ResourcesCompat.getFont(this@LoginActivity,R.font.source_sans_3)
 
             binding.tlPassword.typeface = hintTypeface
             binding.tlEmail.typeface = hintTypeface

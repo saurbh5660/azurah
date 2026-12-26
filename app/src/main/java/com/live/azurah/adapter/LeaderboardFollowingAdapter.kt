@@ -51,7 +51,7 @@ class LeaderboardFollowingAdapter(
             if (!item.imageUrl.isNullOrBlank()) {
                 ivAvatar.visibility = View.VISIBLE
                 tvAvatar.visibility = View.GONE
-                ivAvatar.loadImage(ApiConstants.IMAGE_BASE_URL + item.imageUrl)
+                ivAvatar.loadImage(item.imageUrl)
             } else {
                 ivAvatar.visibility = View.GONE
                 tvAvatar.visibility = View.VISIBLE

@@ -610,7 +610,7 @@ class DeleteAccountActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(this@DeleteAccountActivity, R.color.black)
                 val typeface =
-                    ResourcesCompat.getFont(this@DeleteAccountActivity, R.font.poppins_semibold)
+                    ResourcesCompat.getFont(this@DeleteAccountActivity, R.font.source_sans_3_semibold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }

@@ -27,7 +27,7 @@
                 android:layout_height="@dimen/_35sdp"
                 android:text="S"
                 android:textColor="@color/black"
-                android:fontFamily="@font/inter_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:gravity="center"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

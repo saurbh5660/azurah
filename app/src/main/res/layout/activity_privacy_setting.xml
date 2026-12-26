@@ -7,22 +7,23 @@
     android:background="@color/white"
     tools:context=".activity.PrivacySettingActivity">
 
+    <!-- Top Navy Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#04396B"
+        android:paddingVertical="@dimen/_10sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/backIcon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:paddingVertical="@dimen/_10sdp"
-            android:src="@drawable/back_icon"
+            android:layout_width="@dimen/_34sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:src="@drawable/back_button1"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -31,25 +32,15 @@
             android:id="@+id/ivHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="AZRIUS"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:textColor="@color/black"
+            android:fontFamily="@font/source_sans_3_bold"
             android:includeFontPadding="false"
-            android:fontFamily="@font/cinzel_bold"
-            android:textSize="@dimen/_19sdp"
+            android:text="Account Privacy"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
-
-        <!-- <androidx.appcompat.widget.AppCompatImageView
-             android:layout_width="@dimen/_70sdp"
-             android:layout_height="@dimen/_30sdp"
-             app:layout_constraintBottom_toBottomOf="parent"
-             android:src="@drawable/azurah_heading_icon"
-             app:layout_constraintEnd_toEndOf="parent"
-             app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toTopOf="parent" />-->
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -57,317 +48,268 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        android:overScrollMode="never"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/_24sdp">
 
+            <!-- Legacy hidden title preserved for compatibility -->
             <TextView
                 android:id="@+id/tvProfileVisibility"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:text="Account Privacy"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:fontFamily="@font/urbanist_semibold"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_19sdp" />
+                app:layout_constraintTop_toTopOf="parent" />
 
-
+            <!-- Subtitle -->
             <TextView
                 android:id="@+id/tvMessage"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:fontFamily="@font/poppins"
-                android:includeFontPadding="false"
-                android:layout_marginHorizontal="@dimen/_24sdp"
-                android:text="Control who can view your profile and posts by selecting a public or private account setting."
-                android:textColor="@color/black"
+                android:layout_marginHorizontal="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/source_sans_3"
                 android:gravity="center"
-                android:textSize="@dimen/_12sdp"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="2dp"
+                android:text="Control who can view your profile and posts by\nselecting a public or private account setting."
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_11sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvProfileVisibility"/>
+                app:layout_constraintTop_toTopOf="parent" />
 
-
+            <!-- Public Account Title -->
             <TextView
                 android:id="@+id/tvPublic"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvMessage"
-                android:layout_marginTop="@dimen/_30sdp"
-                android:includeFontPadding="false"
                 android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
                 android:text="Public Account"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
+
+            <TextView
+                android:id="@+id/tvPublicMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="start"
+                android:includeFontPadding="false"
+                android:text="Anyone can view your profile and posts."
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_11sdp"
+                app:layout_constraintEnd_toStartOf="@+id/switcPublichNews"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvPublic" />
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switcPublichNews"
                 style="@style/SwitchCompat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
                 android:checked="false"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvPublic"
-                app:layout_constraintBottom_toBottomOf="@+id/tvPublic"
-                app:thumbTint="@color/white"
-                app:trackTint="@color/blue"
                 android:thumb="@drawable/custom_thumb"
-                android:track="@drawable/track_selector" />
-
-
-            <TextView
-                android:id="@+id/tvPublicMessage"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:fontFamily="@font/poppins"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:text="Anyone can view your profile and posts."
-                android:textColor="@color/black"
-                android:gravity="start"
-                android:includeFontPadding="false"
-                android:textSize="@dimen/_12sdp"
+                android:track="@drawable/track_selector"
+                app:layout_constraintBottom_toBottomOf="@+id/tvPublicMessage"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvPublic"/>
+                app:layout_constraintTop_toTopOf="@+id/tvPublicMessage"
+                app:thumbTint="@color/white"
+                app:trackTint="@color/blue" />
 
             <View
                 android:id="@+id/view1"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginHorizontal="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:background="@color/divider_grey"
-                app:layout_constraintTop_toBottomOf="@+id/tvPublicMessage"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:background="#E2E8F0"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                app:layout_constraintTop_toBottomOf="@+id/tvPublicMessage" />
 
-
+            <!-- Private Account Title -->
             <TextView
                 android:id="@+id/tvNewsLetter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/view1"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:includeFontPadding="false"
                 android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
                 android:text="Private Account"
-                android:textColor="@color/black"
-                android:textSize="@dimen/_13sdp"
-                android:fontFamily="@font/poppins_semibold"/>
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view1" />
+
+            <TextView
+                android:id="@+id/tvPrivateMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="start"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="2dp"
+                android:text="Only your followers can see your profile\nand posts."
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_11sdp"
+                app:layout_constraintEnd_toStartOf="@+id/switchNews"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvNewsLetter" />
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchNews"
                 style="@style/SwitchCompat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
                 android:checked="false"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvNewsLetter"
-                app:layout_constraintBottom_toBottomOf="@+id/tvNewsLetter"
-                app:thumbTint="@color/white"
-                app:trackTint="@color/blue"
                 android:thumb="@drawable/custom_thumb"
-                android:track="@drawable/track_selector" />
+                android:track="@drawable/track_selector"
+                app:layout_constraintBottom_toBottomOf="@+id/tvPrivateMessage"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvPrivateMessage"
+                app:thumbTint="@color/white"
+                app:trackTint="@color/blue" />
 
-
+            <!-- Community Forum Note -->
             <TextView
-                android:id="@+id/tvPrivateMessage"
+                android:id="@+id/tvForumNote"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:fontFamily="@font/poppins"
                 android:layout_marginHorizontal="@dimen/_16sdp"
-                android:text="Only your followers can see your profile and posts."
-                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:fontFamily="@font/source_sans_3"
                 android:gravity="start"
                 android:includeFontPadding="false"
-                android:textSize="@dimen/_12sdp"
+                android:lineSpacingExtra="3dp"
+                android:text="Even with a private account, anything you post in a public space like the Community Forum stays visible to everyone."
+                android:textColor="#0F172A"
+                android:textSize="@dimen/_11sdp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvNewsLetter"/>
+                app:layout_constraintTop_toBottomOf="@+id/tvPrivateMessage" />
 
+            <!-- Show me on the leaderboard Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cardLeaderboardPrivacy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:background="@drawable/bg_privacy_leaderboard_card"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvForumNote">
 
+                <FrameLayout
+                    android:id="@+id/flTrophyIcon"
+                    android:layout_width="@dimen/_36sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:background="@drawable/bg_privacy_trophy_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-            <!--      <LinearLayout
-                      android:id="@+id/llProfile"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_marginHorizontal="@dimen/_16sdp"
-                      android:layout_marginTop="@dimen/_8sdp"
-                      app:layout_constraintTop_toBottomOf="@+id/tvProfileVisibility"
-                      app:layout_constraintStart_toStartOf="parent"
-                      app:layout_constraintEnd_toEndOf="parent">
+                    <ImageView
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_privacy_trophy" />
+                </FrameLayout>
 
-                      <LinearLayout
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:layout_marginHorizontal="@dimen/_16sdp">
+                <LinearLayout
+                    android:id="@+id/llLeaderboardText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/switchLeaderboard"
+                    app:layout_constraintStart_toEndOf="@+id/flTrophyIcon"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                          <ImageView
-                              android:id="@+id/ivProfilePublic"
-                              android:layout_width="@dimen/_20sdp"
-                              android:layout_height="@dimen/_20sdp"
-                              android:layout_gravity="end"
-                              android:padding="3dp"
-                              android:layout_marginEnd="@dimen/_8sdp"
-                              android:src="@drawable/selected_radio_prayer"/>
+                    <TextView
+                        android:id="@+id/tvShowLeaderboardTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Show me on the\nleaderboard"
+                        android:textColor="#526071"
+                        android:textSize="@dimen/_13sdp" />
 
-                          <TextView
-                              android:layout_width="0dp"
-                              android:layout_height="wrap_content"
-                              android:text="Public"
-                              android:layout_marginStart="@dimen/_8sdp"
-                              android:textColor="@color/black"
-                              android:fontFamily="@font/poppins"
-                              android:layout_weight="1"
-                              android:textSize="@dimen/_13sdp"/>
+                    <TextView
+                        android:id="@+id/tvPremiumBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:background="@drawable/bg_privacy_premium_pill"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:paddingHorizontal="@dimen/_8sdp"
+                        android:paddingVertical="@dimen/_3sdp"
+                        android:text="PREMIUM"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_7sdp" />
 
+                    <TextView
+                        android:id="@+id/tvShowLeaderboardDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:fontFamily="@font/source_sans_3"
+                        android:includeFontPadding="false"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Join Premium to appear on the\nweekly leaderboard,"
+                        android:textColor="#0F172A"
+                        android:textSize="@dimen/_11sdp" />
 
-                      </LinearLayout>
+                </LinearLayout>
 
-                      <LinearLayout
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:layout_marginTop="@dimen/_8sdp"
-                          android:layout_marginHorizontal="@dimen/_16sdp">
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchLeaderboard"
+                    style="@style/SwitchCompat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:thumb="@drawable/custom_thumb"
+                    android:track="@drawable/track_selector"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:thumbTint="@color/white"
+                    app:trackTint="@color/blue" />
 
-                          <ImageView
-                              android:id="@+id/ivProfilePrivate"
-                              android:layout_width="@dimen/_20sdp"
-                              android:layout_height="@dimen/_20sdp"
-                              android:layout_gravity="end"
-                              android:padding="3dp"
-                              android:layout_marginEnd="@dimen/_8sdp"
-                              android:src="@drawable/unselected_radio_prayer"/>
-
-
-                          <TextView
-                              android:layout_width="0dp"
-                              android:layout_height="wrap_content"
-                              android:text="Private"
-                              android:textColor="@color/black"
-                              android:fontFamily="@font/poppins"
-                              android:layout_weight="1"
-                              android:layout_marginStart="@dimen/_8sdp"
-                              android:textSize="@dimen/_13sdp"/>
-
-
-                      </LinearLayout>
-
-
-                  </LinearLayout>
-
-                  <TextView
-                      android:id="@+id/tvPostVisibility"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      app:layout_constraintStart_toStartOf="parent"
-                      app:layout_constraintTop_toBottomOf="@+id/llProfile"
-                      android:text="Post Visibility"
-                      android:fontFamily="@font/poppins_medium"
-                      android:layout_marginTop="@dimen/_16sdp"
-                      android:textColor="@color/black"
-                      android:textSize="@dimen/_16sdp"
-                      android:layout_marginStart="@dimen/_24sdp"/>
-
-                  <LinearLayout
-                      android:id="@+id/llPostVisivility"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:layout_marginTop="@dimen/_8sdp"
-                      android:layout_marginHorizontal="@dimen/_16sdp"
-                      app:layout_constraintTop_toBottomOf="@+id/tvPostVisibility"
-                      app:layout_constraintStart_toStartOf="parent"
-                      app:layout_constraintEnd_toEndOf="parent">
-
-                      <LinearLayout
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:layout_marginHorizontal="@dimen/_16sdp">
-
-                          <ImageView
-                              android:id="@+id/ivPostPublic"
-                              android:layout_width="@dimen/_20sdp"
-                              android:layout_height="@dimen/_20sdp"
-                              android:layout_gravity="end"
-                              android:padding="3dp"
-                              android:layout_marginEnd="@dimen/_8sdp"
-                              android:src="@drawable/selected_radio_prayer"/>
-
-
-                          <TextView
-                              android:layout_width="0dp"
-                              android:layout_height="wrap_content"
-                              android:text="Public"
-                              android:textColor="@color/black"
-                              android:layout_marginStart="@dimen/_8sdp"
-                              android:fontFamily="@font/poppins"
-                              android:layout_weight="1"
-                              android:textSize="@dimen/_13sdp"/>
-
-
-                      </LinearLayout>
-
-                      <LinearLayout
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"
-                          android:layout_marginTop="@dimen/_8sdp"
-                          android:layout_marginHorizontal="@dimen/_16sdp">
-
-                          <ImageView
-                              android:id="@+id/ivPostPrivate"
-                              android:layout_width="@dimen/_20sdp"
-                              android:layout_height="@dimen/_20sdp"
-                              android:layout_gravity="end"
-                              android:padding="3dp"
-                              android:layout_marginEnd="@dimen/_8sdp"
-                              android:src="@drawable/unselected_radio_prayer"/>
-
-
-                          <TextView
-                              android:layout_width="0dp"
-                              android:layout_height="wrap_content"
-                              android:text="Private"
-                              android:textColor="@color/black"
-                              android:layout_marginStart="@dimen/_8sdp"
-                              android:fontFamily="@font/poppins"
-                              android:layout_weight="1"
-                              android:textSize="@dimen/_13sdp"/>
-
-
-                      </LinearLayout>
-
-
-                  </LinearLayout>-->
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

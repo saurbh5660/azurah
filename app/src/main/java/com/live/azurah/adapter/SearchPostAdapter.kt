@@ -45,14 +45,19 @@ class SearchPostAdapter(val ctx: Context, val list: ArrayList<PostResponse.Body.
             with(holder.binding){
                 val model = list[holder.absoluteAdapterPosition]
 
+                val desc = (model.description ?: "").trim()
+                if (desc.isNotEmpty()) {
+                    tvDescription.visible()
+                    tvDescription.text = desc
+                } else {
+                    tvDescription.gone()
+                }
+
                 tvName.text = buildString {
                     append(model.user?.username ?: "")
                 }
                 ivPosts.loadImage(ApiConstants.IMAGE_BASE_URL+model.user?.image, placeholder = R.drawable.profile_icon)
-                tvLikes.text = buildString {
-                    append(formatCount(model.like_count ?: 0))
-                    append(" ")
-                }
+                tvLikes.text = formatCount(model.like_count ?: 0)
                 if (model.post_images?.firstOrNull()?.type == 1) {
                     idPlay.gone()
                     rvImage.loadImage(ApiConstants.IMAGE_BASE_URL+model.post_images?.firstOrNull()?.image.toString())

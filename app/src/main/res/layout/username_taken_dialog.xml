@@ -53,7 +53,7 @@
             app:layout_constraintTop_toBottomOf="@+id/ivCross"
             android:layout_marginTop="@dimen/_16sdp"
             android:text="@string/username_taken"
-            android:fontFamily="@font/urbanist_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:textSize="@dimen/_19sdp"/>
 
         <TextView
@@ -68,7 +68,7 @@
             android:textColor="@color/black"
             android:layout_marginHorizontal="@dimen/_24sdp"
             android:text="@string/please_choose_a_different_username_here_are_some_suggestions"
-            android:fontFamily="@font/poppins"
+            android:fontFamily="@font/source_sans_3"
             android:textSize="@dimen/_12sdp"/>
 
         <androidx.recyclerview.widget.RecyclerView

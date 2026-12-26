@@ -128,7 +128,7 @@ class BirthdayFragment : Fragment(), Observer<Resource<Any>> {
     }
 
     private fun setSpannableText(view: TextView){
-        val text = "By ticking this box, you confirm that you are at least 13 years old.*"
+        val text = "By ticking this box, you confirm that you are at least 16 years old.*"
 
         val asteriskIndex = text.indexOf("*")
         val spannableString = SpannableString(text)

@@ -20,18 +20,19 @@ class HelpCenterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHelpCenterBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        window.statusBarColor = getColor(R.color.dashboard_primary)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
+            val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
+            binding.toolbar.updatePadding(top = systemBars.top)
             view.updatePadding(
                 left = systemBars.left,
                 bottom = systemBars.bottom,
                 right = systemBars.right,
-                top = systemBars.top
+                top = 0
             )
             insets
         }

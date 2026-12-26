@@ -5,7 +5,6 @@ import android.widget.LinearLayout
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.text.HtmlCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -46,18 +45,9 @@ class BibleBadgesActivity : AppCompatActivity() {
 
         binding.tvBack.setOnClickListener { finish() }
 
-        binding.tvHowOne.text = HtmlCompat.fromHtml(
-            "Complete your <b>Devotional</b> and <b>Prayer</b> every day to build your streak.",
-            HtmlCompat.FROM_HTML_MODE_LEGACY
-        )
-        binding.tvHowTwo.text = HtmlCompat.fromHtml(
-            "The <b>Seed badge</b> is earned on your very first day. Every other badge unlocks at its streak milestone.",
-            HtmlCompat.FROM_HTML_MODE_LEGACY
-        )
-        binding.tvHowThree.text = HtmlCompat.fromHtml(
-            "Your badge appears on your profile. Your <b>streak number</b> stays private.",
-            HtmlCompat.FROM_HTML_MODE_LEGACY
-        )
+        binding.tvHowOne.text = "Complete your Devotional and Prayer each day to build your streak."
+        binding.tvHowTwo.text = "You'll earn the Seed badge on your very first day. Every other badge unlocks when you reach its streak milestone."
+        binding.tvHowThree.text = "Your badge appears on your profile. Your streak number stays private."
 
         fetchGrowthLevels()
     }
@@ -85,22 +75,61 @@ class BibleBadgesActivity : AppCompatActivity() {
         }
     }
 
+    private fun buildDisplayLevels(rawLevels: List<GrowthLevelsResponse.GrowthLevel>): List<GrowthLevelsResponse.GrowthLevel> {
+        if (rawLevels.size >= 6) return rawLevels
+        val defaults = listOf(
+            GrowthLevelsResponse.GrowthLevel(level = "Seed", minStreak = 1, unlocked = true, current = rawLevels.isEmpty()),
+            GrowthLevelsResponse.GrowthLevel(level = "Rooted", minStreak = 30, unlocked = false, current = false),
+            GrowthLevelsResponse.GrowthLevel(level = "Growing", minStreak = 60, unlocked = false, current = false),
+            GrowthLevelsResponse.GrowthLevel(level = "Flourishing", minStreak = 90, unlocked = false, current = false),
+            GrowthLevelsResponse.GrowthLevel(level = "Fruitful", minStreak = 180, unlocked = false, current = false),
+            GrowthLevelsResponse.GrowthLevel(level = "Faithful", minStreak = 365, unlocked = false, current = false)
+        )
+        if (rawLevels.isEmpty()) return defaults
+        return defaults.mapIndexed { index, fallback ->
+            rawLevels.getOrNull(index) ?: fallback
+        }
+    }
+
     private fun setupUI(body: GrowthLevelsResponse.Body) {
-        val levels = body.levels ?: emptyList()
+        val levels = buildDisplayLevels(body.levels ?: emptyList())
         val currentStreak = body.currentStreak ?: 0
         val daysToNextLevel = body.daysToNextLevel ?: 0
 
-        val currentLevelIndex = levels.indexOfFirst { it.current == true }.let { if (it == -1) 0 else it }
-        val currentLevel = levels.getOrNull(currentLevelIndex) ?: GrowthLevelsResponse.GrowthLevel(level = "Beginner", minStreak = 0, unlocked = true, current = true)
+        val currentLevelIndex = levels.indexOfFirst { it.current == true }
+            .let { idx ->
+                if (idx != -1) idx
+                else levels.indexOfLast { it.unlocked == true }.let { if (it == -1) 0 else it }
+            }
+        val currentLevel = levels.getOrNull(currentLevelIndex)
+            ?: GrowthLevelsResponse.GrowthLevel(level = "Seed", minStreak = 1, unlocked = true, current = true)
         val nextLevel = levels.getOrNull(currentLevelIndex + 1)
 
-        binding.tvCurrentBadgeTitle.text = currentLevel.level
+        val currentMeta = BadgeAdapter.resolveMeta(currentLevel.level, currentLevelIndex)
+        val currentDisplayTitle = if (!currentLevel.level.isNullOrBlank() && !currentLevel.level.equals("Beginner", ignoreCase = true)) {
+            currentLevel.level
+        } else {
+            currentMeta.displayTitle
+        }
+
+        binding.ivHeaderBadge.setImageResource(currentMeta.iconRes)
+        binding.tvCurrentBadgeTitle.text = currentDisplayTitle
 
         if (nextLevel != null) {
-            val nextTitle = nextLevel.level ?: "Next Level"
-            binding.tvCurrentBadgeSubtitle.text = if (daysToNextLevel > 0) "$daysToNextLevel more days to unlock $nextTitle" else "Unlock $nextTitle soon!"
-            binding.tvProgressStart.text = "${currentLevel.level?.uppercase()} — ${currentLevel.minStreak ?: 0} DAYS"
-            binding.tvProgressEnd.text = "${nextLevel.level?.uppercase()} — ${nextLevel.minStreak ?: 0} DAYS"
+            val nextMeta = BadgeAdapter.resolveMeta(nextLevel.level, currentLevelIndex + 1)
+            val nextTitle = if (!nextLevel.level.isNullOrBlank() && !nextLevel.level.equals("Beginner", ignoreCase = true)) {
+                nextLevel.level
+            } else {
+                nextMeta.displayTitle
+            }
+            val remainingDays = if (daysToNextLevel > 0) {
+                daysToNextLevel
+            } else {
+                ((nextLevel.minStreak ?: nextMeta.defaultDays) - currentStreak.coerceAtLeast(1)).coerceAtLeast(1)
+            }
+            binding.tvCurrentBadgeSubtitle.text = "$remainingDays more days to unlock $nextTitle"
+            binding.tvProgressStart.text = "${currentDisplayTitle?.uppercase()} — ${currentLevel.minStreak ?: 0} DAYS"
+            binding.tvProgressEnd.text = "${nextTitle?.uppercase()} — ${nextLevel.minStreak ?: 0} DAYS"
 
             val minS = currentLevel.minStreak ?: 0
             val maxS = nextLevel.minStreak ?: (minS + 1)
@@ -113,8 +142,8 @@ class BibleBadgesActivity : AppCompatActivity() {
                 binding.vProgressActive.layoutParams = lp
             }
         } else {
-            binding.tvCurrentBadgeSubtitle.text = "All growth levels unlocked! 🎉"
-            binding.tvProgressStart.text = "${currentLevel.level?.uppercase()} — ${currentLevel.minStreak ?: 0} DAYS"
+            binding.tvCurrentBadgeSubtitle.text = "All growth levels unlocked!"
+            binding.tvProgressStart.text = "${currentDisplayTitle?.uppercase()} — ${currentLevel.minStreak ?: 0} DAYS"
             binding.tvProgressEnd.text = "MAX LEVEL"
             (binding.vProgressActive.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
                 lp.weight = 100f
@@ -124,10 +153,7 @@ class BibleBadgesActivity : AppCompatActivity() {
 
         binding.rvBadges.layoutManager = GridLayoutManager(this, 2)
         binding.rvBadges.adapter = BadgeAdapter(levels) { selectedLevel ->
-            val badgeType = runCatching {
-                BadgeDetailBottomSheet.BadgeType.valueOf(selectedLevel.level?.uppercase() ?: "BEGINNER")
-            }.getOrDefault(BadgeDetailBottomSheet.BadgeType.BEGINNER)
-
+            val badgeType = BadgeDetailBottomSheet.BadgeType.fromLevelName(selectedLevel.level)
             BadgeDetailBottomSheet.newInstance(badgeType)
                 .show(supportFragmentManager, "BadgeDetailBottomSheet")
         }

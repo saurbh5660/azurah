@@ -74,7 +74,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_24sdp"
-                android:fontFamily="@font/urbanist_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:text="Stay connected with our Newsletter!"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_19sdp"
@@ -89,7 +89,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:fontFamily="@font/poppins"
+                android:fontFamily="@font/source_sans_3"
                 android:layout_marginHorizontal="@dimen/_24sdp"
                 android:text="Receive updates on upcoming app features, exclusive discount codes, and inspiring content to support your Christian journey."
                 android:textColor="@color/black"
@@ -142,7 +142,7 @@
                     android:paddingVertical="@dimen/_8sdp"
                     android:textColor="@color/blue"
                     android:backgroundTint="@color/button_grey"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_semibold"
                     android:background="@drawable/full_round_stroke_background"/>
 
                 <TextView
@@ -157,7 +157,7 @@
                     android:layout_marginHorizontal="@dimen/_16sdp"
                     android:paddingVertical="@dimen/_8sdp"
                     android:textColor="@color/blue"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_semibold"
                     android:backgroundTint="@color/button_grey"
                     android:background="@drawable/full_round_stroke_background"/>
 
@@ -169,7 +169,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:includeFontPadding="false"
-                android:fontFamily="@font/poppins_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:textSize="@dimen/_13sdp"
                 android:paddingVertical="@dimen/_10sdp"
                 android:layout_marginHorizontal="@dimen/_16sdp"

@@ -37,6 +37,7 @@ import com.live.azurah.model.CommunityCategoryResponse
 import com.live.azurah.model.CommunityForumResponse
 import com.live.azurah.retrofit.LoaderDialog
 import com.live.azurah.retrofit.Status
+import com.live.azurah.util.ForumBottomSheets
 import com.live.azurah.util.getPreference
 import com.live.azurah.util.gone
 import com.live.azurah.util.showCustomSnackbar
@@ -75,19 +76,21 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
         super.onCreate(savedInstanceState)
         binding = ActivityQuestBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
+        window.statusBarColor = android.graphics.Color.parseColor("#0068A5")
         window.navigationBarColor = ContextCompat.getColor(this, R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
+        val headerTopPad = (10 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
               val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
             )
+            binding.clBanner.updatePadding(top = systemBars.top + headerTopPad)
             view.updatePadding(
                 left = systemBars.left,
                 bottom = systemBars.bottom,
                 right = systemBars.right,
-                top = systemBars.top
+                top = 0
             )
             insets
         }
@@ -172,6 +175,8 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
                             }
                             communityForumList.addAll(res?.data ?: ArrayList())
                             communityForumAdapter?.notifyDataSetChanged()
+                            val count = res?.total_count ?: communityForumList.size
+                            binding.tvPostCount.text = if (count == 1) "1 post" else "$count posts"
 
                             if (communityForumList.isEmpty()){
                                 binding.tvNoDataFound.visible()
@@ -285,7 +290,7 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
     }
 
     private fun setCatAdapter() {
-        categoryAdapter = CategoryAdapter(this,catList)
+        categoryAdapter = CategoryAdapter(this, catList, useSolidBlueSelection = true)
         binding.rvCategory.adapter = categoryAdapter
 
         categoryAdapter?.categoryListener = {pos, model ->
@@ -339,65 +344,28 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
 
 
     private fun setPopUpWindow(view1: View, model: CommunityForumResponse.Body.Data) {
-        val view = MenuReportBinding.inflate(layoutInflater)
-
-        val myPopupWindow = PopupWindow(
-            view.root,
-            500,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-        with(view){
-            tvHaveDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(this@QuestActivity, ReportPostActivity::class.java).apply {
-                    putExtra("from","community")
-                    putExtra("id",model.id.toString())
-                    putExtra("reportedTo",model.user?.id.toString())
-                    putExtra("username", model.user?.username.toString())
-
-                })
-            }
-
-            tvNotDone.setOnClickListener {
-                myPopupWindow.dismiss()
-                startActivity(Intent(this@QuestActivity, ReportUserActivity::class.java).apply {
-                    putExtra("from","community")
-                    putExtra("id",model.user?.id.toString())
-                    putExtra("username", model.user?.username.toString())
-
-                })
-            }
-
-            ivReportUser.setOnClickListener {
-                myPopupWindow.dismiss()
+        ForumBottomSheets.showPostOptionsBottomSheet(
+            context = this,
+            username = model.user?.username,
+            onReportPost = {
                 startActivity(Intent(this@QuestActivity, ReportPostActivity::class.java).apply {
                     putExtra("from", "community")
                     putExtra("id", model.id.toString())
                     putExtra("reportedTo", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
-
                 })
-            }
-
-            ivUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onReportUser = {
                 startActivity(Intent(this@QuestActivity, ReportUserActivity::class.java).apply {
                     putExtra("from", "community")
                     putExtra("id", model.user?.id.toString())
                     putExtra("username", model.user?.username.toString())
-
                 })
-            }
-
-            tvBlockUser.setOnClickListener {
-                myPopupWindow.dismiss()
+            },
+            onBlockUser = {
                 sureDialog(model)
             }
-        }
-
-        myPopupWindow.showAsDropDown(view1, 0, 6)
+        )
     }
 
 
@@ -440,6 +408,8 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
                                 val userid =model.user?.id.toString()
                                 communityForumList.removeAll{it.user?.id.toString() == userid}
                                 communityForumAdapter?.notifyDataSetChanged()
+                                val count = communityForumList.size
+                                binding.tvPostCount.text = if (count == 1) "1 post" else "$count posts"
                             }
                         }
                     }
@@ -460,53 +430,12 @@ class QuestActivity : AppCompatActivity(),BiblePostAdapter.ClickListener {
     }
 
     private fun setPopUpWindow(view1: View) {
-        val menuBinding = FilterMenuBinding.inflate(layoutInflater)
-        val myPopupWindow = PopupWindow(
-            menuBinding.root,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            RelativeLayout.LayoutParams.WRAP_CONTENT,
-            true
-        )
-
-
-        with(menuBinding){
-            if (filterType == "trending"){
-                ivTrendingr.setImageResource(R.drawable.selected_radio_prayer)
-                ivNewest.setImageResource(R.drawable.unselected_radio_prayer)
-            }else if (filterType == "newest"){
-                ivTrendingr.setImageResource(R.drawable.unselected_radio_prayer)
-                ivNewest.setImageResource(R.drawable.selected_radio_prayer)
-            }
-            clTrending.setOnClickListener {
-                if (filterType == "trending"){
-                    filterType = ""
-                    ivTrendingr.setImageResource(R.drawable.unselected_radio_prayer)
-                    ivNewest.setImageResource(R.drawable.unselected_radio_prayer)
-                }else{
-                    filterType = "trending"
-                    ivTrendingr.setImageResource(R.drawable.selected_radio_prayer)
-                    ivNewest.setImageResource(R.drawable.unselected_radio_prayer)
-                }
-
-                getCommunityForumList(categoryId)
-                myPopupWindow.dismiss()
-            }
-
-            clNewest.setOnClickListener {
-                if (filterType == "newest") {
-                    filterType = ""
-                    ivTrendingr.setImageResource(R.drawable.unselected_radio_prayer)
-                    ivNewest.setImageResource(R.drawable.unselected_radio_prayer)
-                } else {
-                    filterType = "newest"
-                    ivTrendingr.setImageResource(R.drawable.unselected_radio_prayer)
-                    ivNewest.setImageResource(R.drawable.selected_radio_prayer)
-                }
-                getCommunityForumList(categoryId)
-                myPopupWindow.dismiss()
-            }
+        ForumBottomSheets.showSortByBottomSheet(this, filterType) { nextFilter ->
+            filterType = nextFilter
+            resetPage = true
+            showDialog = true
+            getCommunityForumList(categoryId)
         }
-        myPopupWindow.showAsDropDown(view1, 0, -90)
     }
 
 

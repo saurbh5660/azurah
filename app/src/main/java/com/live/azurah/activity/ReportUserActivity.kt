@@ -51,18 +51,21 @@ class ReportUserActivity : AppCompatActivity(), Observer<Resource<Any>> {
         super.onCreate(savedInstanceState)
         binding = ActivityReportPostBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        window.statusBarColor = getColor(R.color.white)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
+        window.statusBarColor = android.graphics.Color.parseColor("#04396B")
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-              val systemBars = insets.getInsets(
+            val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            binding.toolbar.updatePadding(
+                top = systemBars.top + (8 * resources.displayMetrics.density).toInt()
             )
             view.updatePadding(
                 left = systemBars.left,
                 bottom = systemBars.bottom,
                 right = systemBars.right,
-                top = systemBars.top
+                top = 0
             )
             insets
         }
@@ -105,8 +108,8 @@ class ReportUserActivity : AppCompatActivity(), Observer<Resource<Any>> {
                 onBackPressedDispatcher.onBackPressed()
             }
 
-            val hintTypeface = ResourcesCompat.getFont(this@ReportUserActivity,R.font.poppins_medium)
-            val editTextTypeface = ResourcesCompat.getFont(this@ReportUserActivity,R.font.poppins)
+            val hintTypeface = ResourcesCompat.getFont(this@ReportUserActivity,R.font.source_sans_3_medium)
+            val editTextTypeface = ResourcesCompat.getFont(this@ReportUserActivity,R.font.source_sans_3)
 
             binding.tlPassword.typeface = hintTypeface
             binding.etPassword.typeface = editTextTypeface
@@ -263,7 +266,7 @@ class ReportUserActivity : AppCompatActivity(), Observer<Resource<Any>> {
             override fun updateDrawState(ds: TextPaint) {
                 super.updateDrawState(ds)
                 ds.color = ContextCompat.getColor(this@ReportUserActivity, R.color.black)
-                val typeface = ResourcesCompat.getFont(this@ReportUserActivity, R.font.poppins_semibold)
+                val typeface = ResourcesCompat.getFont(this@ReportUserActivity, R.font.source_sans_3_semibold)
                 if (typeface != null) {
                     ds.typeface = typeface
                 }

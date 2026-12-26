@@ -109,8 +109,8 @@ class ContactUsActivity : AppCompatActivity(), Observer<Resource<Any>> {
             viewModel.contactUs(map, this).observe(this, this)
 
         }
-        val hintTypeface = ResourcesCompat.getFont(this, R.font.poppins_medium)
-        val editTextTypeface = ResourcesCompat.getFont(this, R.font.poppins)
+        val hintTypeface = ResourcesCompat.getFont(this, R.font.source_sans_3_medium)
+        val editTextTypeface = ResourcesCompat.getFont(this, R.font.source_sans_3)
 
         binding.tlTitle.typeface = hintTypeface
         binding.etTitle.typeface = editTextTypeface

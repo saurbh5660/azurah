@@ -23,6 +23,8 @@ data class StreakCalendarResponse(
         val currentStreak: Int? = 0,
         @SerializedName("best_streak")
         val bestStreak: Int? = 0,
+        @SerializedName("left_streak_protect")
+        val leftStreakProtect: Int? = 0,
         @SerializedName("days")
         val days: List<Day>? = null
     ) {

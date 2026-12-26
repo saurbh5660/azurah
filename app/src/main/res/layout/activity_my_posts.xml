@@ -54,7 +54,7 @@
         android:textColor="@color/black"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="@dimen/_8sdp"
-        android:fontFamily="@font/urbanist_semibold"
+        android:fontFamily="@font/source_sans_3_semibold"
         android:textColorHint="@color/search_grey"
         android:layout_marginHorizontal="@dimen/_16sdp"
         app:layout_constraintTop_toBottomOf="@+id/toolbar" />
@@ -87,7 +87,7 @@
         android:layout_height="wrap_content"
         android:text="@string/you_haven_t_posted_anything_yet"
         android:visibility="gone"
-        android:fontFamily="@font/poppins_medium"
+        android:fontFamily="@font/source_sans_3_medium"
         android:textSize="@dimen/_14sdp"
         android:gravity="center"
         android:layout_marginHorizontal="@dimen/_24sdp"

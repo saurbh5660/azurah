@@ -76,7 +76,7 @@
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:fontFamily="@font/urbanist_semibold"
+                android:fontFamily="@font/source_sans_3_semibold"
                 android:text="@string/daniel_s_21_day_fast"
                 android:textColor="@color/black"
                 android:gravity="center"
@@ -113,7 +113,7 @@
                     android:layout_marginStart="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:fontFamily="@font/source_sans_3_semibold"
                     android:text="Today’s Plan"
                     android:includeFontPadding="false"
                     android:textColor="@color/black"
@@ -187,7 +187,7 @@
                             app:layout_constraintBottom_toTopOf="@+id/tvDrinkMl"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -203,7 +203,7 @@
                             android:layout_marginBottom="@dimen/_8sdp"
                             app:layout_constraintEnd_toStartOf="@+id/tvDay1"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -217,7 +217,7 @@
                             android:text="30 min"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -280,7 +280,7 @@
                             app:layout_constraintBottom_toBottomOf="@+id/ivWorship"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                        &lt;!&ndash; <androidx.appcompat.widget.AppCompatTextView
@@ -293,7 +293,7 @@
                             android:text="40 min"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_16sdp"/>
 &ndash;&gt;
                        &lt;!&ndash; <androidx.appcompat.widget.AppCompatTextView
@@ -307,7 +307,7 @@
                             android:text="30 min"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 &ndash;&gt;
 
@@ -371,7 +371,7 @@
                             app:layout_constraintBottom_toTopOf="@+id/tvReadingMl"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -387,7 +387,7 @@
                             android:layout_marginEnd="@dimen/_5sdp"
                             app:layout_constraintEnd_toStartOf="@+id/tvDay3"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -401,7 +401,7 @@
                             android:text="20 mins"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 
 
@@ -457,7 +457,7 @@
                             app:layout_constraintBottom_toBottomOf="@+id/ivExerise"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                       &lt;!&ndash;  <androidx.appcompat.widget.AppCompatTextView
@@ -470,7 +470,7 @@
                             android:text="200 ml"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_16sdp"/>
 &ndash;&gt;
                       &lt;!&ndash;  <androidx.appcompat.widget.AppCompatTextView
@@ -484,7 +484,7 @@
                             android:text="Evening"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 &ndash;&gt;
 
@@ -538,7 +538,7 @@
                             app:layout_constraintBottom_toTopOf="@+id/tvBreakfastMl"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -553,7 +553,7 @@
                             android:layout_marginBottom="@dimen/_8sdp"
                             app:layout_constraintEnd_toStartOf="@+id/tvDay5"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -567,7 +567,7 @@
                             android:text="30 mins"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -621,7 +621,7 @@
                             app:layout_constraintBottom_toBottomOf="@+id/ivDinnerIcon"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -676,7 +676,7 @@
                             app:layout_constraintBottom_toTopOf="@+id/tvEveningDesc"
                             android:textSize="@dimen/_13sdp"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:fontFamily="@font/source_sans_3_semibold"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -691,7 +691,7 @@
                             android:layout_marginBottom="@dimen/_8sdp"
                             app:layout_constraintEnd_toStartOf="@+id/tvEveningDur"
                             android:textColor="@color/black"
-                            android:fontFamily="@font/poppins"
+                            android:fontFamily="@font/source_sans_3"
                             android:layout_marginStart="@dimen/_8sdp"/>
 
                         <androidx.appcompat.widget.AppCompatTextView
@@ -705,7 +705,7 @@
                             android:text="15 mins"
                             android:textSize="@dimen/_12sdp"
                             android:textColor="@color/drink_color"
-                            android:fontFamily="@font/urbanist_medium"
+                            android:fontFamily="@font/source_sans_3_medium"
                             android:layout_marginStart="@dimen/_16sdp"/>
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -724,7 +724,7 @@
                         android:id="@+id/txtReadingDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins"
+                        android:fontFamily="@font/source_sans_3"
                         android:textColor="@color/black"
                         android:textSize="@dimen/_12sdp"
                         android:gravity="start"
@@ -762,7 +762,7 @@
             android:backgroundTint="@color/blue"
             android:includeFontPadding="false"
             android:layout_marginBottom="@dimen/_16sdp"
-            android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             app:layout_constraintBottom_toTopOf="@+id/btnRestart"
             android:layout_marginTop="@dimen/_30sdp"
             android:text="@string/mark_as_complete"
@@ -778,7 +778,7 @@
             android:layout_marginHorizontal="@dimen/_16sdp"
             android:background="@drawable/round_corner_background"
             android:backgroundTint="@color/restart_color"
-            android:fontFamily="@font/poppins_semibold"
+            android:fontFamily="@font/source_sans_3_semibold"
             android:layout_marginTop="@dimen/_8sdp"
             android:text="@string/restart_challenge"
             android:textSize="@dimen/_12sdp"

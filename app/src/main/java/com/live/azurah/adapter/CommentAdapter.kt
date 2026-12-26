@@ -29,7 +29,11 @@ import com.live.azurah.util.removeMentionIfMatches
 import com.live.azurah.util.styleTextDes
 import com.live.azurah.util.visible
 
-class CommentAdapter(val ctx: Context, private val commentList: ArrayList<CommentResponse>) :
+class CommentAdapter(
+    val ctx: Context,
+    private val commentList: ArrayList<CommentResponse>,
+    private val showMoreButton: Boolean = false
+) :
     RecyclerView.Adapter<CommentAdapter.ViewHolder>() {
 
     var menuListener: ((pos: Int, view: View,replyPos: Int, model: CommentResponse, item: CommentResponse.Replies?,notificationId:String) -> Unit)? = null
@@ -137,8 +141,17 @@ class CommentAdapter(val ctx: Context, private val commentList: ArrayList<Commen
                 }
             }
 
-            val adapter = ReplyAdapter(ctx, model.replies)
+            val adapter = ReplyAdapter(ctx, model.replies, showMoreButton)
             rvReply.adapter = adapter
+
+            if (showMoreButton) {
+                ivMore.visible()
+                ivMore.setOnClickListener {
+                    menuListener?.invoke(holder.absoluteAdapterPosition, ivMore, -1, model, null, (model.notification_id ?: 0).toString())
+                }
+            } else {
+                ivMore.visibility = View.INVISIBLE
+            }
 
             if (model.replies.isEmpty()) {
                 tvReplies.gone()

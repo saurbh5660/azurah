@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/dashboard_primary"
+    android:background="@color/dashboard_background"
     android:clipToPadding="false"
     android:fillViewport="true"
     tools:context=".activity.StreakHistoryActivity">
@@ -13,26 +13,25 @@
         android:id="@+id/contentLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/dashboard_background"
         android:orientation="vertical">
 
+        <!-- Deep Blue Header Section -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/header"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_170sdp"
-            android:background="@drawable/streak_header_background"
+            android:layout_height="wrap_content"
+            android:background="@color/dashboard_primary"
             android:paddingHorizontal="@dimen/_14sdp"
-            android:paddingTop="@dimen/_22sdp">
+            android:paddingTop="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_18sdp">
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/backIcon"
-                android:layout_width="@dimen/_28sdp"
-                android:layout_height="@dimen/_28sdp"
-                android:background="@drawable/dashboard_icon_circle"
+                android:layout_width="@dimen/_34sdp"
+                android:layout_height="@dimen/_34sdp"
                 android:contentDescription="@string/app_name"
-                android:padding="@dimen/_7sdp"
-                android:src="@drawable/back_icon"
-                app:tint="@color/white"
+                android:src="@drawable/back_button1"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -40,160 +39,147 @@
                 android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cinzel_bold"
+                android:fontFamily="@font/source_sans_3_bold"
                 android:includeFontPadding="false"
                 android:text="Streak History"
                 android:textColor="@color/white"
-                android:textSize="@dimen/_15sdp"
+                android:textSize="@dimen/_18sdp"
                 app:layout_constraintBottom_toBottomOf="@+id/backIcon"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/backIcon" />
 
+            <!-- Stats Container -->
             <LinearLayout
                 android:id="@+id/llStats"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_78sdp"
-                android:layout_marginTop="@dimen/_28sdp"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_68sdp"
+                android:layout_marginTop="@dimen/_16sdp"
                 android:orientation="horizontal"
-                android:weightSum="3"
+                android:weightSum="2"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/backIcon">
 
+                <!-- Current Streak Card -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginEnd="@dimen/_6sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/streak_stat_background"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/current_streak_icon"
-                        android:layout_marginTop="@dimen/_4sdp" />
+                    android:background="@drawable/bg_streak_stat_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/_10sdp">
 
                     <TextView
-                        android:id="@+id/tvCurrentStreak"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_20sdp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
+                        android:layout_width="@dimen/_34sdp"
+                        android:layout_height="@dimen/_34sdp"
+                        android:background="@drawable/bg_calendar_day_icon_box"
                         android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="CURRENT&#10;STREAK"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_6sdp" />
+                        android:text="🔥"
+                        android:textSize="@dimen/_16sdp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvCurrentStreak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/source_sans_3_bold"
+                            android:includeFontPadding="false"
+                            android:text="0"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_18sdp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:includeFontPadding="false"
+                            android:text="CURRENT STREAK"
+                            android:textColor="#A0C4DF"
+                            android:textSize="@dimen/_7sdp" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="@dimen/_3sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/streak_stat_background"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/winner_icon"
-                        android:layout_marginTop="@dimen/_4sdp" />
-
-                    <TextView
-                        android:id="@+id/tvPersonalBest"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_20sdp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="PERSONAL&#10;BEST"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_6sdp" />
-                </LinearLayout>
-
+                <!-- Personal Best Card -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="@dimen/_6sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/streak_stat_protect_background"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:contentDescription="@string/streak_project"
-                        android:src="@drawable/streak_icon"
-                        android:layout_marginTop="@dimen/_4sdp" />
+                    android:background="@drawable/bg_streak_stat_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/_10sdp">
 
                     <TextView
-                        android:id="@+id/tvStreakProtect"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
-                        android:includeFontPadding="false"
-                        android:text="0"
-                        android:textColor="#F0BC13"
-                        android:textSize="@dimen/_20sdp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nimbus_semibold"
+                        android:layout_width="@dimen/_34sdp"
+                        android:layout_height="@dimen/_34sdp"
+                        android:background="@drawable/bg_calendar_day_icon_box"
                         android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="STREAK&#10;PROTECT"
-                        android:textColor="#F0BC13"
-                        android:textSize="@dimen/_6sdp" />
+                        android:text="🏆"
+                        android:textSize="@dimen/_16sdp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvPersonalBest"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/source_sans_3_bold"
+                            android:includeFontPadding="false"
+                            android:text="0"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_18sdp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/source_sans_3_semibold"
+                            android:includeFontPadding="false"
+                            android:text="PERSONAL BEST"
+                            android:textColor="#A0C4DF"
+                            android:textSize="@dimen/_7sdp" />
+                    </LinearLayout>
                 </LinearLayout>
+
             </LinearLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <!-- Main Body Content -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/_10sdp"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_14sdp"
             android:paddingTop="@dimen/_14sdp"
-            android:paddingBottom="@dimen/_20sdp">
+            android:paddingBottom="@dimen/_24sdp">
 
+            <!-- Month Navigator -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_36sdp">
 
                 <TextView
                     android:id="@+id/tvPrev"
-                    android:layout_width="@dimen/_28sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/streak_arrow_background"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_32sdp"
                     android:gravity="center"
                     android:text="‹"
-                    android:textColor="@color/blue"
-                    android:textSize="@dimen/_16sdp"
+                    android:textColor="#007AFF"
+                    android:textSize="@dimen/_20sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -202,11 +188,11 @@
                     android:id="@+id/tvMonth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/cinzel_bold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
-                    android:text="April 2026"
-                    android:textColor="@color/dashboard_primary"
-                    android:textSize="@dimen/_14sdp"
+                    android:text="September 2026"
+                    android:textColor="#007AFF"
+                    android:textSize="@dimen/_17sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -214,26 +200,26 @@
 
                 <TextView
                     android:id="@+id/tvNext"
-                    android:layout_width="@dimen/_28sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/streak_arrow_background"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_32sdp"
                     android:gravity="center"
                     android:text="›"
-                    android:textColor="@color/day_unselected_color"
-                    android:textSize="@dimen/_16sdp"
+                    android:textColor="#C0C4CC"
+                    android:textSize="@dimen/_20sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Calendar Container Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_14sdp"
-                android:background="@drawable/streak_card_background"
-                android:elevation="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_settings_card"
+                android:elevation="2dp"
                 android:orientation="vertical"
-                android:padding="@dimen/_10sdp">
+                android:padding="@dimen/_12sdp">
 
                 <com.facebook.shimmer.ShimmerFrameLayout
                     android:id="@+id/shimmerCalendarLayout"
@@ -269,46 +255,6 @@
                             <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
                             <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
                         </LinearLayout>
-
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="7" android:layout_marginTop="4dp">
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                        </LinearLayout>
-
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="7" android:layout_marginTop="4dp">
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                        </LinearLayout>
-
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="7" android:layout_marginTop="4dp">
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                        </LinearLayout>
-
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="7" android:layout_marginTop="4dp">
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                            <View android:layout_width="0dp" android:layout_height="@dimen/_28sdp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/shimmer_calendar_day_bg" />
-                        </LinearLayout>
                     </LinearLayout>
                 </com.facebook.shimmer.ShimmerFrameLayout>
 
@@ -318,97 +264,134 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
+                <!-- Legend Grid -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_14sdp"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_6sdp">
 
+                    <!-- Row 1 -->
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_5sdp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:weightSum="2">
 
-                        <View
-                            android:layout_width="@dimen/_10sdp"
-                            android:layout_height="@dimen/_10sdp"
-                            android:background="@drawable/legend_day_completed" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <TextView
-                            style="@style/StreakLegend"
-                            android:text="Completed"
-                            android:textColor="#4B5563" />
+                            <View
+                                android:layout_width="@dimen/_12sdp"
+                                android:layout_height="@dimen/_12sdp"
+                                android:background="@drawable/legend_day_completed" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:text="Completed"
+                                android:textColor="#334155"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/_12sdp"
+                                android:layout_height="@dimen/_12sdp"
+                                android:background="@drawable/legend_day_missed" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:text="Missed"
+                                android:textColor="#334155"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+
                     </LinearLayout>
 
+                    <!-- Row 2 -->
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_5sdp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
 
-                        <View
-                            android:layout_width="@dimen/_10sdp"
-                            android:layout_height="@dimen/_10sdp"
-                            android:background="@drawable/legend_day_missed" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <TextView
-                            style="@style/StreakLegend"
-                            android:text="Missed"
-                            android:textColor="#4B5563" />
+                            <View
+                                android:layout_width="@dimen/_12sdp"
+                                android:layout_height="@dimen/_12sdp"
+                                android:background="@drawable/legend_day_protected" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:text="Protected"
+                                android:textColor="#334155"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="@dimen/_12sdp"
+                                android:layout_height="@dimen/_12sdp"
+                                android:background="@drawable/legend_day_today" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:fontFamily="@font/source_sans_3_bold"
+                                android:text="Today"
+                                android:textColor="#334155"
+                                android:textSize="@dimen/_11sdp" />
+                        </LinearLayout>
+
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_5sdp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-
-                        <View
-                            android:layout_width="@dimen/_10sdp"
-                            android:layout_height="@dimen/_10sdp"
-                            android:background="@drawable/legend_day_protected" />
-
-                        <TextView
-                            style="@style/StreakLegend"
-                            android:text="Protected"
-                            android:textColor="#4B5563" />
-                    </LinearLayout>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="@dimen/_10sdp"
-                        android:layout_height="@dimen/_10sdp"
-                        android:background="@drawable/legend_day_today" />
-
-                    <TextView
-                        style="@style/StreakLegend"
-                        android:text="Today"
-                        android:textColor="#4B5563" />
-                </LinearLayout>
             </LinearLayout>
 
+            <!-- Streak Protect Card (UNTOUCHED) -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_2sdp"
-                android:layout_marginTop="@dimen/_36sdp"
+                android:layout_marginTop="@dimen/_24sdp"
                 android:background="@drawable/streak_protect_card_background"
                 android:clipChildren="false"
-                android:clipToPadding="false"
-               >
+                android:clipToPadding="false">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/tvShieldWatermark"
@@ -422,11 +405,11 @@
                     android:id="@+id/tvShieldIcon"
                     android:layout_width="@dimen/_55sdp"
                     android:layout_height="@dimen/_55sdp"
-                    android:background="@drawable/streak_shield_icon_background"
-                    android:src="@drawable/streak_protect_tick"
-                    android:layout_marginTop="16dp"
-                    android:padding="@dimen/_10sdp"
                     android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/streak_shield_icon_background"
+                    android:padding="@dimen/_10sdp"
+                    android:src="@drawable/streak_protect_tick"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -435,7 +418,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_14sdp"
-                    android:fontFamily="@font/cinzel_bold"
+                    android:fontFamily="@font/source_sans_3_bold"
                     android:includeFontPadding="false"
                     android:text="Streak Protect"
                     android:textColor="@color/white"
@@ -450,7 +433,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_14sdp"
                     android:layout_marginTop="@dimen/_4sdp"
-                    android:fontFamily="@font/poppins"
+                    android:fontFamily="@font/source_sans_3"
                     android:includeFontPadding="false"
                     android:text="Never lose your streak again. Shields activate automatically when you miss a day."
                     android:textColor="@color/white"
@@ -464,34 +447,37 @@
                     android:layout_width="@dimen/_120sdp"
                     android:layout_height="@dimen/_38sdp"
                     android:layout_marginStart="@dimen/_70sdp"
-                    android:background="@drawable/streak_pricing_button_background"
-                    android:fontFamily="@font/nimbus_semibold"
-                    android:gravity="center"
-                    android:layout_marginBottom="20dp"
                     android:layout_marginTop="@dimen/_15sdp"
-                    app:layout_constraintTop_toBottomOf="@+id/tvProtectDesc"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/streak_pricing_button_background"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:gravity="center"
                     android:paddingHorizontal="@dimen/_8sdp"
                     android:text="View shields &amp;&#10;pricing →"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_8sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvProtectDesc" />
 
                 <TextView
                     android:id="@+id/tvShieldLeft"
                     android:layout_width="@dimen/_78sdp"
                     android:layout_height="@dimen/_66sdp"
-                    android:background="@drawable/streak_stat_protect_background"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
-                    android:text="1&#10;SHIELD LEFT"
+                    android:background="@drawable/streak_stat_protect_background"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:gravity="center"
+                    android:text="0&#10;SHIELD LEFT"
                     android:textColor="#F0BC13"
                     android:textSize="@dimen/_10sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
         </LinearLayout>
+
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>

@@ -60,27 +60,25 @@ class MyPostRequestAdapter(
 
             val relativeTime = getRelativeTime(item.created_at ?: "")
             val categoryName = item.prayer_category?.name ?: item.testimony_category?.name ?: item.category?.name
-            tvTime.text = if (!categoryName.isNullOrBlank()) {
-                "$relativeTime · $categoryName"
+            tvTime.text = relativeTime
+
+            if (!categoryName.isNullOrBlank()) {
+                clCat.visibility = View.VISIBLE
+                tvCat.text = categoryName
+                if (from == 1) {
+                    tvCat.setBackgroundResource(R.drawable.bg_pill_tag_blue)
+                    tvCat.setTextColor(Color.parseColor("#0068A5"))
+                } else {
+                    tvCat.setBackgroundResource(R.drawable.bg_pill_tag_green)
+                    tvCat.setTextColor(Color.parseColor("#15803D"))
+                }
             } else {
-                relativeTime
+                clCat.visibility = View.GONE
             }
 
             tvLikes.text = formatCount(item.like_count ?: 0)
-
-            val commentText = if ((item.comment_count ?: 0) == 1) "Comment" else "Comments"
-            tvComments.text = buildString {
-                append(formatCount(item.comment_count ?: 0))
-                append(" ")
-                append(commentText)
-            }
-
-            val prayerText = if ((item.praise_count ?: 0) == 1) "Prayer" else "Prayers"
-            tvPrayers.text = buildString {
-                append(formatCount(item.praise_count ?: 0))
-                append(" ")
-                append(prayerText)
-            }
+            tvComments.text = formatCount(item.comment_count ?: 0)
+            tvPrayers.text = formatCount(item.praise_count ?: 0)
 
             // In Prayer Requests (from == 1), show clPrayer; in Testimonies (from != 1), hide clPrayer
             if (from == 1) {
@@ -102,9 +100,11 @@ class MyPostRequestAdapter(
             }
 
             if (item.is_praise == 1) {
-                ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.golden_yellow)
+                ivPrayer.setImageResource(R.drawable.selected_prayer_icon)
+                ivPrayer.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#0068A5"))
             } else {
-                ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.black)
+                ivPrayer.setImageResource(R.drawable.prayer_icon)
+                ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.less_light_black_color)
             }
 
             ivDel.setOnClickListener {
@@ -116,18 +116,15 @@ class MyPostRequestAdapter(
                     if (item.is_praise == 1) {
                         item.is_praise = 0
                         item.praise_count = (item.praise_count ?: 0).minus(1)
-                        ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.black)
+                        ivPrayer.setImageResource(R.drawable.prayer_icon)
+                        ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.less_light_black_color)
                     } else {
                         item.is_praise = 1
                         item.praise_count = (item.praise_count ?: 0).plus(1)
-                        ivPrayer.imageTintList = ContextCompat.getColorStateList(ctx, R.color.golden_yellow)
+                        ivPrayer.setImageResource(R.drawable.selected_prayer_icon)
+                        ivPrayer.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#0068A5"))
                     }
-                    val text = if ((item.praise_count ?: 0) == 1) "Prayer" else "Prayers"
-                    tvPrayers.text = buildString {
-                        append(formatCount(item.praise_count ?: 0))
-                        append(" ")
-                        append(text)
-                    }
+                    tvPrayers.text = formatCount(item.praise_count ?: 0)
                     praiseListener?.invoke(holder.absoluteAdapterPosition, item)
                 }
             }
