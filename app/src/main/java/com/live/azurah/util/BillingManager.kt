@@ -48,6 +48,7 @@ class BillingManager(context: Context, private val listener: BillingUpdatesListe
         })
     }
 
+
     private fun queryAvailableProducts() {
         val params = QueryProductDetailsParams.newBuilder()
         val productList = listOf(
