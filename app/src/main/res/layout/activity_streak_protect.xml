@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dashboard_background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".activity.StreakProtectActivity">
+
+    <LinearLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Deep Blue Header Section -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/dashboard_primary"
+            android:paddingHorizontal="@dimen/_16sdp"
+            android:paddingTop="@dimen/_12sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/backIcon"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:background="@drawable/circle_background"
+                android:backgroundTint="#1DFFFFFF"
+                android:contentDescription="@string/app_name"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/back_icon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_semibold"
+                android:includeFontPadding="false"
+                android:text="Streak Protect"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintBottom_toBottomOf="@+id/backIcon"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/backIcon" />
+
+            <!-- Main Shield Badge Icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivShieldHero"
+                android:layout_width="@dimen/_58sdp"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:src="@drawable/ic_streak_protect_hero_shield"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/backIcon" />
+
+            <TextView
+                android:id="@+id/tvMainTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:text="Never lose your progress"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_18sdp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ivShieldHero" />
+
+            <TextView
+                android:id="@+id/tvMainDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_6sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="2dp"
+                android:text="You have built something worth keeping. Miss a day and a shield steps in automatically, so your streak stays alive and the faithfulness you have shown is never undone."
+                android:textColor="#BDD6EC"
+                android:textSize="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvMainTitle" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Main Body Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingTop="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <!-- Choose Pack Label & Shield Count -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_2sdp"
+                android:layout_marginBottom="@dimen/_10sdp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="CHOOSE A PACK"
+                    android:textColor="#8A94A6"
+                    android:textSize="@dimen/_9sdp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvShieldCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="You have 0 Shields"
+                    android:textColor="#7C8698"
+                    android:textSize="@dimen/_9sdp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <!-- Pack 1 Card: 1 Shield -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cvPack1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:background="@drawable/bg_pack_card_selected"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="@dimen/_16sdp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivPack1Icon"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:src="@drawable/ic_shield_pack_1"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvPack1Name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="1 shield"
+                    android:textColor="#1E293B"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/ivPack1Icon"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvPack1Price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="$1.99"
+                    android:textColor="#1E293B"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivRadio1"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivRadio1"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_sub_radio_checked"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Pack 2 Card: 3 Shields -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cvPack3"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_58sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:background="@drawable/bg_pack_card_unselected"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/tvPopularBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivPack3Icon"
+                    android:layout_width="@dimen/_38sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:src="@drawable/ic_shield_pack_3"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvPack3Name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="3 shield"
+                    android:textColor="#1E293B"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/ivPack3Icon"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvPack3Price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:includeFontPadding="false"
+                    android:text="$2.99"
+                    android:textColor="#1E293B"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ivRadio3"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivRadio3"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:src="@drawable/ic_sub_radio_unchecked"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Pack 3 Card: 6 Shields (with overlapping Best Value pill on top-right) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_14sdp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/cvPack6"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_58sdp"
+                    android:layout_marginTop="@dimen/_9sdp"
+                    android:background="@drawable/bg_pack_card_unselected"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="@dimen/_16sdp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivPack6Icon"
+                        android:layout_width="@dimen/_64sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:src="@drawable/ic_shield_pack_6"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvPack6Name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="6 shield"
+                        android:textColor="#1E293B"
+                        android:textSize="@dimen/_12sdp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/ivPack6Icon"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvPack6Price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:fontFamily="@font/source_sans_3_bold"
+                        android:includeFontPadding="false"
+                        android:text="$4.99"
+                        android:textColor="#1E293B"
+                        android:textSize="@dimen/_13sdp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/ivRadio6"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivRadio6"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:src="@drawable/ic_sub_radio_unchecked"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Best Value Tag Badge overlapping top-right border -->
+                <TextView
+                    android:id="@+id/tvBestValueBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_19sdp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginEnd="@dimen/_14sdp"
+                    android:background="@drawable/bg_badge_tag"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/source_sans_3_bold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_10sdp"
+                    android:text="Best Value"
+                    android:textColor="#1E1B18"
+                    android:textSize="@dimen/_8sdp"
+                    android:textStyle="bold" />
+
+            </FrameLayout>
+
+            <!-- Premium Member Notice Banner -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp"
+                android:background="@drawable/bg_premium_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingVertical="@dimen/_14sdp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:src="@drawable/ic_streak_crown_blue" />
+
+                <TextView
+                    android:id="@+id/tvPremiumNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Premium members get one free Streak Protect each month."
+                    android:textColor="#2A6496"
+                    android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+
+            <!-- Bottom Action CTA Button -->
+            <TextView
+                android:id="@+id/btnBuyPacks"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_44sdp"
+                android:background="@drawable/bg_streak_protect_cta"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="Get 1 shield for $1.99"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

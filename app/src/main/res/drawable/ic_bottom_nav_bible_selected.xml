@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Bible book body -->
+    <path
+        android:fillColor="#1B5A96"
+        android:pathData="M6.8,2.5 H18 C19.1,2.5 20,3.4 20,4.5 V19.5 C20,20.6 19.1,21.5 18,21.5 H6.8 C5.2,21.5 4,20.2 4,18.6 V5.3 C4,3.7 5.2,2.5 6.8,2.5 Z" />
+    <!-- White Christian Cross on upper cover -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11.15,5.3 H12.85 V7.5 H15.0 V9.2 H12.85 V13.6 H11.15 V9.2 H9.0 V7.5 H11.15 V5.3 Z" />
+    <!-- White bottom page edge stripe -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.0,17.3 H18.2 V19.2 H7.0 C6.4,19.2 6.0,18.8 6.0,18.25 C6.0,17.7 6.4,17.3 7.0,17.3 Z" />
+</vector>

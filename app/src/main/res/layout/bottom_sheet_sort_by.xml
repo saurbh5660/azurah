@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/top_left_right_corner"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_16sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_20sdp">
+
+    <View
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_4sdp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/full_round_corner_background"
+        android:backgroundTint="#CBD5E1" />
+
+    <TextView
+        android:id="@+id/tvSheetTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:fontFamily="@font/source_sans_3_bold"
+        android:includeFontPadding="false"
+        android:text="Sort by"
+        android:textColor="#0F172A"
+        android:textSize="@dimen/_15sdp" />
+
+    <!-- Option 1: Recent (Newest first) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clNewest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <FrameLayout
+            android:id="@+id/flRecentIcon"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_bottom_sheet_icon_grey"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_clock_outline" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvNewestTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="Recent"
+            android:textColor="#0F172A"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toTopOf="@+id/tvNewestSub"
+            app:layout_constraintEnd_toStartOf="@+id/ivNewestCheck"
+            app:layout_constraintStart_toEndOf="@+id/flRecentIcon"
+            app:layout_constraintTop_toTopOf="@+id/flRecentIcon"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvNewestSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="Newest first"
+            android:textColor="#64748B"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/flRecentIcon"
+            app:layout_constraintEnd_toStartOf="@+id/ivNewestCheck"
+            app:layout_constraintStart_toEndOf="@+id/flRecentIcon"
+            app:layout_constraintTop_toBottomOf="@+id/tvNewestTitle" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivNewestCheck"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/ic_check_blue"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Option 2: Most popular (Most liked first) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTrending"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <FrameLayout
+            android:id="@+id/flTrendingIcon"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_bottom_sheet_icon_grey"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_trending_up" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvTrendingTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="Most popular"
+            android:textColor="#0F172A"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toTopOf="@+id/tvTrendingSub"
+            app:layout_constraintEnd_toStartOf="@+id/ivTrendingCheck"
+            app:layout_constraintStart_toEndOf="@+id/flTrendingIcon"
+            app:layout_constraintTop_toTopOf="@+id/flTrendingIcon"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvTrendingSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="Most liked first"
+            android:textColor="#64748B"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/flTrendingIcon"
+            app:layout_constraintEnd_toStartOf="@+id/ivTrendingCheck"
+            app:layout_constraintStart_toEndOf="@+id/flTrendingIcon"
+            app:layout_constraintTop_toBottomOf="@+id/tvTrendingTitle" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivTrendingCheck"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:src="@drawable/ic_check_blue"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Cancel button -->
+    <TextView
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:background="@drawable/bg_bottom_sheet_cancel"
+        android:fontFamily="@font/source_sans_3_semibold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Cancel"
+        android:textColor="#0F172A"
+        android:textSize="@dimen/_13sdp" />
+
+</LinearLayout>

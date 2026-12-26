@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/top_left_right_corner"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/_16sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_20sdp">
+
+    <View
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_4sdp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/full_round_corner_background"
+        android:backgroundTint="#CBD5E1" />
+
+    <!-- Report Post / Comment -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clReportPost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <FrameLayout
+            android:id="@+id/flReportPostIcon"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_bottom_sheet_icon_grey"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivReportPostIcon"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_flag_outline" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvReportPostTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="Report post"
+            android:textColor="#0F172A"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toTopOf="@+id/tvReportPostSub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flReportPostIcon"
+            app:layout_constraintTop_toTopOf="@+id/flReportPostIcon"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvReportPostSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="Tell us what's wrong with it"
+            android:textColor="#64748B"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/flReportPostIcon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flReportPostIcon"
+            app:layout_constraintTop_toBottomOf="@+id/tvReportPostTitle" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Report User -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clReportUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <FrameLayout
+            android:id="@+id/flReportUserIcon"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_bottom_sheet_icon_grey"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivReportUserIcon"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_report_user_outline" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvReportUserTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="Report user"
+            android:textColor="#0F172A"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toTopOf="@+id/tvReportUserSub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flReportUserIcon"
+            app:layout_constraintTop_toTopOf="@+id/flReportUserIcon"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvReportUserSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="Report user's account"
+            android:textColor="#64748B"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/flReportUserIcon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flReportUserIcon"
+            app:layout_constraintTop_toBottomOf="@+id/tvReportUserTitle" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Block User / Delete Comment -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clBlockOrDelete"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <FrameLayout
+            android:id="@+id/flBlockIcon"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_bottom_sheet_icon_red"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivBlockOrDeleteIcon"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_block_user_red" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvBlockOrDeleteTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="Block user"
+            android:textColor="#EF4444"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toTopOf="@+id/tvBlockOrDeleteSub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flBlockIcon"
+            app:layout_constraintTop_toTopOf="@+id/flBlockIcon"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tvBlockOrDeleteSub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="You won't see each other's posts or comments"
+            android:textColor="#64748B"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/flBlockIcon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/flBlockIcon"
+            app:layout_constraintTop_toBottomOf="@+id/tvBlockOrDeleteTitle" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Cancel button -->
+    <TextView
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:background="@drawable/bg_bottom_sheet_cancel"
+        android:fontFamily="@font/source_sans_3_semibold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="Cancel"
+        android:textColor="#0F172A"
+        android:textSize="@dimen/_13sdp" />
+
+</LinearLayout>

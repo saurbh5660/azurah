@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="72dp"
+    android:viewportWidth="64"
+    android:viewportHeight="72">
+    <!-- Shield interior dark navy fill -->
+    <path
+        android:fillColor="#00427A"
+        android:pathData="M32,6 L56,15.5 L56,34 C56,50.5 45.5,61.5 32,66.5 C18.5,61.5 8,50.5 8,34 L8,15.5 Z" />
+    <!-- Shield gold outline -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M32,6 L56,15.5 L56,34 C56,50.5 45.5,61.5 32,66.5 C18.5,61.5 8,50.5 8,34 L8,15.5 Z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#F2B705"
+        android:strokeLineJoin="round" />
+    <!-- Outer orange flame -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M33.5,19 C33.5,19 43,28.5 43,39 C43,46.2 38,51.5 32,51.5 C26,51.5 21,46.2 21,39 C21,33.5 24.5,28.5 26.8,26.2 C26.3,29.5 27.8,32 29.5,32.5 C28.5,27 30.5,22 33.5,19 Z" />
+    <!-- Inner peach/cream flame core -->
+    <path
+        android:fillColor="#FED7AA"
+        android:pathData="M32,33.5 C32,33.5 36.8,38.2 36.8,42.8 C36.8,46.2 34.6,48.5 32,48.5 C29.4,48.5 27.2,46.2 27.2,42.8 C27.2,38.2 32,33.5 32,33.5 Z" />
+</vector>
+

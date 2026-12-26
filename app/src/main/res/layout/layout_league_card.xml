@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/leagueCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_league_card"
+    android:orientation="vertical"
+    android:padding="@dimen/_14sdp">
+
+    <!-- Top row: current badge + league info + next badge -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLeagueBadge"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/glow1" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLeagueStep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.04"
+                android:text="LEAGUE 2 OF 6"
+                android:textColor="@color/blue"
+                android:textSize="@dimen/_8sdp" />
+
+            <TextView
+                android:id="@+id/tvLeagueTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:text="Glow League"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_16sdp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_clock_outline"
+                    app:tint="@color/light_black" />
+
+                <TextView
+                    android:id="@+id/tvDaysLeft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:includeFontPadding="false"
+                    android:text="3 days left"
+                    android:textColor="@color/light_black"
+                    android:textSize="@dimen/_10sdp" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:src="@drawable/ic_people_group"
+                    app:tint="@color/light_black" />
+
+                <TextView
+                    android:id="@+id/tvPeopleCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:fontFamily="@font/source_sans_3"
+                    android:includeFontPadding="false"
+                    android:text="30 people"
+                    android:textColor="@color/light_black"
+                    android:textSize="@dimen/_10sdp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llNextLeague"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.05"
+                android:text="NEXT"
+                android:textColor="@color/light_black"
+                android:textSize="@dimen/_7sdp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivNextLeagueBadge"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:adjustViewBounds="true"
+                android:alpha="0.82"
+                android:scaleType="fitCenter"
+                android:src="@drawable/shine1" />
+
+            <TextView
+                android:id="@+id/tvNextLeagueName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:includeFontPadding="false"
+                android:text="Shine"
+                android:textColor="#0D9488"
+                android:textSize="@dimen/_9sdp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="#EEF2F6" />
+
+    <!-- Points progress row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvPointsTargetLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:text="Points to reach Shine League"
+            android:textColor="#475569"
+            android:textSize="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/tvPointsProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/source_sans_3_bold"
+            android:includeFontPadding="false"
+            android:text="10,440 / 15,000"
+            android:textColor="@color/intro_black"
+            android:textSize="@dimen/_10sdp" />
+    </LinearLayout>
+
+    <!-- Progress track -->
+    <LinearLayout
+        android:id="@+id/llProgressTrack"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:background="@drawable/bg_league_progress_track"
+        android:orientation="horizontal"
+        android:weightSum="100">
+
+        <View
+            android:id="@+id/vProgressFill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="70" />
+    </LinearLayout>
+
+    <!-- Move-up success banner (shown when target reached before Monday) -->
+    <LinearLayout
+        android:id="@+id/llMoveUpBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_9sdp"
+        android:background="@drawable/bg_move_up_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:paddingVertical="@dimen/_7sdp"
+        android:visibility="gone">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:src="@drawable/ic_streak_check_white"
+            app:tint="#15803D" />
+
+        <TextView
+            android:id="@+id/tvMoveUpText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:fontFamily="@font/source_sans_3_semibold"
+            android:includeFontPadding="false"
+            android:text="You will move up to Radiant on Monday"
+            android:textColor="#15803D"
+            android:textSize="@dimen/_10sdp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvLeagueFooterHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/source_sans_3"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="@dimen/_2sdp"
+        android:text="Every Quest moves you closer."
+        android:textColor="@color/light_black"
+        android:textSize="@dimen/_10sdp" />
+
+    <LinearLayout
+        android:id="@+id/llHowLeaguesWork"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="@dimen/_2sdp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/source_sans_3_bold"
+            android:includeFontPadding="false"
+            android:text="How leagues work"
+            android:textColor="@color/blue"
+            android:textSize="@dimen/_11sdp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:src="@drawable/arrow_right"
+            app:tint="@color/blue" />
+    </LinearLayout>
+
+</LinearLayout>

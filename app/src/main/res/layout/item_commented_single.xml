@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/llCommentRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/_6sdp">
+
+    <TextView
+        android:id="@+id/tvCommentText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/source_sans_3"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="@dimen/_2sdp"
+        android:textColor="#1A2130"
+        android:textSize="@dimen/_12sdp"
+        tools:text="Bsbhshhs" />
+
+    <!-- Reactions row -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Likes -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_11sdp"
+            android:layout_height="@dimen/_11sdp"
+            android:src="@drawable/ic_comment_red_heart" />
+
+        <TextView
+            android:id="@+id/tvLikeCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:textColor="#D32F2F"
+            android:textSize="@dimen/_10sdp"
+            tools:text="0" />
+
+        <!-- Replies / Comments -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_11sdp"
+            android:layout_height="@dimen/_11sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:src="@drawable/comment_icon"
+            app:tint="#475569" />
+
+        <TextView
+            android:id="@+id/tvReplyCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:fontFamily="@font/source_sans_3"
+            android:includeFontPadding="false"
+            android:textColor="#D32F2F"
+            android:textSize="@dimen/_10sdp"
+            tools:text="0" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/rowRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/_44sdp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:paddingVertical="@dimen/_8sdp">
+
+        <!-- Rank badge (top 3 circle or plain number) -->
+        <FrameLayout
+            android:layout_width="@dimen/_24sdp"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_8sdp">
+
+            <TextView
+                android:id="@+id/tvRankCircle"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_gravity="center"
+                android:background="@drawable/leaderboard_avatar_gold"
+                android:fontFamily="@font/source_sans_3_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="1"
+                android:textColor="@color/intro_black"
+                android:textSize="@dimen/_10sdp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvRankPlain"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/source_sans_3_semibold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="4"
+                android:textColor="#475569"
+                android:textSize="@dimen/_11sdp" />
+        </FrameLayout>
+
+        <!-- Single user avatar -->
+        <FrameLayout
+            android:id="@+id/flAvatar"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/circle_background"
+                android:padding="@dimen/_6sdp"
+                android:src="@drawable/ic_person_avatar" />
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivAvatarImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Overlapping avatars for tied group -->
+        <LinearLayout
+            android:id="@+id/llTiedAvatars"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <!-- Name, pills, and optional subtitle -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvUsername"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="\@grace_w"
+                    android:textColor="@color/intro_black"
+                    android:textSize="@dimen/_11sdp" />
+
+                <!-- Champion badge -->
+                <LinearLayout
+                    android:id="@+id/llChampionBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:background="@drawable/bg_champion_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:paddingVertical="@dimen/_2sdp"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_9sdp"
+                        android:layout_height="@dimen/_9sdp"
+                        android:src="@drawable/ic_crown_small" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:fontFamily="@font/source_sans_3_semibold"
+                        android:includeFontPadding="false"
+                        android:text="Champion"
+                        android:textColor="#92400E"
+                        android:textSize="@dimen/_8sdp" />
+                </LinearLayout>
+
+                <!-- Tied badge -->
+                <TextView
+                    android:id="@+id/tvTiedBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:background="@drawable/bg_tied_pill"
+                    android:fontFamily="@font/source_sans_3_semibold"
+                    android:includeFontPadding="false"
+                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:paddingVertical="@dimen/_2sdp"
+                    android:text="tied"
+                    android:textColor="@color/blue"
+                    android:textSize="@dimen/_8sdp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/source_sans_3"
+                android:includeFontPadding="false"
+                android:textColor="@color/light_black"
+                android:textSize="@dimen/_9sdp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPoints"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/source_sans_3_bold"
+            android:includeFontPadding="false"
+            android:text="5,200"
+            android:textColor="@color/intro_black"
+            android:textSize="@dimen/_11sdp" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#EEF2F6" />
+</LinearLayout>
