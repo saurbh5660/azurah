@@ -67,7 +67,8 @@ class BillingManager(context: Context, private val listener: BillingUpdatesListe
 
         params.setProductList(productList)
 
-        billingClient.queryProductDetailsAsync(params.build()) { billingResult, productDetailsList ->
+        billingClient.queryProductDetailsAsync(params.build()) { billingResult, productDetailsResult ->
+            val productDetailsList = productDetailsResult.productDetailsList
             Log.d("BillingDebug", "queryProductDetails result=${billingResult.responseCode} msg=${billingResult.debugMessage} count=${productDetailsList.size}")
             productDetailsList.forEach { pd ->
                 Log.d("BillingDebug", "Product: id=${pd.productId}, title=${pd.title}, offers=${pd.subscriptionOfferDetails?.size ?: 0}")
