@@ -3,7 +3,7 @@ name: Deploy to Play Internal Testing
 on:
   push:
     branches:
-      - main
+      - new
   workflow_dispatch: # Lets you click "Run workflow" manually in GitHub
 
 jobs:
