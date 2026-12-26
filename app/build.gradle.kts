@@ -15,8 +15,8 @@ android {
         applicationId = "com.live.azurah"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.2.2"
+        versionCode = 24
+        versionName = "1.2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -113,7 +113,7 @@ dependencies {
     implementation("com.facebook.shimmer:shimmer:0.5.0")
     implementation("com.github.skydoves:balloon:1.6.4")
     implementation("com.google.firebase:firebase-messaging-ktx:24.1.0")
-    implementation("com.android.billingclient:billing:7.1.1") // or your chosen version
+    implementation("com.android.billingclient:billing:8.0.0")
     implementation("com.google.android.flexbox:flexbox:3.0.0")
 
 //    implementation("com.google.firebase:firebase-analytics")
