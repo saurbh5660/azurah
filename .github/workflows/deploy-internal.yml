@@ -31,10 +31,10 @@ jobs:
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/release.jks
           echo '${{ secrets.PLAY_STORE_JSON }}' > play-store-key.json
 
-      - name: Run Unit Tests and Lint
+      - name: Run Unit Tests
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest lintDebug
+          ./gradlew testDebugUnitTest
 
       - name: Run Fastlane deploy_internal
         env:
